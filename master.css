@@ -1,0 +1,7851 @@
+/* =========================================
+   THE LIVING BLUEPRINT
+   MASTER STYLESHEET
+   REVISION 01
+   ========================================= */
+/* 01 / DESIGN SYSTEM */
+:root {
+    /* Color Palette */
+    --paper: #F1F0E9;
+    --ivory: #F8F7F1;
+    --black: #111111;
+    --navy: #182D42;
+    --steel-blue: #547B99;
+    --burnt-orange: #C15C36;
+    --graphite: #51585A;
+    --grid-line: #D8DFDF;
+    --white: #FFFFFF;
+    /* Typography */
+    --font-heading: Georgia, serif;
+    --font-body: Helvetica, Arial, sans-serif;
+    --font-technical: "Courier New", monospace;
+    --font-handwritten: "Segoe Print", cursive;
+    /* Spacing */
+    --space-xs: 8px;
+    --space-sm: 16px;
+    --space-md: 24px;
+    --space-lg: 48px;
+    --space-xl: 80px;
+    /* Layout */
+    --max-width: 1440px;
+    --grid-size: 24px;
+}
+
+/* 02 / GLOBAL FOUNDATION */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--black);
+    background-color: var(--paper);
+    background-image:
+        linear-gradient(
+            var(--grid-line) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            var(--grid-line) 1px,
+            transparent 1px
+        );
+    background-size:
+        var(--grid-size) var(--grid-size);
+    line-height: 1.7;
+    min-height: 100vh;
+}
+
+/* 03 / GLOBAL TYPOGRAPHY */
+h1,
+h2,
+h3,
+h4,
+h5 {
+    font-family: var(--font-heading);
+    color: var(--black);
+    line-height: 1.2;
+    font-weight: normal;
+}
+
+h1 {
+    font-size: clamp(42px, 6vw, 80px);
+    letter-spacing: -2px;
+    margin-bottom: var(--space-md);
+}
+
+h2 {
+    font-size: clamp(30px, 4vw, 48px);
+    margin-bottom: var(--space-sm);
+}
+
+h3 {
+    font-size: 28px;
+    margin-bottom: var(--space-sm);
+}
+
+h4 {
+    font-size: 20px;
+    margin-bottom: var(--space-xs);
+}
+
+h5 {
+    font-size: 16px;
+}
+
+p {
+    font-size: 16px;
+    margin-bottom: var(--space-sm);
+}
+
+.technical-label {
+    display: block;
+    font-family: var(--font-technical);
+    font-size: 12px;
+    color: var(--steel-blue);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: var(--space-sm);
+}
+
+.section-description {
+    font-size: 18px;
+    color: var(--graphite);
+}
+
+.annotation {
+    font-family: var(--font-handwritten);
+    color: var(--burnt-orange);
+    font-size: 18px;
+    font-style: italic;
+    margin-top: var(--space-md);
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--steel-blue);
+    margin: var(--space-md) 0;
+}
+
+/* 04 / SITE NAVIGATION */
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    padding: var(--space-md) 4%;
+    background-color: var(--ivory);
+    border-bottom: 1px solid var(--steel-blue);
+}
+
+.site-header a {
+    color: var(--black);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.site-header nav ul {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    list-style: none;
+}
+
+.site-header nav a {
+    font-family: var(--font-technical);
+    font-size: 13px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid transparent;
+}
+
+.site-header nav a:hover {
+    color: var(--burnt-orange);
+    border-bottom-color: var(--burnt-orange);
+}
+
+.site-header nav a.active,
+.site-header nav a[aria-current="page"] {
+    color: var(--burnt-orange);
+    border-bottom-color: var(--burnt-orange);
+}
+
+.site-header nav a:focus-visible {
+    outline: 2px solid var(--steel-blue);
+    outline-offset: 4px;
+}
+
+/* 05 / GLOBAL PAGE LAYOUT */
+main {
+    max-width: var(--max-width);
+    width: 92%;
+    margin: 0 auto;
+}
+
+main > section {
+    position: relative;
+    padding: var(--space-xl) 0;
+    border-bottom: 1px solid var(--steel-blue);
+}
+
+main > section:last-child {
+    border-bottom: none;
+}
+
+#profile {
+    padding-top: var(--space-xl);
+}
+
+.site-footer {
+    max-width: var(--max-width);
+    width: 92%;
+    margin: 0 auto;
+    padding: var(--space-lg) 0;
+}
+
+section ul,
+section ol {
+    padding-left: var(--space-md);
+}
+
+section li {
+    margin-bottom: var(--space-xs);
+}
+
+/* 06 / THE HUMAN ELEMENT */
+.hero {
+    position: relative;
+    padding-bottom: var(--space-xl);
+}
+
+.greeting {
+    font-family: var(--font-technical);
+    font-size: 16px;
+    color: var(--graphite);
+    margin-bottom: var(--space-xs);
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 96px);
+    letter-spacing: -3px;
+    margin-bottom: var(--space-sm);
+}
+
+.professional-focus {
+    font-family: var(--font-body);
+    font-size: clamp(16px, 2vw, 24px);
+    color: var(--steel-blue);
+    letter-spacing: 1px;
+}
+
+.personal-statement {
+    font-size: clamp(26px, 4vw, 44px);
+    line-height: 1.3;
+    margin-bottom: var(--space-lg);
+}
+
+.personal-introduction {
+    background-color: var(--ivory);
+    border: 1px solid var(--grid-line);
+    border-left: 4px solid var(--steel-blue);
+    padding: clamp(24px, 4vw, 48px);
+}
+
+.personal-introduction p {
+    max-width: 900px;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.opening-statement {
+    font-weight: bold;
+}
+
+.opening-statement em {
+    color: var(--navy);
+    font-family: var(--font-heading);
+}
+
+.blueprint-statement {
+    border-top: 1px solid var(--grid-line);
+    padding-top: var(--space-md);
+    margin-top: var(--space-md);
+}
+
+.hero .annotation {
+    text-align: right;
+    margin-top: var(--space-lg);
+}
+
+/* 07 / PROFILE SPECIFICATIONS */
+.profile-specifications {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 1px;
+    background-color: var(--steel-blue);
+    border: 1px solid var(--steel-blue);
+    margin-top: var(--space-lg);
+}
+
+.specification {
+    background-color: var(--ivory);
+    padding: var(--space-md);
+    transition: background-color 0.3s ease;
+}
+
+.specification:hover {
+    background-color: var(--white);
+}
+
+.specification span {
+    display: block;
+    font-family: var(--font-technical);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: var(--steel-blue);
+    margin-bottom: var(--space-xs);
+}
+
+.specification p {
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--black);
+    margin-bottom: 0;
+    overflow-wrap: anywhere;
+}
+
+/* 08 / PROFESSIONAL EVOLUTION */
+.revision-timeline {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: var(--space-sm);
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-lg);
+}
+
+.revision-stage {
+    position: relative;
+    background-color: var(--ivory);
+    border: 1px solid var(--steel-blue);
+    padding: var(--space-md);
+    margin-bottom: 0;
+    transition: transform 0.3s ease;
+}
+
+.revision-stage:hover {
+    transform: translateY(-4px);
+}
+
+.revision-stage h3 {
+    font-size: 24px;
+    margin-top: var(--space-sm);
+}
+
+.revision-stage p {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.revision-stage.established {
+    background-color: #E5E5DF;
+    border-color: #9CA2A0;
+    color: var(--graphite);
+}
+
+.revision-stage.established h3 {
+    color: var(--graphite);
+}
+
+.revision-stage.current {
+    border: 2px solid var(--burnt-orange);
+    background-color: var(--ivory);
+}
+
+.revision-stage.future {
+    border: 1px dashed var(--steel-blue);
+}
+
+.current-indicator {
+    display: block;
+    font-family: var(--font-handwritten);
+    font-size: 16px;
+    font-style: italic;
+    color: var(--burnt-orange);
+    margin-top: var(--space-md);
+}
+
+.future-indicator {
+    display: block;
+    font-family: var(--font-technical);
+    font-size: 12px;
+    color: var(--steel-blue);
+    margin-top: var(--space-md);
+}
+
+/* 09 / IMPACT DASHBOARD */
+.metrics-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: var(--space-sm);
+    margin-top: var(--space-lg);
+}
+
+.metric-card {
+    position: relative;
+    background-color: var(--navy);
+    color: var(--white);
+    border: 1px solid var(--steel-blue);
+    padding: var(--space-md);
+    transition: transform 0.3s ease;
+}
+
+.metric-card:hover {
+    transform: translateY(-4px);
+}
+
+.metric-label {
+    display: block;
+    font-family: var(--font-technical);
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #B5CDDD;
+}
+
+.metric-value {
+    font-family: var(--font-heading);
+    font-size: clamp(36px, 5vw, 64px);
+    color: var(--white);
+    margin-top: var(--space-sm);
+    margin-bottom: var(--space-xs);
+}
+
+.metric-description {
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.metric-category {
+    display: block;
+    font-family: var(--font-technical);
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #B5CDDD;
+}
+
+.metric-source {
+    font-size: 13px;
+    color: #B5CDDD;
+    margin-top: var(--space-xs);
+    margin-bottom: 0;
+}
+
+.featured-metric {
+    border: 2px solid var(--burnt-orange);
+}
+
+.featured-metric .metric-value {
+    color: #F0A183;
+}
+
+/* 10 / PROFESSIONAL EXPERIENCE */
+.experience-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+}
+
+.experience-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--ivory);
+    border: 1px solid var(--steel-blue);
+    padding: clamp(24px, 3vw, 40px);
+}
+
+.experience-card.current-role {
+    border-top: 4px solid var(--burnt-orange);
+}
+
+.experience-number {
+    display: block;
+    font-family: var(--font-technical);
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--steel-blue);
+}
+
+.experience-card .experience-status {
+    display: block;
+    font-family: var(--font-technical);
+    font-size: 11px;
+    color: var(--graphite);
+    margin-bottom: var(--space-md);
+}
+
+.current-role .experience-status {
+    color: var(--burnt-orange);
+}
+
+.experience-card h3 {
+    font-size: 36px;
+    margin-bottom: var(--space-xs);
+}
+
+.job-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: var(--space-xs);
+}
+
+.employment-date {
+    font-family: var(--font-technical);
+    font-size: 13px;
+    color: var(--graphite);
+}
+
+.role-description {
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.contributions {
+    list-style-type: square;
+    margin-bottom: var(--space-md);
+}
+
+.contributions li {
+    font-size: 15px;
+}
+
+.contributions li::marker {
+    color: var(--steel-blue);
+}
+
+.technology-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin-top: var(--space-md);
+}
+
+.technology-tags span {
+    font-family: var(--font-technical);
+    font-size: 11px;
+    color: var(--navy);
+    background-color: var(--paper);
+    border: 1px solid var(--steel-blue);
+    padding: 5px 10px;
+}
+
+.experience-card .technology-tags {
+    margin-top: auto;
+    padding-top: var(--space-md);
+}
+
+/* 11 / ANATOMY OF A SOLUTION */
+.solution-diagram {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
+    border: 1px solid var(--steel-blue);
+    padding: clamp(16px, 4vw, 48px);
+    margin-top: var(--space-lg);
+}
+
+.diagram-center {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--navy);
+    color: var(--white);
+    padding: var(--space-lg);
+    text-align: center;
+}
+
+.diagram-center span {
+    font-family: var(--font-technical);
+    letter-spacing: 3px;
+}
+
+.diagram-center strong {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: clamp(24px, 4vw, 36px);
+    font-weight: normal;
+}
+
+.phase-node {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    background-color: var(--ivory);
+    border: 1px solid var(--steel-blue);
+    padding: var(--space-md);
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.phase-node:hover {
+    background-color: var(--white);
+    border-color: var(--burnt-orange);
+}
+
+.phase-node.active {
+    border-color: var(--burnt-orange);
+    box-shadow: inset 0 0 0 1px var(--burnt-orange);
+}
+
+.phase-node:focus-visible {
+    outline: 2px solid var(--steel-blue);
+    outline-offset: 4px;
+}
+
+.phase-number {
+    font-family: var(--font-technical);
+    font-size: 12px;
+    color: var(--steel-blue);
+    margin-bottom: var(--space-xs);
+}
+
+.phase-name {
+    font-family: var(--font-heading);
+    font-size: clamp(20px, 3vw, 28px);
+    color: var(--black);
+}
+
+.phase-details {
+    background-color: var(--ivory);
+    border: 1px solid var(--steel-blue);
+    border-left: 4px solid var(--burnt-orange);
+    padding: var(--space-md);
+    margin-top: var(--space-md);
+}
+
+.phase-label,
+.output-label {
+    display: block;
+    font-family: var(--font-technical);
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--steel-blue);
+    margin-bottom: var(--space-sm);
+}
+
+.phase-output {
+    border-top: 1px solid var(--grid-line);
+    padding-top: var(--space-md);
+    margin-top: var(--space-md);
+}
+
+.phase-output p {
+    margin-bottom: 0;
+}
+
+/* 12 / ENGINEERING TOOLKIT */
+.toolkit-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: var(--space-sm);
+    margin-top: var(--space-lg);
+}
+
+.toolset-card {
+    background-color: var(--ivory);
+    border: 1px solid var(--steel-blue);
+    padding: var(--space-md);
+}
+
+.toolset-number {
+    display: block;
+    font-family: var(--font-technical);
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--steel-blue);
+    margin-bottom: var(--space-sm);
+}
+
+.toolset-card h3 {
+    font-size: 24px;
+}
+
+.toolset-skills {
+    list-style-type: square;
+}
+
+.toolset-skills li {
+    font-size: 15px;
+    padding: 4px 0;
+}
+
+.toolset-skills li::marker {
+    color: var(--steel-blue);
+}
+
+/* TECHNICAL APPLICATIONS TABLE */
+.technical-applications {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--ivory);
+    margin-top: var(--space-lg);
+    table-layout: fixed;
+    overflow-wrap: anywhere;
+}
+
+.technical-applications caption {
+    font-family: var(--font-technical);
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--steel-blue);
+    text-align: left;
+    padding-bottom: var(--space-sm);
+}
+
+.technical-applications th,
+.technical-applications td {
+    border: 1px solid var(--steel-blue);
+    padding: clamp(6px, 1.5vw, 16px);
+    text-align: left;
+    font-size: 14px;
+}
+
+.technical-applications th {
+    background-color: var(--navy);
+    color: var(--white);
+    font-family: var(--font-technical);
+    font-weight: normal;
+}
+
+.technical-applications tbody tr:nth-child(even) {
+    background-color: #E5E5DF;
+}
+
+.technical-applications tbody tr:hover {
+    background-color: var(--grid-line);
+}
+
+/* 13 / THE WORKSHOP */
+.projects-grid {
+    display: grid;
+    gap: var(--space-lg);
+    margin-top: var(--space-lg);
+}
+
+.project-card {
+    background-color: var(--ivory);
+    border: 1px solid var(--steel-blue);
+    padding: clamp(24px, 4vw, 48px);
+}
+
+.featured-project {
+    border-top: 4px solid var(--burnt-orange);
+}
+
+.project-number {
+    display: block;
+    font-family: var(--font-technical);
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--steel-blue);
+}
+
+.project-status {
+    display: block;
+    font-family: var(--font-technical);
+    font-size: 11px;
+    color: var(--burnt-orange);
+    margin-bottom: var(--space-md);
+}
+
+.project-card h3 {
+    font-size: clamp(32px, 5vw, 56px);
+}
+
+.project-tagline {
+    font-size: 18px;
+    color: var(--graphite);
+    max-width: 800px;
+}
+
+.project-overview {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: var(--space-md);
+    margin: var(--space-lg) 0;
+}
+
+.project-problem,
+.project-solution {
+    border-left: 2px solid var(--steel-blue);
+    padding-left: var(--space-md);
+}
+
+/* MIGRATION PIPELINE */
+.project-architecture {
+    background-color: var(--navy);
+    color: var(--white);
+    padding: clamp(16px, 3vw, 32px);
+    margin: var(--space-lg) 0;
+}
+
+.project-architecture .technical-label {
+    color: #B5CDDD;
+}
+
+.project-architecture h4,
+.project-architecture h5 {
+    color: var(--white);
+}
+
+.architecture-pipeline {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+    gap: var(--space-sm);
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-md);
+}
+
+.pipeline-stage {
+    background-color: #243E54;
+    border: 1px solid #B5CDDD;
+    padding: var(--space-sm);
+    margin-bottom: 0;
+    transition: transform 0.3s ease;
+}
+
+.pipeline-stage:hover {
+    transform: translateY(-4px);
+    border-color: #F0A183;
+}
+
+.pipeline-stage .stage-number {
+    display: block;
+    font-family: var(--font-technical);
+    font-size: 12px;
+    color: #B5CDDD;
+    margin-bottom: var(--space-xs);
+}
+
+.pipeline-stage h5 {
+    font-size: 20px;
+    margin-bottom: var(--space-xs);
+}
+
+.pipeline-stage p {
+    font-size: 13px;
+    color: #B5CDDD;
+    margin-bottom: 0;
+}
+
+.pipeline-stage:last-child {
+    border-color: #F0A183;
+}
+
+/* PROJECT CAPABILITIES */
+.project-features {
+    margin: var(--space-lg) 0;
+}
+
+.project-features .feature-list {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: var(--space-sm);
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-md);
+}
+
+.project-features .feature-list li {
+    background-color: var(--paper);
+    border: 1px solid var(--grid-line);
+    padding: var(--space-md);
+    margin-bottom: 0;
+}
+
+.feature-list strong {
+    display: block;
+    margin-bottom: var(--space-xs);
+}
+
+.feature-list p {
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+.project-technologies {
+    margin-top: var(--space-lg);
+}
+
+/* APPLICATION ACCESS */
+.project-actions {
+    border-top: 1px solid var(--steel-blue);
+    padding-top: var(--space-md);
+    margin-top: var(--space-lg);
+}
+
+.project-launch {
+    display: inline-block;
+    font-family: var(--font-technical);
+    font-size: 14px;
+    background-color: var(--navy);
+    color: var(--white);
+    border: 1px solid var(--navy);
+    padding: 14px 24px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.project-launch:hover:not(:disabled) {
+    background-color: var(--steel-blue);
+}
+
+.project-launch:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.deployment-status {
+    display: block;
+    font-family: var(--font-technical);
+    font-size: 11px;
+    color: var(--graphite);
+    margin-top: var(--space-sm);
+}
+
+/* 14 / PROJECTS IN DEVELOPMENT */
+.development-project {
+    border: 2px dashed var(--steel-blue);
+    background-color: var(--ivory);
+    background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
+.development-project .project-status {
+    display: inline-block;
+    background-color: var(--ivory);
+    border: 1px dashed var(--burnt-orange);
+    padding: 6px 12px;
+}
+
+.development-project > p:not(.annotation) {
+    max-width: 900px;
+    background-color: var(--ivory);
+    padding: var(--space-sm);
+}
+
+.development-project h4 {
+    margin-top: var(--space-md);
+}
+
+.development-project .feature-list {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: var(--space-xs);
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-md);
+}
+
+.development-project .feature-list li {
+    background-color: var(--ivory);
+    border: 1px dashed var(--steel-blue);
+    padding: var(--space-sm);
+    margin-bottom: 0;
+}
+
+.development-project .feature-list li::before {
+    content: "\25A1";
+    color: var(--steel-blue);
+    margin-right: var(--space-xs);
+}
+
+.development-project .annotation {
+    text-align: right;
+    margin-top: var(--space-lg);
+}
+
+/* 15 / EDUCATIONAL FOUNDATIONS */
+.education-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+}
+
+.education-card {
+    background-color: var(--ivory);
+    border: 1px solid var(--steel-blue);
+    padding: clamp(24px, 3vw, 40px);
+}
+
+.current-education {
+    border-top: 4px solid var(--burnt-orange);
+}
+
+.completed-education {
+    border-top: 4px solid var(--steel-blue);
+}
+
+.education-number {
+    display: block;
+    font-family: var(--font-technical);
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--steel-blue);
+}
+
+.education-status {
+    display: block;
+    font-family: var(--font-technical);
+    font-size: 11px;
+    color: var(--graphite);
+    margin-bottom: var(--space-md);
+}
+
+.current-education .education-status {
+    color: var(--burnt-orange);
+}
+
+.education-card h3 {
+    font-size: clamp(26px, 4vw, 36px);
+}
+
+.institution {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: var(--space-xs);
+}
+
+.degree-type {
+    font-family: var(--font-technical);
+    font-size: 13px;
+    color: var(--graphite);
+}
+
+.education-description {
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.education-focus {
+    list-style-type: square;
+}
+
+.education-focus li {
+    font-size: 15px;
+}
+
+.education-focus li::marker {
+    color: var(--steel-blue);
+}
+
+/* INTERDISCIPLINARY FOUNDATION */
+.interdisciplinary-foundation {
+    border: 1px solid var(--steel-blue);
+    padding: clamp(16px, 4vw, 48px);
+    margin-top: var(--space-lg);
+}
+
+.foundation-inputs {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
+    margin-top: var(--space-md);
+    padding-bottom: 48px;
+}
+
+.foundation-input {
+    position: relative;
+    background-color: var(--ivory);
+    border: 1px solid var(--steel-blue);
+    padding: var(--space-md);
+    text-align: center;
+}
+
+.foundation-input p {
+    font-size: 15px;
+    margin-bottom: 0;
+}
+
+.input-label {
+    display: block;
+    font-family: var(--font-technical);
+    font-size: 12px;
+    color: var(--steel-blue);
+    margin-bottom: var(--space-sm);
+}
+
+/* BLUEPRINT CONNECTION LINES */
+.foundation-input::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 1px;
+    height: 24px;
+    background-color: var(--steel-blue);
+}
+
+.foundation-inputs::before {
+    content: "";
+    position: absolute;
+    bottom: 24px;
+    left: calc(25% - 6px);
+    right: calc(25% - 6px);
+    border-top: 1px solid var(--steel-blue);
+}
+
+.foundation-inputs::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    height: 24px;
+    background-color: var(--steel-blue);
+}
+
+/* COMBINED OUTPUT */
+.foundation-output {
+    max-width: 680px;
+    margin: 0 auto;
+    background-color: var(--navy);
+    color: var(--white);
+    padding: var(--space-lg) var(--space-md);
+    text-align: center;
+    border: 1px solid var(--steel-blue);
+}
+
+.foundation-output .output-label {
+    color: #B5CDDD;
+    letter-spacing: 2px;
+}
+
+.foundation-output h4 {
+    font-size: clamp(24px, 4vw, 36px);
+    color: var(--white);
+}
+
+.foundation-output p {
+    color: #B5CDDD;
+    margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+    .foundation-inputs {
+        gap: var(--space-xs);
+    }
+    .foundation-input {
+        padding: var(--space-sm);
+        overflow-wrap: anywhere;
+    }
+    .foundation-inputs::before {
+        left: calc(25% - 2px);
+        right: calc(25% - 2px);
+    }
+}
+
+/* 16 / FIELD NOTES */
+.field-notes-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+}
+
+.field-note {
+    border: 1px solid var(--steel-blue);
+    padding: clamp(24px, 4vw, 40px);
+}
+
+/* NATIONAL PARK PROJECT */
+.expedition-card {
+    background-color: var(--navy);
+    color: var(--white);
+    border-top: 4px solid var(--burnt-orange);
+}
+
+.expedition-number {
+    display: block;
+    font-family: var(--font-technical);
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #B5CDDD;
+}
+
+.expedition-status {
+    display: block;
+    font-family: var(--font-technical);
+    font-size: 11px;
+    color: #F0A183;
+    margin-bottom: var(--space-md);
+}
+
+.expedition-card h3 {
+    color: var(--white);
+    font-size: clamp(28px, 4vw, 40px);
+}
+
+.expedition-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-sm);
+    margin: var(--space-lg) 0;
+}
+
+.expedition-metric {
+    border: 1px solid var(--steel-blue);
+    padding: var(--space-sm);
+}
+
+.expedition-value {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: clamp(28px, 4vw, 56px);
+    color: var(--white);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.expedition-metric p {
+    font-size: 13px;
+    color: #B5CDDD;
+    margin-bottom: 0;
+}
+
+.expedition-description {
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.expedition-card .annotation {
+    color: #F0A183;
+}
+
+/* PERSONAL REFLECTION */
+.personal-reflection {
+    background-color: var(--ivory);
+}
+
+.personal-reflection h3 {
+    font-size: clamp(26px, 4vw, 36px);
+}
+
+.personal-reflection p {
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.personal-reflection .annotation {
+    text-align: right;
+    margin-top: var(--space-lg);
+}
+
+/* EXPEDITION LOG */
+.expedition-log {
+    margin-top: var(--space-lg);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--steel-blue);
+}
+
+.expedition-log .technical-label {
+    color: #B5CDDD;
+}
+
+.expedition-log h4 {
+    color: var(--white);
+    font-size: 26px;
+    margin-bottom: var(--space-md);
+}
+
+.expedition-log .expedition-list {
+    display: grid;
+    gap: var(--space-sm);
+    list-style: none;
+    padding: 0;
+}
+
+.expedition-entry {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-xs);
+    background-color: #243E54;
+    border: 1px solid var(--steel-blue);
+    border-left: 3px solid var(--burnt-orange);
+    padding: var(--space-sm);
+    margin-bottom: 0;
+    transition: background-color 0.3s ease;
+}
+
+.expedition-entry:hover {
+    background-color: #304C63;
+}
+
+.expedition-id {
+    font-family: var(--font-technical);
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #B5CDDD;
+}
+
+.visited-status {
+    font-family: var(--font-technical);
+    font-size: 11px;
+    color: #F0A183;
+}
+
+.visited-status::before {
+    content: "\2713";
+    margin-right: 6px;
+}
+
+.expedition-entry h5 {
+    grid-column: 1 / -1;
+    font-size: 24px;
+    color: var(--white);
+}
+
+.expedition-entry p {
+    grid-column: 1 / -1;
+    font-size: 13px;
+    color: #B5CDDD;
+    margin-bottom: 0;
+}
+
+/* 17 / ENGINEERING TITLE BLOCK */
+.site-footer {
+    border-top: 1px solid var(--steel-blue);
+}
+
+.closing-statement {
+    font-family: var(--font-handwritten);
+    font-size: clamp(22px, 3vw, 32px);
+    color: var(--burnt-orange);
+    margin: var(--space-md) 0;
+}
+
+.engineering-title-block {
+    background-color: var(--ivory);
+    border: 1px solid var(--steel-blue);
+}
+
+.title-block-project {
+    padding: var(--space-lg) var(--space-md);
+    border-bottom: 1px solid var(--steel-blue);
+}
+
+.title-block-label {
+    display: block;
+    font-family: var(--font-technical);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: var(--steel-blue);
+    margin-bottom: var(--space-xs);
+}
+
+.title-block-project h2 {
+    font-size: clamp(28px, 4vw, 48px);
+}
+
+.title-block-project p {
+    color: var(--graphite);
+    margin-bottom: 0;
+}
+
+.title-block-specifications {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: 1px;
+    background-color: var(--steel-blue);
+}
+
+.title-block-cell {
+    background-color: var(--ivory);
+    padding: var(--space-md);
+}
+
+.title-block-cell p {
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 0;
+    overflow-wrap: anywhere;
+}
+
+#current-date {
+    font-family: var(--font-technical);
+    font-size: 14px;
+    color: var(--black);
+}
+
+.title-block-cell .design-status {
+    font-family: var(--font-handwritten);
+    font-style: italic;
+    font-weight: normal;
+    color: var(--burnt-orange);
+}
+
+.design-status::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--burnt-orange);
+    margin-right: 8px;
+}
+
+.copyright {
+    font-family: var(--font-technical);
+    font-size: 11px;
+    color: var(--graphite);
+    text-align: center;
+    margin-top: var(--space-md);
+}
+
+/* 18 / PERSONAL CORRESPONDENCE */
+.correspondence-page {
+    max-width: 1200px;
+}
+
+.personal-correspondence h1 {
+    max-width: 950px;
+    line-height: 1.15;
+}
+
+.personal-correspondence h1 em {
+    color: var(--navy);
+    font-weight: normal;
+}
+
+/* NOTEBOOK LAYOUT */
+.notebook-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+    gap: var(--space-lg);
+    align-items: start;
+    margin-top: var(--space-lg);
+}
+
+/* PERSONAL LETTER */
+.personal-letter {
+    position: relative;
+    background-color: var(--ivory);
+    padding: clamp(24px, 5vw, 64px);
+    border: 1px solid var(--steel-blue);
+    border-top: 4px solid var(--steel-blue);
+    box-shadow: 8px 8px 0 rgba(84, 123, 153, 0.10);
+}
+
+.letter-heading {
+    margin-bottom: var(--space-md);
+}
+
+.letter-heading h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    margin-bottom: var(--space-xs);
+}
+
+.letter-location {
+    font-family: var(--font-technical);
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--graphite);
+}
+
+.personal-letter > p {
+    font-size: 17px;
+    line-height: 1.9;
+    margin-bottom: var(--space-md);
+}
+
+.personal-letter .letter-salutation {
+    font-family: var(--font-heading);
+    font-size: 22px;
+    margin-top: var(--space-md);
+}
+
+.personal-letter .letter-opening {
+    font-size: 19px;
+}
+
+.personal-letter .annotation {
+    color: var(--burnt-orange);
+    text-align: right;
+}
+
+/* LETTER HIGHLIGHT */
+.personal-letter .letter-highlight {
+    background-color: var(--paper);
+    border-left: 3px solid var(--burnt-orange);
+    padding: var(--space-md);
+    margin: var(--space-lg) 0;
+}
+
+.letter-highlight mark {
+    background-color: #F4E2D6;
+    color: var(--black);
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: 22px;
+}
+
+/* HANDWRITTEN SIGNATURE */
+.letter-signature {
+    border-top: 1px solid var(--grid-line);
+    padding-top: var(--space-md);
+    margin-top: var(--space-lg);
+}
+
+.signature-closing {
+    font-family: var(--font-heading);
+    font-size: 18px;
+    margin-bottom: var(--space-sm);
+}
+
+.handwritten-signature {
+    font-family: var(--font-handwritten);
+    font-size: clamp(24px, 4vw, 36px);
+    font-style: italic;
+    color: var(--burnt-orange);
+    margin-bottom: var(--space-xs);
+}
+
+.signature-caption {
+    display: block;
+    font-family: var(--font-technical);
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--steel-blue);
+}
+
+/* HANDWRITTEN MARGIN NOTES */
+.notebook-margin {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    padding-top: var(--space-md);
+}
+
+.notebook-margin > .technical-label {
+    border-bottom: 1px solid var(--steel-blue);
+    padding-bottom: var(--space-sm);
+    margin-bottom: 0;
+}
+
+.margin-note {
+    position: relative;
+    padding: var(--space-sm) 0;
+}
+
+.note-reference {
+    display: block;
+    font-family: var(--font-technical);
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--steel-blue);
+}
+
+.margin-note .annotation {
+    font-size: clamp(18px, 2vw, 24px);
+    line-height: 1.6;
+    margin-top: var(--space-sm);
+    margin-bottom: 0;
+    transform: rotate(-2deg);
+}
+
+.margin-note::after {
+    content: "";
+    display: block;
+    width: 65%;
+    height: 8px;
+    border-bottom: 1px solid var(--burnt-orange);
+    border-radius: 50%;
+    margin-top: var(--space-xs);
+}
+
+/* NOTEBOOK ENGINEERING SKETCH */
+.notebook-sketch {
+    position: relative;
+    padding: var(--space-sm) 0;
+    margin-top: var(--space-md);
+}
+
+.notebook-sketch svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.notebook-sketch figcaption {
+    font-family: var(--font-technical);
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--steel-blue);
+    text-align: center;
+    margin-top: var(--space-sm);
+}
+
+.notebook-sketch .sketch-layer {
+    fill: none;
+    stroke: var(--steel-blue);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.notebook-sketch .construction-lines {
+    fill: none;
+    stroke: var(--steel-blue);
+    stroke-width: 1;
+    stroke-dasharray: 4 5;
+    opacity: 0.5;
+}
+
+.notebook-sketch .layer-reimagine {
+    stroke: var(--burnt-orange);
+}
+
+/* NOTEBOOK RESPONSIVE LAYOUT */
+@media (max-width: 800px) {
+    .notebook-layout {
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+    }
+    .notebook-margin {
+        border-top: 1px solid var(--steel-blue);
+        padding-top: var(--space-lg);
+    }
+    .notebook-sketch {
+        max-width: 320px;
+        margin: 0 auto;
+        width: 100%;
+    }
+    .personal-letter {
+        padding: var(--space-md);
+        box-shadow: 4px 4px 0 rgba(84, 123, 153, 0.10);
+    }
+    .personal-correspondence h1 {
+        font-size: clamp(32px, 7vw, 56px);
+    }
+    .personal-letter > p {
+        font-size: 16px;
+        line-height: 1.8;
+    }
+}
+
+/* 19 / FUTURE ARCHITECTURE */
+.future-architecture-page {
+    max-width: var(--max-width);
+}
+
+.future-hero {
+    position: relative;
+    padding-bottom: var(--space-xl);
+}
+
+.future-hero h1 {
+    max-width: 1000px;
+    font-size: clamp(42px, 7vw, 88px);
+    line-height: 1.15;
+}
+
+.future-hero h1 em {
+    color: var(--navy);
+    font-weight: normal;
+}
+
+.future-hero .vision-statement {
+    max-width: 850px;
+    background-color: var(--ivory);
+    border: 1px solid var(--grid-line);
+    border-left: 4px solid var(--steel-blue);
+    padding: var(--space-md);
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.future-hero .annotation {
+    text-align: right;
+    margin-top: var(--space-lg);
+}
+
+/* CAREER DEVELOPMENT ROADMAP */
+.roadmap-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+}
+
+.roadmap-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--ivory);
+    border: 1px solid var(--steel-blue);
+    padding: clamp(24px, 3vw, 40px);
+}
+
+.roadmap-card .stage-number {
+    display: block;
+    font-family: var(--font-technical);
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--steel-blue);
+}
+
+.roadmap-card .stage-status {
+    display: block;
+    font-family: var(--font-technical);
+    font-size: 11px;
+    color: var(--graphite);
+    margin-bottom: var(--space-md);
+}
+
+.roadmap-card h3 {
+    font-size: clamp(26px, 3vw, 36px);
+    margin-bottom: var(--space-md);
+}
+
+.roadmap-card .stage-objective {
+    font-weight: bold;
+    font-size: 17px;
+    margin-bottom: var(--space-md);
+}
+
+.roadmap-card p {
+    line-height: 1.8;
+}
+
+.roadmap-card .stage-goals {
+    list-style-type: square;
+    margin-top: var(--space-sm);
+}
+
+.roadmap-card .stage-goals li {
+    font-size: 15px;
+}
+
+.roadmap-card .stage-goals li::marker {
+    color: var(--steel-blue);
+}
+
+/* INDIVIDUAL CAREER STAGES */
+.roadmap-card.current-stage {
+    background-color: var(--navy);
+    color: var(--white);
+    border-top: 4px solid var(--burnt-orange);
+}
+
+.current-stage h3 {
+    color: var(--white);
+}
+
+.current-stage .stage-number {
+    color: #B5CDDD;
+}
+
+.current-stage .stage-status {
+    color: #F0A183;
+}
+
+.current-stage .stage-goals li::marker {
+    color: #B5CDDD;
+}
+
+.current-stage .current-indicator {
+    color: #F0A183;
+    margin-top: auto;
+    padding-top: var(--space-md);
+}
+
+.roadmap-card.next-stage {
+    border-top: 4px solid var(--steel-blue);
+}
+
+.next-stage .stage-status {
+    color: var(--steel-blue);
+}
+
+.roadmap-card.future-stage {
+    border: 2px dashed var(--steel-blue);
+    background-color: var(--paper);
+    background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: var(--grid-size) var(--grid-size);
+}
+
+.future-stage .stage-status {
+    color: var(--steel-blue);
+}
+
+.roadmap-card {
+    transition: transform 0.3s ease;
+}
+
+.roadmap-card:hover {
+    transform: translateY(-4px);
+}
+
+/* TECHNICAL DEVELOPMENT PLAN */
+.development-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+}
+
+.development-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--ivory);
+    border: 1px solid var(--steel-blue);
+    border-top: 3px solid var(--steel-blue);
+    padding: clamp(24px, 3vw, 40px);
+}
+
+.development-card h3 {
+    font-size: clamp(26px, 3vw, 36px);
+    margin-bottom: var(--space-sm);
+}
+
+.development-card .technical-label {
+    letter-spacing: 2px;
+}
+
+.development-status {
+    align-self: flex-start;
+    font-family: var(--font-technical);
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--burnt-orange);
+    border: 1px dashed var(--burnt-orange);
+    padding: 6px 12px;
+    margin-bottom: var(--space-md);
+}
+
+.development-card p {
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* TECHNICAL CAPABILITY LISTS */
+.development-card ul {
+    list-style-type: square;
+    border-top: 1px solid var(--grid-line);
+    padding-top: var(--space-md);
+    margin-top: auto;
+}
+
+.development-card li {
+    font-size: 15px;
+    line-height: 1.7;
+    padding: 4px 0;
+}
+
+.development-card li::marker {
+    color: var(--steel-blue);
+}
+
+/* ENGINEERING DRAFTING MARKS */
+.development-card::after {
+    content: "";
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 16px;
+    height: 16px;
+    border-top: 1px solid var(--steel-blue);
+    border-right: 1px solid var(--steel-blue);
+    opacity: 0.6;
+}
+
+/* DEVELOPMENT RESPONSIVE LAYOUT */
+@media (max-width: 800px) {
+    .development-grid {
+        grid-template-columns: 1fr;
+    }
+    .development-card {
+        padding: var(--space-md);
+    }
+}
+
+/* DESIGN PHILOSOPHY */
+.vision-card {
+    position: relative;
+    background-color: var(--navy);
+    color: var(--white);
+    border: 1px solid var(--steel-blue);
+    border-left: 4px solid var(--burnt-orange);
+    padding: clamp(24px, 5vw, 64px);
+    margin-top: var(--space-lg);
+}
+
+.vision-card .technical-label {
+    color: #B5CDDD;
+    letter-spacing: 2px;
+}
+
+.vision-card h3 {
+    color: var(--white);
+    font-size: clamp(32px, 5vw, 56px);
+    max-width: 900px;
+    margin-bottom: var(--space-md);
+}
+
+.vision-card h3::after {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 2px;
+    background-color: var(--burnt-orange);
+    margin-top: var(--space-md);
+}
+
+.vision-card p {
+    max-width: 850px;
+    font-size: 18px;
+    line-height: 1.8;
+    color: #B5CDDD;
+    margin-bottom: 0;
+}
+/* DESIGN PRINCIPLE CARDS */
+.principles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
+    margin-top: var(--space-md);
+}
+.principle-card {
+    background-color: var(--ivory);
+    border: 1px solid var(--steel-blue);
+    padding: clamp(24px, 3vw, 40px);
+}
+.principle-card h3 {
+    font-size: clamp(26px, 3vw, 36px);
+}
+.principle-card .principle-statement {
+    font-family: var(--font-handwritten);
+    font-style: italic;
+    font-size: 19px;
+    color: #A34829;
+    border-bottom: 1px solid var(--grid-line);
+    padding-bottom: var(--space-sm);
+}
+.principle-card p:last-child {
+    margin-bottom: 0;
+    line-height: 1.8;
+}
+.design-philosophy > .annotation,
+.multimedia-introduction > .annotation,
+.contact-interface > .annotation {
+    text-align: right;
+    margin-top: var(--space-lg);
+}
+
+/* 20 / MULTIMEDIA DOCUMENTATION */
+.multimedia-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+    align-items: start;
+}
+.portrait-card, .video-card, .audio-card {
+    min-width: 0;
+    background-color: var(--ivory);
+    border: 1px solid var(--steel-blue);
+    padding: var(--space-md);
+}
+.portrait-card {
+    grid-row: span 2;
+    border-top: 4px solid var(--steel-blue);
+}
+.portrait-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--grid-line);
+}
+.portrait-card figcaption {
+    font-family: var(--font-technical);
+    font-size: 13px;
+    color: var(--graphite);
+    margin-top: var(--space-sm);
+}
+.video-card {
+    border-top: 4px solid var(--burnt-orange);
+}
+.video-card video {
+    display: block;
+    width: 100%;
+    max-height: 480px;
+    background-color: var(--navy);
+    margin-bottom: var(--space-sm);
+}
+.audio-card audio {
+    display: block;
+    width: 100%;
+    margin-bottom: var(--space-sm);
+}
+.video-card p:last-child, .audio-card p:last-child {
+    margin-bottom: 0;
+}
+
+/* 21 / PROJECT CONTACT INTERFACE */
+.contact-panel {
+    background-color: var(--ivory);
+    border: 1px solid var(--steel-blue);
+    border-top: 4px solid var(--navy);
+    padding: clamp(24px, 5vw, 64px);
+    margin-top: var(--space-lg);
+}
+.contact-panel > .technical-label {
+    border-bottom: 1px solid var(--steel-blue);
+    padding-bottom: var(--space-sm);
+    margin-bottom: var(--space-md);
+}
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
+}
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    min-width: 0;
+}
+.form-field label, .contact-time legend {
+    font-family: var(--font-technical);
+    font-size: 13px;
+    color: var(--navy);
+    font-weight: bold;
+}
+.form-field input, .form-field select, .form-field textarea {
+    width: 100%;
+    min-width: 0;
+    font: inherit;
+    color: var(--black);
+    background-color: var(--white);
+    border: 1px solid var(--steel-blue);
+    border-radius: 0;
+    padding: 12px;
+}
+.form-field input:focus, .form-field select:focus,
+.form-field textarea:focus, .contact-submit:focus-visible,
+.contact-time input:focus-visible {
+    outline: 2px solid var(--burnt-orange);
+    outline-offset: 3px;
+}
+.contact-time {
+    min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm) var(--space-md);
+    border: 1px solid var(--steel-blue);
+    padding: var(--space-sm);
+    margin: var(--space-md) 0;
+}
+.contact-time legend { padding: 0 var(--space-xs); }
+.contact-time label { display: flex; align-items: center; gap: 8px; }
+.contact-time input { accent-color: var(--navy); }
+.message-field textarea { resize: vertical; min-height: 140px; }
+.contact-submit {
+    display: inline-block;
+    font-family: var(--font-technical);
+    font-size: 14px;
+    background-color: var(--navy);
+    color: var(--white);
+    border: 1px solid var(--navy);
+    padding: 14px 24px;
+    margin-top: var(--space-md);
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.contact-submit:hover { background-color: #345570; }
+
+/* 22 / RESPONSIVE AND ACCESSIBLE LAYOUT */
+@media (max-width: 800px) {
+    .principles-grid, .multimedia-grid, .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .portrait-card { grid-row: auto; }
+    .future-architecture-page > section { padding: var(--space-lg) 0; }
+    .future-hero h1 { font-size: clamp(36px, 8vw, 64px); }
+    .future-hero .vision-statement, .vision-card p { font-size: 16px; }
+    .contact-panel, .principle-card { padding: var(--space-md); }
+}
+@media (max-width: 480px) {
+    .site-header nav ul { gap: var(--space-sm); }
+    .solution-diagram { grid-template-columns: minmax(0, 1fr); }
+    .contact-submit { width: 100%; }
+    .expedition-entry { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* =========================================
+   23 / INTERACTION ENGINE
+   ========================================= */
+
+
+/* BLUEPRINT VIEW TOGGLE */
+
+.blueprint-toggle {
+    padding: 10px 16px;
+    border: 1px solid #547B99;
+    background-color: transparent;
+    color: #182D42;
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background-color 0.3s ease,
+                color 0.3s ease;
+}
+
+.blueprint-toggle:hover,
+.blueprint-toggle[aria-pressed="true"] {
+    background-color: #182D42;
+    color: #FFFFFF;
+}
+
+.blueprint-toggle:focus-visible {
+    outline: 2px solid #C15C36;
+    outline-offset: 4px;
+}
+
+
+/* BLUEPRINT PAPER MODE */
+
+body.blueprint-view {
+    background-color: #DCE6EC;
+    background-image:
+        linear-gradient(
+            rgba(84, 123, 153, 0.18) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(84, 123, 153, 0.18) 1px,
+            transparent 1px
+        );
+    background-size: 24px 24px;
+}
+
+
+/* INTERACTIVE SOLUTION PHASES */
+
+.phase-node {
+    cursor: pointer;
+    transition: background-color 0.3s ease,
+                border-color 0.3s ease,
+                transform 0.3s ease;
+}
+
+.phase-node:hover {
+    transform: translateY(-3px);
+}
+
+.phase-node.active {
+    border-color: #C15C36;
+    box-shadow: inset 0 -3px 0 #C15C36;
+}
+
+.phase-node:focus-visible {
+    outline: 2px solid #C15C36;
+    outline-offset: 4px;
+}
+
+
+/* ANIMATED PENCIL DRAWING */
+
+.pencil-drawing {
+    display: block;
+    width: min(320px, 100%);
+    height: auto;
+    margin: 8px 0 24px;
+    color: #C15C36;
+    overflow: visible;
+    pointer-events: none;
+}
+
+
+/* ENGINEERING SKETCH */
+
+.notebook-sketch .sketch-layer {
+    transform-origin: center;
+    transition: opacity 0.4s ease;
+}
+
+
+/* ERASER REVEAL */
+
+.eraser-target {
+    position: relative;
+    isolation: isolate;
+}
+
+.eraser-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    background-color: #F1F0E9;
+    background-image:
+        repeating-linear-gradient(
+            -45deg,
+            transparent,
+            transparent 8px,
+            rgba(84, 123, 153, 0.12) 8px,
+            rgba(84, 123, 153, 0.12) 9px
+        );
+}
+
+
+/* RESPONSIVE INTERACTION STYLING */
+
+@media (max-width: 800px) {
+
+    .blueprint-toggle {
+        font-size: 11px;
+        padding: 8px 12px;
+    }
+
+    .pencil-drawing {
+        width: min(240px, 100%);
+    }
+
+}
+
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .phase-node,
+    .blueprint-toggle,
+    .notebook-sketch .sketch-layer {
+        transition: none;
+    }
+
+    .phase-node:hover {
+        transform: none;
+    }
+
+    .eraser-overlay {
+        display: none;
+    }
+
+}
+
+/* =========================================
+   24 / AUTHENTIC BLUEPRINT MODE
+   ========================================= */
+
+   body.blueprint-view {
+
+    /* Blueprint color system */
+
+    --paper: #073B86;
+    --ivory: #0A438F;
+    --black: #FFFFFF;
+    --navy: #052B65;
+    --steel-blue: #B4DBFF;
+    --burnt-orange: #E0F0FF;
+    --graphite: #C0D9F2;
+    --grid-line: #3266A5;
+    --white: #FFFFFF;
+
+    color: var(--black);
+    background-color: var(--paper);
+
+    /* Engineering drafting grid */
+
+    background-image:
+        linear-gradient(
+            rgba(180, 219, 255, 0.22) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(180, 219, 255, 0.22) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            rgba(180, 219, 255, 0.08) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(180, 219, 255, 0.08) 1px,
+            transparent 1px
+        );
+
+    background-size:
+        120px 120px,
+        120px 120px,
+        24px 24px,
+        24px 24px;
+}
+
+
+/* WHITE DRAFTING TYPOGRAPHY */
+
+.blueprint-view h1,
+.blueprint-view h2,
+.blueprint-view h3,
+.blueprint-view h4,
+.blueprint-view h5,
+.blueprint-view a,
+.blueprint-view .annotation,
+.blueprint-view .technical-label {
+    color: #FFFFFF;
+}
+
+
+/* TRANSLUCENT ENGINEERING PANELS */
+
+.blueprint-view article,
+.blueprint-view .phase-details,
+.blueprint-view .profile-specifications,
+.blueprint-view .contact-panel,
+.blueprint-view .vision-card {
+    background-color: rgba(5, 43, 101, 0.65);
+    border-color: rgba(180, 219, 255, 0.65);
+}
+
+
+/* HISTORICAL REVISIONS */
+
+.blueprint-view .revision-stage.established {
+    background-color: rgba(5, 43, 101, 0.45);
+    border-color: #779BC5;
+    color: #B4DBFF;
+}
+
+
+/* NAVIGATION AND VIEW TOGGLE */
+
+.blueprint-view .site-header {
+    background-color: #052B65;
+    border-color: #B4DBFF;
+}
+
+.blueprint-view .blueprint-toggle {
+    background-color: transparent;
+    color: #FFFFFF;
+    border-color: #FFFFFF;
+}
+
+.blueprint-view .blueprint-toggle:hover {
+    background-color: #FFFFFF;
+    color: #073B86;
+}
+
+
+/* TECHNICAL TABLES */
+
+.blueprint-view .technical-applications {
+    background-color: transparent;
+}
+
+.blueprint-view .technical-applications th {
+    background-color: #052B65;
+    color: #FFFFFF;
+}
+
+.blueprint-view .technical-applications
+tbody tr:nth-child(even) {
+    background-color: rgba(180, 219, 255, 0.08);
+}
+
+.blueprint-view .technical-applications
+tbody tr:hover {
+    background-color: rgba(180, 219, 255, 0.18);
+}
+
+
+/* WHITE ENGINEERING LINEWORK */
+
+.blueprint-view .pencil-drawing {
+    color: #FFFFFF;
+}
+
+.blueprint-view .pencil-drawing g path {
+    fill: #B4DBFF;
+    stroke: #FFFFFF;
+}
+
+.blueprint-view .notebook-sketch svg {
+    color: #FFFFFF;
+}
+
+.blueprint-view .notebook-sketch svg
+:is(line, path, polygon, polyline) {
+    stroke: #D4EAFF;
+}
+
+
+/* INTERACTIVE SOLUTION DIAGRAM */
+
+.blueprint-view .phase-node {
+    background-color: transparent;
+    color: #FFFFFF;
+    border-color: #B4DBFF;
+}
+
+.blueprint-view .phase-node.active {
+    background-color: rgba(180, 219, 255, 0.18);
+    border-color: #FFFFFF;
+    box-shadow: inset 0 -3px 0 #FFFFFF;
+}
+
+
+/* CORRESPONDENCE HIGHLIGHTS */
+
+.blueprint-view .letter-highlight mark {
+    background-color: rgba(180, 219, 255, 0.15);
+    color: #FFFFFF;
+}
+
+.blueprint-view .principle-statement {
+    color: #D4EAFF;
+}
+
+
+/* CONTACT FORM */
+
+.blueprint-view .form-field label,
+.blueprint-view .contact-time legend {
+    color: #FFFFFF;
+}
+
+.blueprint-view .form-field input,
+.blueprint-view .form-field select,
+.blueprint-view .form-field textarea {
+    background-color: #052B65;
+    color: #FFFFFF;
+    border-color: #B4DBFF;
+}
+
+.blueprint-view input::placeholder,
+.blueprint-view textarea::placeholder {
+    color: #B4DBFF;
+}
+
+
+/* BLUEPRINT ERASER EFFECT */
+
+.blueprint-view .eraser-overlay {
+    background-color: #073B86;
+    background-image:
+        repeating-linear-gradient(
+            -45deg,
+            transparent,
+            transparent 8px,
+            rgba(180, 219, 255, 0.18) 8px,
+            rgba(180, 219, 255, 0.18) 9px
+        );
+}
+
+
+/* =========================================
+   25 / THE ARCHITECT'S WORKBENCH
+   Sheet 01 hero layout (Step 26.1)
+   ========================================= */
+
+/* Two-column header: name on the left, sketch on the right */
+
+.workbench-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(260px, 1fr);
+    align-items: center;
+    gap: var(--space-lg);
+}
+
+.workbench .technical-label {
+    margin-bottom: var(--space-md);
+}
+
+/* Oversized name, one line per name */
+
+.workbench h1 {
+    font-size: clamp(44px, 7.4vw, 112px);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    margin-bottom: 0;
+}
+
+.workbench h1 .name-line {
+    display: block;
+}
+
+.workbench .pencil-drawing {
+    width: min(420px, 90%);
+    margin: 4px 0 var(--space-md);
+}
+
+.workbench-tagline {
+    margin-top: var(--space-md);
+    font-family: var(--font-heading);
+    font-size: clamp(18px, 2vw, 24px);
+    font-style: italic;
+    color: var(--navy);
+}
+
+.workbench-tagline span {
+    display: block;
+}
+
+.workbench-tagline span + span {
+    color: var(--burnt-orange);
+}
+
+/* Wireframe sketch */
+
+.workbench-sketch {
+    position: relative;
+    max-width: 440px;
+    width: 100%;
+    justify-self: end;
+}
+
+.workbench-sketch svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.sketch-construction {
+    fill: none;
+    stroke: var(--steel-blue);
+    stroke-width: 1;
+    opacity: 0.55;
+}
+
+.sketch-construction .dashed,
+.sketch-dimensions .dashed {
+    stroke-dasharray: 4 6;
+}
+
+.sketch-hidden {
+    stroke: var(--steel-blue);
+    stroke-width: 1.25;
+    stroke-dasharray: 5 5;
+}
+
+.sketch-cube {
+    fill: none;
+    stroke: var(--navy);
+    stroke-width: 2;
+    stroke-linejoin: round;
+}
+
+.sketch-vertices {
+    fill: var(--burnt-orange);
+}
+
+.sketch-dimensions {
+    fill: none;
+    stroke: var(--graphite);
+    stroke-width: 1;
+}
+
+.sketch-dimensions text {
+    fill: var(--graphite);
+    stroke: none;
+    font-family: var(--font-technical);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.workbench-sketch figcaption.annotation {
+    margin-top: var(--space-xs);
+    text-align: center;
+    font-size: 16px;
+}
+
+/* Rotated "Permanently in development" stamp */
+
+.development-stamp {
+    position: absolute;
+    top: 6%;
+    right: -2%;
+    z-index: 2;
+    padding: 8px 14px;
+    border: 3px double var(--burnt-orange);
+    font-family: var(--font-technical);
+    font-size: 12px;
+    font-weight: bold;
+    line-height: 1.4;
+    letter-spacing: 2px;
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--burnt-orange);
+    background-color: rgba(248, 247, 241, 0.85);
+    transform: rotate(-9deg);
+}
+
+/* Introduction beside the specifications */
+
+.workbench .personal-statement {
+    margin-bottom: var(--space-md);
+}
+
+.workbench-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr);
+    align-items: start;
+    gap: var(--space-lg);
+}
+
+.workbench-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.workbench-sidebar .technical-label {
+    margin-bottom: calc(var(--space-md) * -0.5);
+}
+
+.workbench-sidebar .profile-specifications {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 0;
+}
+
+.workbench-sidebar .specification {
+    padding: var(--space-sm);
+}
+
+.workbench-sidebar .specification p {
+    font-size: 15px;
+}
+
+/* "Currently on my mind" panel */
+
+.on-my-mind {
+    position: relative;
+    padding: var(--space-md);
+    border: 1px dashed var(--steel-blue);
+    background-color: var(--ivory);
+}
+
+.on-my-mind h4 {
+    font-family: var(--font-handwritten);
+    font-size: 18px;
+    color: var(--burnt-orange);
+}
+
+.on-my-mind ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.on-my-mind li {
+    position: relative;
+    padding-left: var(--space-md);
+    margin-bottom: var(--space-xs);
+    font-size: 15px;
+}
+
+.on-my-mind li::before {
+    content: "?";
+    position: absolute;
+    left: 0;
+    font-family: var(--font-heading);
+    font-weight: bold;
+    color: var(--steel-blue);
+}
+
+.workbench-manifesto {
+    font-size: clamp(20px, 2.4vw, 28px);
+    line-height: 1.5;
+}
+
+/* Sketch draws itself in once (skipped for reduced motion) */
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .sketch-cube > * {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        animation: workbench-draw 1.6s ease-out 0.3s forwards;
+    }
+
+    .sketch-hidden {
+        animation: workbench-fade 0.8s ease-out 1.4s backwards;
+    }
+
+    .development-stamp {
+        animation: workbench-stamp 0.45s ease-out 1.8s backwards;
+    }
+
+}
+
+@keyframes workbench-draw {
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes workbench-fade {
+    from { opacity: 0; }
+}
+
+@keyframes workbench-stamp {
+    from {
+        opacity: 0;
+        transform: rotate(-9deg) scale(1.6);
+    }
+}
+
+/* Tablet and mobile: stack the columns */
+
+@media (max-width: 900px) {
+
+    .workbench-header,
+    .workbench-body {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .workbench-sketch {
+        justify-self: center;
+        max-width: 360px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .workbench h1 {
+        font-size: clamp(38px, 11.5vw, 56px);
+    }
+
+    .workbench-sidebar .profile-specifications {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .development-stamp {
+        font-size: 10px;
+        right: 0;
+    }
+
+}
+
+/* Blueprint view overrides */
+
+.blueprint-view .workbench-tagline,
+.blueprint-view .workbench-tagline span + span {
+    color: #D4EAFF;
+}
+
+.blueprint-view .sketch-cube {
+    stroke: #FFFFFF;
+}
+
+.blueprint-view .sketch-vertices {
+    fill: #FFFFFF;
+}
+
+.blueprint-view .development-stamp {
+    color: #FFFFFF;
+    border-color: #FFFFFF;
+    background-color: rgba(5, 43, 101, 0.85);
+}
+
+.blueprint-view .on-my-mind,
+.blueprint-view .workbench-sidebar .profile-specifications {
+    background-color: rgba(5, 43, 101, 0.65);
+    border-color: rgba(180, 219, 255, 0.65);
+}
+
+.blueprint-view .on-my-mind h4 {
+    color: #FFFFFF;
+}
+
+/* Keeps spec text readable on hover in blueprint view
+   (the old hover used --white, which is white-on-white there) */
+.blueprint-view .specification:hover {
+    background-color: rgba(180, 219, 255, 0.18);
+}
+
+
+/* =========================================
+   26 / CONNECTED REVISION TIMELINE
+   Sheet 02 (Step 26.2, revision B)
+   Overrides section 08 so the five stages read
+   as one drafting line instead of five cards.
+   ========================================= */
+
+.revision-timeline {
+    position: relative;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: var(--space-md);
+    row-gap: 0;
+}
+
+/* Each stage sits 52px below the line; the line and
+   node are drawn above it with ::after and ::before */
+
+.revision-timeline .revision-stage {
+    margin-top: 52px;
+    padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
+    background: none;
+    border: none;
+    color: var(--black);
+}
+
+.revision-timeline .revision-stage:hover {
+    transform: none;
+}
+
+/* The line, with drafting tick marks every 24px */
+
+.revision-timeline .revision-stage::after {
+    --rail: var(--graphite);
+    content: "";
+    position: absolute;
+    top: -33px;
+    left: 0;
+    right: calc(var(--space-md) * -1);
+    height: 8px;
+    border-top: 2px solid var(--rail);
+    background-image: repeating-linear-gradient(
+        to right,
+        var(--rail) 0 1px,
+        transparent 1px 24px
+    );
+    background-size: 100% 6px;
+    background-repeat: no-repeat;
+}
+
+/* The node */
+
+.revision-timeline .revision-stage::before {
+    content: "";
+    position: absolute;
+    top: -42px;
+    left: 0;
+    z-index: 1;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--graphite);
+    border-radius: 50%;
+    background-color: var(--paper);
+}
+
+.revision-timeline .revision-stage h3 {
+    font-size: clamp(20px, 1.7vw, 26px);
+    overflow-wrap: break-word;
+}
+
+.revision-timeline .revision-stage p {
+    font-size: 15px;
+}
+
+.revision-timeline .revision-number {
+    font-family: var(--font-technical);
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--steel-blue);
+}
+
+.revision-timeline .revision-subtitle {
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: 16px;
+}
+
+/* Arrowhead at the end of the line */
+
+.revision-timeline::after {
+    content: "";
+    position: absolute;
+    top: 13px;
+    right: calc(var(--space-md) * -1);
+    width: 12px;
+    height: 12px;
+    border-top: 2px solid var(--steel-blue);
+    border-right: 2px solid var(--steel-blue);
+    transform: rotate(45deg);
+}
+
+/* Earlier revisions: grey but fully readable */
+
+.revision-timeline .revision-stage.established {
+    color: var(--graphite);
+}
+
+.revision-timeline .revision-stage.established h3 {
+    color: var(--graphite);
+}
+
+.revision-timeline .revision-stage.established::before {
+    background-color: var(--graphite);
+}
+
+/* Current revision: bordered panel, larger node, label */
+
+.revision-timeline .revision-stage.current {
+    padding: var(--space-md);
+    background-color: var(--ivory);
+    border: 1px solid var(--burnt-orange);
+    border-top-width: 4px;
+    box-shadow: 8px 8px 0 rgba(24, 45, 66, 0.1);
+}
+
+.revision-timeline .revision-stage.current::after {
+    --rail: var(--burnt-orange);
+    top: -37px;
+    left: -1px;
+}
+
+.revision-timeline .revision-stage.current::before {
+    top: -50px;
+    left: var(--space-md);
+    width: 28px;
+    height: 28px;
+    border-color: var(--burnt-orange);
+    background-color: var(--burnt-orange);
+    box-shadow:
+        0 0 0 5px var(--paper),
+        0 0 0 7px var(--burnt-orange);
+}
+
+.revision-timeline .revision-stage.current .revision-number {
+    color: var(--burnt-orange);
+    font-weight: bold;
+}
+
+.revision-timeline .revision-stage.current .revision-number::after {
+    content: " / CURRENT REVISION";
+}
+
+.revision-timeline .revision-stage.current h3 {
+    color: var(--navy);
+    font-size: clamp(22px, 1.9vw, 28px);
+}
+
+/* Hand-drawn arrow pointing at "You are here." */
+
+.revision-timeline .current-indicator {
+    font-size: 18px;
+}
+
+.revision-timeline .current-indicator::before {
+    content: "";
+    display: inline-block;
+    width: 34px;
+    height: 22px;
+    margin-right: 8px;
+    vertical-align: middle;
+    background-color: var(--burnt-orange);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 22'%3E%3Cpath d='M2 4 C10 18 20 19 30 13 M24 10 L31 12.5 L27 19' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 22'%3E%3Cpath d='M2 4 C10 18 20 19 30 13 M24 10 L31 12.5 L27 19' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Next revision: dashed line, open dashed node */
+
+.revision-timeline .revision-stage.next {
+    padding-left: var(--space-sm);
+}
+
+.revision-timeline .revision-stage.next::after {
+    --rail: var(--steel-blue);
+    border-top-style: dashed;
+}
+
+.revision-timeline .revision-stage.next::before {
+    left: var(--space-sm);
+    border: 2px dashed var(--steel-blue);
+}
+
+.revision-timeline .revision-stage.next .future-indicator {
+    color: var(--burnt-orange);
+}
+
+/* Future revision: dotted line, faint node */
+
+.revision-timeline .revision-stage.future {
+    padding-left: var(--space-sm);
+    color: var(--graphite);
+}
+
+.revision-timeline .revision-stage.future::after {
+    --rail: var(--steel-blue);
+    border-top-style: dotted;
+}
+
+.revision-timeline .revision-stage.future::before {
+    left: var(--space-sm);
+    border: 2px dotted var(--steel-blue);
+}
+
+.revision-timeline .revision-stage.future h3 {
+    color: var(--graphite);
+    font-style: italic;
+}
+
+/* Tablet and mobile: the line turns vertical */
+
+@media (max-width: 1100px) {
+
+    .revision-timeline {
+        grid-template-columns: minmax(0, 1fr);
+        column-gap: 0;
+        padding-bottom: var(--space-md);
+    }
+
+    .revision-timeline .revision-stage,
+    .revision-timeline .revision-stage.next,
+    .revision-timeline .revision-stage.future {
+        margin: 0 0 var(--space-md) 44px;
+        padding: 0 0 var(--space-sm) 0;
+    }
+
+    .revision-timeline .revision-stage.current {
+        margin: 0 0 var(--space-md) 44px;
+        padding: var(--space-md);
+    }
+
+    .revision-timeline .revision-stage::after,
+    .revision-timeline .revision-stage.current::after {
+        top: 0;
+        bottom: calc(var(--space-md) * -1);
+        left: -35px;
+        right: auto;
+        width: 8px;
+        height: auto;
+        border-top: none;
+        border-left: 2px solid var(--rail);
+        background-image: repeating-linear-gradient(
+            to bottom,
+            var(--rail) 0 1px,
+            transparent 1px 24px
+        );
+        background-size: 6px 100%;
+    }
+
+    .revision-timeline .revision-stage.current::after {
+        top: -4px;
+        left: -36px;
+    }
+
+    .revision-timeline .revision-stage.next::after {
+        border-left-style: dashed;
+    }
+
+    .revision-timeline .revision-stage.future::after {
+        border-left-style: dotted;
+    }
+
+    .revision-timeline .revision-stage::before,
+    .revision-timeline .revision-stage.next::before,
+    .revision-timeline .revision-stage.future::before {
+        top: 0;
+        left: -44px;
+    }
+
+    .revision-timeline .revision-stage.current::before {
+        top: var(--space-md);
+        left: -49px;
+    }
+
+    .revision-timeline::after {
+        top: auto;
+        bottom: 6px;
+        right: auto;
+        left: 3px;
+        transform: rotate(135deg);
+    }
+
+}
+
+/* Blueprint view */
+
+.blueprint-view .revision-timeline .revision-stage,
+.blueprint-view .revision-timeline .revision-stage.established {
+    background: none;
+    color: var(--black);
+}
+
+.blueprint-view .revision-timeline .revision-stage.established,
+.blueprint-view .revision-timeline .revision-stage.established h3 {
+    color: #B4DBFF;
+}
+
+.blueprint-view .revision-timeline .revision-stage.current {
+    background-color: rgba(5, 43, 101, 0.75);
+    border-color: #FFFFFF;
+    box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.18);
+}
+
+.blueprint-view .revision-timeline .revision-stage.current h3,
+.blueprint-view .revision-timeline .revision-stage.current .revision-number {
+    color: #FFFFFF;
+}
+
+
+/* -----------------------------------------
+   26c / TIMELINE PERSONALITY
+   Revision stamps, margin notes, tape on the
+   current panel and a coffee ring.
+   ----------------------------------------- */
+
+/* Revision stamps (decorative; aria-hidden in the HTML) */
+
+.revision-timeline .revision-stamp {
+    position: absolute;
+    top: var(--space-sm);
+    right: var(--space-sm);
+    padding: 2px 8px;
+    border: 2px solid currentColor;
+    border-radius: 3px;
+    font-family: var(--font-technical);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--graphite);
+    opacity: 0.7;
+    transform: rotate(7deg);
+}
+
+.revision-timeline .revision-stage.next .revision-stamp {
+    color: var(--burnt-orange);
+    opacity: 0.85;
+    transform: rotate(-5deg);
+}
+
+.revision-timeline .revision-stage.future .revision-stamp {
+    color: var(--steel-blue);
+    border-style: dashed;
+    transform: rotate(4deg);
+}
+
+/* Handwritten margin notes */
+
+.revision-timeline .timeline-note {
+    margin-top: var(--space-md);
+    font-family: var(--font-handwritten);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--burnt-orange);
+    transform: rotate(-2deg);
+    transform-origin: left center;
+}
+
+.revision-timeline .timeline-note::before {
+    content: "\2192\00a0";
+}
+
+.revision-timeline .revision-stage.established .timeline-note {
+    color: var(--steel-blue);
+}
+
+/* Masking tape holding the current panel down */
+
+.revision-timeline .revision-stage.current .revision-number::before {
+    content: "";
+    position: absolute;
+    top: -16px;
+    right: 18%;
+    width: 84px;
+    height: 24px;
+    background-color: rgba(222, 211, 178, 0.75);
+    background-image: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.25) 0 2px,
+        transparent 2px 6px
+    );
+    box-shadow: 0 1px 2px rgba(17, 17, 17, 0.12);
+    transform: rotate(4deg);
+}
+
+/* Coffee ring (see Sheet 05: "Somewhere in here, I
+   probably need another coffee.") */
+
+.revision-timeline::before {
+    content: "";
+    position: absolute;
+    bottom: -40px;
+    right: 4%;
+    width: 130px;
+    height: 124px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(
+        closest-side,
+        transparent 80%,
+        rgba(140, 90, 45, 0.16) 86%,
+        rgba(140, 90, 45, 0.07) 92%,
+        transparent 100%
+    );
+    transform: rotate(-14deg);
+}
+
+@media (max-width: 1100px) {
+
+    .revision-timeline .revision-stamp {
+        top: 0;
+        right: 0;
+    }
+
+    .revision-timeline .revision-stage.current .revision-stamp {
+        top: var(--space-sm);
+    }
+
+    .revision-timeline::before {
+        top: auto;
+        bottom: 26%;
+        right: -24px;
+    }
+
+}
+
+/* Blueprint view */
+
+.blueprint-view .revision-timeline .revision-stamp,
+.blueprint-view .revision-timeline .timeline-note,
+.blueprint-view .revision-timeline .revision-stage.established .timeline-note {
+    color: #D4EAFF;
+}
+
+.blueprint-view .revision-timeline .revision-stage.current .revision-number::before {
+    background-color: rgba(212, 234, 255, 0.35);
+}
+
+.blueprint-view .revision-timeline::before {
+    background: radial-gradient(
+        closest-side,
+        transparent 80%,
+        rgba(212, 234, 255, 0.16) 86%,
+        rgba(212, 234, 255, 0.06) 92%,
+        transparent 100%
+    );
+}
+
+/* Reduced motion: nothing animates here, but keep notes level
+   for anyone who finds tilted text harder to read */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .revision-timeline .timeline-note {
+        transform: none;
+    }
+
+}
+
+
+/* =========================================
+   27 / IMPACT DASHBOARD
+   Sheet 03 (Step 26.3)
+   Overrides section 09: light instrument panels,
+   one visual per metric, dark featured panel.
+   ========================================= */
+
+.dashboard-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-areas:
+        "arr arr accounts accounts adoption adoption"
+        "deploy deploy deploy featured featured featured";
+    gap: var(--space-md);
+}
+
+.dashboard-grid .metric-arr        { grid-area: arr; }
+.dashboard-grid .metric-accounts   { grid-area: accounts; }
+.dashboard-grid .metric-deployment { grid-area: deploy; }
+.dashboard-grid .metric-adoption   { grid-area: adoption; }
+.dashboard-grid .featured-metric   { grid-area: featured; }
+
+/* Light instrument panels */
+
+.dashboard-grid .metric-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--ivory);
+    color: var(--black);
+    border: 1px solid var(--steel-blue);
+    box-shadow: 6px 6px 0 rgba(24, 45, 66, 0.08);
+}
+
+.dashboard-grid .metric-card:hover {
+    transform: none;
+}
+
+/* Corner registration marks, like a printed drawing sheet */
+
+.dashboard-grid .metric-card::before,
+.dashboard-grid .metric-card::after {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-color: var(--burnt-orange);
+    border-style: solid;
+}
+
+.dashboard-grid .metric-card::before {
+    top: 6px;
+    left: 6px;
+    border-width: 2px 0 0 2px;
+}
+
+.dashboard-grid .metric-card::after {
+    right: 6px;
+    bottom: 6px;
+    border-width: 0 2px 2px 0;
+}
+
+.dashboard-grid .metric-label,
+.dashboard-grid .metric-category {
+    color: var(--steel-blue);
+}
+
+.dashboard-grid .metric-value {
+    color: var(--navy);
+    font-size: clamp(40px, 4.6vw, 64px);
+    line-height: 1;
+}
+
+.dashboard-grid .metric-source {
+    color: var(--graphite);
+    font-family: var(--font-technical);
+    letter-spacing: 1px;
+}
+
+.dashboard-grid .metric-source::before {
+    content: "SOURCE: ";
+    color: var(--steel-blue);
+    font-size: 11px;
+}
+
+.dashboard-grid hr {
+    margin: var(--space-sm) 0;
+}
+
+.dashboard-grid .metric-visual {
+    margin: var(--space-sm) 0 var(--space-xs);
+}
+
+/* Pushes the category and source to the bottom of each panel */
+
+.dashboard-grid .metric-card > hr {
+    margin-top: auto;
+}
+
+/* METRIC 01: five $1M segments */
+
+.arr-scale {
+    position: relative;
+    padding-bottom: 18px;
+}
+
+.arr-fill {
+    display: block;
+    height: 14px;
+    background-image: repeating-linear-gradient(
+        to right,
+        var(--steel-blue) 0 calc(20% - 3px),
+        transparent calc(20% - 3px) 20%
+    );
+    transform-origin: left center;
+    transition: transform 1.1s ease-out;
+}
+
+.arr-tick {
+    position: absolute;
+    bottom: 0;
+    font-family: var(--font-technical);
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--graphite);
+}
+
+.arr-tick:first-of-type { left: 0; }
+.arr-tick:last-of-type  { right: 0; }
+
+/* METRIC 02: 35 blocks, one per account */
+
+.account-blocks {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    max-width: 200px;
+}
+
+.account-blocks span {
+    aspect-ratio: 1;
+    background-color: var(--navy);
+    transition: transform 0.4s ease-out, opacity 0.4s ease-out;
+}
+
+.account-blocks span:nth-child(7n + 2) { transition-delay: 0.05s; }
+.account-blocks span:nth-child(7n + 3) { transition-delay: 0.1s; }
+.account-blocks span:nth-child(7n + 4) { transition-delay: 0.15s; }
+.account-blocks span:nth-child(7n + 5) { transition-delay: 0.2s; }
+.account-blocks span:nth-child(7n + 6) { transition-delay: 0.25s; }
+.account-blocks span:nth-child(7n)     { transition-delay: 0.3s; }
+
+/* METRIC 03: three-month deployment window */
+
+.deploy-track {
+    position: relative;
+    height: 14px;
+    border: 1px solid var(--steel-blue);
+    background-image: repeating-linear-gradient(
+        to right,
+        transparent 0 calc(33.333% - 1px),
+        var(--steel-blue) calc(33.333% - 1px) 33.333%
+    );
+}
+
+.deploy-fill {
+    position: absolute;
+    inset: 2px;
+    background-color: var(--burnt-orange);
+    transform-origin: left center;
+    transition: transform 1.4s ease-out;
+}
+
+.deploy-months {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    font-family: var(--font-technical);
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--graphite);
+}
+
+/* METRIC 04: ring gauge at 87% */
+
+.adoption-readout {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: min(180px, 100%);
+    margin: var(--space-sm) auto 0;
+}
+
+.adoption-readout > * {
+    grid-area: 1 / 1;
+}
+
+.adoption-ring {
+    width: 100%;
+    height: auto;
+    margin: 0;
+}
+
+.adoption-ring circle {
+    fill: none;
+    stroke-width: 10;
+}
+
+.ring-track {
+    stroke: var(--grid-line);
+}
+
+.ring-fill {
+    stroke: var(--burnt-orange);
+    stroke-dasharray: 87 100;
+    stroke-dashoffset: 0;
+    transform: rotate(-90deg);
+    transform-origin: center;
+    transform-box: fill-box;
+    transition: stroke-dashoffset 1.3s ease-out;
+}
+
+.ring-mark {
+    stroke: var(--navy);
+    stroke-width: 2;
+}
+
+.adoption-readout .metric-value {
+    margin: 0;
+    font-size: clamp(32px, 3vw, 44px);
+}
+
+.metric-adoption .metric-description {
+    text-align: center;
+    margin-top: var(--space-xs);
+}
+
+/* METRIC 05: featured dark panel */
+
+.dashboard-grid .featured-metric {
+    background-color: var(--navy);
+    color: #FFFFFF;
+    border: 2px solid var(--burnt-orange);
+    box-shadow: 8px 8px 0 rgba(193, 92, 54, 0.25);
+}
+
+.dashboard-grid .featured-metric .metric-label,
+.dashboard-grid .featured-metric .metric-category,
+.dashboard-grid .featured-metric .metric-source::before {
+    color: #B5CDDD;
+}
+
+.dashboard-grid .featured-metric .metric-value {
+    color: #F0A183;
+    font-size: clamp(48px, 6vw, 84px);
+}
+
+.dashboard-grid .featured-metric .metric-source {
+    color: #FFFFFF;
+}
+
+.dashboard-grid .featured-metric hr {
+    border-top-color: #547B99;
+}
+
+.featured-stamp {
+    position: absolute;
+    top: var(--space-md);
+    right: var(--space-md);
+    padding: 3px 10px;
+    border: 2px solid #F0A183;
+    font-family: var(--font-handwritten);
+    font-size: 14px;
+    color: #F0A183;
+    transform: rotate(6deg);
+}
+
+.expansion-flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs);
+    list-style: none;
+    padding: 0;
+}
+
+.expansion-flow li {
+    margin: 0;
+    padding: 4px 10px;
+    border: 1px dashed #B5CDDD;
+    font-family: var(--font-technical);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.expansion-flow li {
+    position: relative;
+}
+
+.expansion-flow li + li {
+    margin-left: 22px;
+}
+
+.expansion-flow li + li::before {
+    content: "\2192";
+    position: absolute;
+    left: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: #F0A183;
+}
+
+.expansion-flow li:last-child {
+    border-style: solid;
+    border-color: #F0A183;
+    color: #F0A183;
+}
+
+.dashboard-note {
+    text-align: right;
+}
+
+/* Fill animations: JS adds .will-animate, then .is-visible when the
+   dashboard scrolls into view. Without JS, everything shows full. */
+
+.dashboard-grid.will-animate:not(.is-visible) .arr-fill,
+.dashboard-grid.will-animate:not(.is-visible) .deploy-fill {
+    transform: scaleX(0);
+}
+
+.dashboard-grid.will-animate:not(.is-visible) .account-blocks span {
+    opacity: 0;
+    transform: scale(0.3);
+}
+
+.dashboard-grid.will-animate:not(.is-visible) .ring-fill {
+    stroke-dashoffset: 87;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .arr-fill,
+    .deploy-fill,
+    .account-blocks span,
+    .ring-fill {
+        transition: none;
+    }
+
+}
+
+/* Tablet: two columns */
+
+@media (max-width: 1100px) {
+
+    .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-areas:
+            "arr accounts"
+            "deploy deploy"
+            "adoption featured";
+    }
+
+}
+
+/* Mobile: one column */
+
+@media (max-width: 640px) {
+
+    .dashboard-grid {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "arr"
+            "accounts"
+            "deploy"
+            "adoption"
+            "featured";
+    }
+
+    .featured-stamp {
+        position: static;
+        align-self: flex-start;
+        margin-top: var(--space-xs);
+    }
+
+}
+
+/* Blueprint view */
+
+.blueprint-view .dashboard-grid .metric-card {
+    background-color: rgba(5, 43, 101, 0.65);
+    border-color: rgba(180, 219, 255, 0.65);
+    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.18);
+}
+
+.blueprint-view .dashboard-grid .metric-value {
+    color: #FFFFFF;
+}
+
+.blueprint-view .account-blocks span,
+.blueprint-view .ring-mark {
+    background-color: #FFFFFF;
+    stroke: #FFFFFF;
+}
+
+.blueprint-view .ring-track {
+    stroke: rgba(180, 219, 255, 0.3);
+}
+
+.blueprint-view .ring-fill,
+.blueprint-view .deploy-fill {
+    stroke: #FFFFFF;
+    background-color: #FFFFFF;
+}
+
+.blueprint-view .arr-fill {
+    background-image: repeating-linear-gradient(
+        to right,
+        #B4DBFF 0 calc(20% - 3px),
+        transparent calc(20% - 3px) 20%
+    );
+}
+
+.blueprint-view .dashboard-grid .featured-metric {
+    background-color: #052B65;
+    border-color: #FFFFFF;
+}
+
+.blueprint-view .dashboard-grid .featured-metric .metric-value,
+.blueprint-view .featured-stamp,
+.blueprint-view .expansion-flow li:last-child {
+    color: #FFFFFF;
+    border-color: #FFFFFF;
+}
+
+
+/* -----------------------------------------
+   27b / DASHBOARD REVISION B
+   $25K becomes the centerpiece, panels get
+   nameplate strips, and a few hand-drawn marks.
+   ----------------------------------------- */
+
+/* Layout: tall featured panel on the left, 2x2 grid on the right */
+
+.dashboard-grid {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+        "featured arr accounts"
+        "featured deploy adoption";
+}
+
+/* Nameplate strip across the top of each panel */
+
+.dashboard-grid .metric-label {
+    margin: calc(var(--space-md) * -1) calc(var(--space-md) * -1) var(--space-sm);
+    padding: 10px var(--space-md) 8px calc(var(--space-md) + 8px);
+    background-color: rgba(84, 123, 153, 0.1);
+    border-bottom: 1px dashed var(--steel-blue);
+}
+
+.dashboard-grid .featured-metric .metric-label {
+    background-color: rgba(255, 255, 255, 0.06);
+    border-bottom-color: rgba(181, 205, 221, 0.5);
+}
+
+/* Tighter panels */
+
+.dashboard-grid .metric-value {
+    font-size: clamp(38px, 3.8vw, 56px);
+    margin-bottom: 4px;
+}
+
+.dashboard-grid .metric-description {
+    margin-bottom: var(--space-xs);
+}
+
+.dashboard-grid .metric-card > hr {
+    margin-top: var(--space-sm);
+}
+
+.dashboard-grid .metric-visual {
+    margin-top: auto;
+    padding-top: var(--space-sm);
+}
+
+/* Ring: smaller, value inside */
+
+.metric-adoption .adoption-readout {
+    width: min(132px, 100%);
+    margin: var(--space-xs) auto 0;
+}
+
+.metric-adoption .adoption-ring {
+    margin: 0;
+    padding-top: 0;
+}
+
+.metric-adoption .adoption-readout .metric-value {
+    font-size: clamp(28px, 2.4vw, 36px);
+}
+
+/* Featured panel: blueprint grid inside, bigger number */
+
+.dashboard-grid .featured-metric {
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
+.dashboard-grid .featured-metric .metric-value {
+    position: relative;
+    width: fit-content;
+    margin-top: auto;
+    font-size: clamp(64px, 8vw, 120px);
+}
+
+/* Hand-drawn circle around $25K */
+
+.dashboard-grid .featured-metric .metric-value::after {
+    content: "";
+    position: absolute;
+    inset: -6% -14% -12% -10%;
+    border: solid #F0A183;
+    border-width: 2px 3px 2px 1px;
+    border-radius: 52% 48% 55% 45% / 50% 55% 45% 50%;
+    transform: rotate(-5deg);
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+.dashboard-grid .featured-metric .metric-description {
+    font-size: 17px;
+    max-width: 32ch;
+    margin-top: var(--space-md);
+}
+
+/* Masking tape on the featured panel */
+
+.dashboard-grid .featured-metric .metric-label::after {
+    content: "";
+    position: absolute;
+    top: -13px;
+    left: 38%;
+    width: 92px;
+    height: 24px;
+    background-color: rgba(222, 211, 178, 0.8);
+    background-image: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.25) 0 2px,
+        transparent 2px 6px
+    );
+    box-shadow: 0 1px 2px rgba(17, 17, 17, 0.2);
+    transform: rotate(-3deg);
+}
+
+.dashboard-grid .featured-stamp {
+    top: 52px;
+}
+
+/* Closing note: sits under the featured panel, arrow pointing up at it */
+
+.dashboard-note {
+    text-align: left;
+    max-width: 44%;
+}
+
+.dashboard-note::before {
+    content: "";
+    display: inline-block;
+    width: 30px;
+    height: 34px;
+    margin-right: 10px;
+    vertical-align: bottom;
+    background-color: var(--burnt-orange);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 34'%3E%3Cpath d='M4 32 C6 20 12 10 22 4 M15 4 L23 3 L21 11' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 34'%3E%3Cpath d='M4 32 C6 20 12 10 22 4 M15 4 L23 3 L21 11' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Tablet: featured panel across the top, then 2x2 */
+
+@media (max-width: 1100px) {
+
+    .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-areas:
+            "featured featured"
+            "arr accounts"
+            "deploy adoption";
+    }
+
+    .dashboard-grid .featured-metric .metric-value {
+        margin-top: var(--space-sm);
+    }
+
+    .dashboard-note {
+        max-width: none;
+    }
+
+}
+
+/* Mobile: one column, featured first */
+
+@media (max-width: 640px) {
+
+    .dashboard-grid {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "featured"
+            "arr"
+            "accounts"
+            "deploy"
+            "adoption";
+    }
+
+    .dashboard-grid .featured-metric .metric-value {
+        font-size: clamp(56px, 18vw, 80px);
+    }
+
+}
+
+/* Blueprint view */
+
+.blueprint-view .dashboard-grid .metric-label {
+    background-color: rgba(180, 219, 255, 0.1);
+    border-bottom-color: rgba(180, 219, 255, 0.5);
+}
+
+.blueprint-view .dashboard-grid .featured-metric .metric-value::after {
+    border-color: #FFFFFF;
+}
+
+.blueprint-view .dashboard-grid .featured-metric .metric-label::after {
+    background-color: rgba(212, 234, 255, 0.35);
+}
+
+.blueprint-view .dashboard-note::before {
+    background-color: #FFFFFF;
+}
+
+
+/* -----------------------------------------
+   27c / DASHBOARD REVISION C
+   Tidy two-column small panels and a
+   drafting-instrument look for the visuals.
+   ----------------------------------------- */
+
+/* Small panels: number + description left, visual right,
+   footer along the bottom. Removes the uneven gaps. */
+
+.dashboard-grid .metric-arr,
+.dashboard-grid .metric-accounts,
+.dashboard-grid .metric-adoption {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto 1fr auto auto auto;
+    grid-template-areas:
+        "label  label"
+        "value  visual"
+        "desc   visual"
+        "rule   rule"
+        "cat    cat"
+        "src    src";
+    column-gap: var(--space-md);
+}
+
+.dashboard-grid .metric-arr > .metric-label,
+.dashboard-grid .metric-accounts > .metric-label,
+.dashboard-grid .metric-adoption > .metric-label {
+    grid-area: label;
+}
+
+.dashboard-grid .metric-arr > .metric-value,
+.dashboard-grid .metric-accounts > .metric-value,
+.dashboard-grid .metric-adoption > .metric-value {
+    grid-area: value;
+    align-self: end;
+}
+
+.dashboard-grid .metric-arr > .metric-description,
+.dashboard-grid .metric-accounts > .metric-description,
+.dashboard-grid .metric-adoption > .metric-description {
+    grid-area: desc;
+    margin-top: 0;
+    text-align: left;
+}
+
+.dashboard-grid .metric-arr > .metric-visual,
+.dashboard-grid .metric-accounts > .metric-visual,
+.dashboard-grid .metric-adoption > .adoption-readout {
+    grid-area: visual;
+    align-self: center;
+    margin: 0;
+    padding: 0;
+}
+
+.dashboard-grid .metric-arr > hr,
+.dashboard-grid .metric-accounts > hr,
+.dashboard-grid .metric-adoption > hr {
+    grid-area: rule;
+}
+
+.dashboard-grid .metric-arr > .metric-category,
+.dashboard-grid .metric-accounts > .metric-category,
+.dashboard-grid .metric-adoption > .metric-category {
+    grid-area: cat;
+}
+
+.dashboard-grid .metric-arr > .metric-source,
+.dashboard-grid .metric-accounts > .metric-source,
+.dashboard-grid .metric-adoption > .metric-source {
+    grid-area: src;
+}
+
+/* Engineering hatch used by all the fills */
+
+.dashboard-grid {
+    --hatch-ink: var(--navy);
+    --hatch-accent: var(--burnt-orange);
+}
+
+/* METRIC 01: a stack of five $1M blocks */
+
+.metric-arr .arr-scale {
+    position: relative;
+    width: 52px;
+    height: 124px;
+    padding: 0;
+}
+
+.metric-arr .arr-fill {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    border: 1px solid var(--hatch-ink);
+    background-image:
+        repeating-linear-gradient(
+            to top,
+            transparent 0 calc(20% - 3px),
+            var(--ivory) calc(20% - 3px) 20%
+        ),
+        repeating-linear-gradient(
+            45deg,
+            var(--hatch-ink) 0 1.5px,
+            transparent 1.5px 5px
+        );
+    transform-origin: center bottom;
+}
+
+.dashboard-grid.will-animate:not(.is-visible) .metric-arr .arr-fill {
+    transform: scaleY(0);
+}
+
+.metric-arr .arr-tick {
+    left: auto;
+    right: calc(100% + 6px);
+    white-space: nowrap;
+}
+
+.metric-arr .arr-tick:first-of-type {
+    bottom: -4px;
+    left: auto;
+}
+
+.metric-arr .arr-tick:last-of-type {
+    top: -4px;
+    bottom: auto;
+    right: calc(100% + 6px);
+}
+
+/* METRIC 02: 35 hatched blocks */
+
+.metric-accounts .account-blocks {
+    width: 132px;
+    gap: 3px;
+}
+
+.metric-accounts .account-blocks span {
+    border: 1px solid var(--hatch-ink);
+    background-color: transparent;
+    background-image: repeating-linear-gradient(
+        45deg,
+        var(--hatch-ink) 0 1px,
+        transparent 1px 4px
+    );
+}
+
+/* METRIC 03: hatched deployment bar */
+
+.deploy-fill {
+    background-color: transparent;
+    background-image: repeating-linear-gradient(
+        45deg,
+        var(--hatch-accent) 0 2px,
+        transparent 2px 5px
+    );
+    border: 1px solid var(--hatch-accent);
+}
+
+/* METRIC 04: thinner ring with 10% tick marks */
+
+.metric-adoption .adoption-readout {
+    width: 124px;
+}
+
+.metric-adoption .adoption-ring circle {
+    stroke-width: 4;
+}
+
+.metric-adoption .ring-ticks {
+    stroke: var(--steel-blue);
+    stroke-width: 6;
+    stroke-dasharray: 0.5 9.5;
+    stroke-dashoffset: 0.25;
+}
+
+.metric-adoption .ring-track {
+    stroke: var(--grid-line);
+    stroke-dasharray: 2 2;
+}
+
+.metric-adoption .ring-fill {
+    stroke-width: 6;
+    stroke-linecap: round;
+}
+
+.metric-adoption .ring-mark {
+    stroke: var(--navy);
+    stroke-width: 1.5;
+}
+
+.metric-adoption .ring-label {
+    font-family: var(--font-technical);
+    font-size: 15px;
+    letter-spacing: 1px;
+    fill: var(--graphite);
+}
+
+/* Mobile: visual keeps its column but shrinks */
+
+@media (max-width: 400px) {
+
+    .metric-accounts .account-blocks {
+        width: 112px;
+    }
+
+    .metric-adoption .adoption-readout {
+        width: 104px;
+    }
+
+}
+
+/* Blueprint view */
+
+.blueprint-view .dashboard-grid {
+    --hatch-ink: #D4EAFF;
+    --hatch-accent: #FFFFFF;
+}
+
+.blueprint-view .metric-arr .arr-fill {
+    background-image:
+        repeating-linear-gradient(
+            to top,
+            transparent 0 calc(20% - 3px),
+            #0A3A7C calc(20% - 3px) 20%
+        ),
+        repeating-linear-gradient(
+            45deg,
+            #D4EAFF 0 1.5px,
+            transparent 1.5px 5px
+        );
+}
+
+.blueprint-view .metric-accounts .account-blocks span {
+    background-color: transparent;
+}
+
+.blueprint-view .deploy-fill {
+    background-color: transparent;
+}
+
+.blueprint-view .metric-adoption .ring-ticks {
+    stroke: #B4DBFF;
+}
+
+.blueprint-view .metric-adoption .ring-mark {
+    stroke: #FFFFFF;
+}
+
+.blueprint-view .metric-adoption .ring-label {
+    fill: #C0D9F2;
+}
+
+
+/* =========================================
+   28 / SKETCHBOOK FOUNDATION + SHEET 01
+   Step 27.1. Applies only to pages whose
+   <body> has class="sketchbook-page"
+   (currently resume.html).
+   ========================================= */
+
+/* Extra sketchbook colors. They sit alongside the
+   original palette; blueprint view overrides them below. */
+
+.sketchbook-page {
+    --desk: #D9D5C7;
+    --sketch-paper: #FBF9F1;
+    --dot: #C9CFCC;
+    --pencil: #6B7072;
+    --pencil-light: #A3A8A6;
+    --highlight: rgba(241, 196, 83, 0.45);
+    --sticky: #F6E6A6;
+    --sticky-ink: #6C5A1D;
+    --sketch-shadow: rgba(40, 35, 20, 0.22);
+}
+
+.sketchbook-page.blueprint-view {
+    --desk: #0E1D33;
+    --sketch-paper: #0A3F8A;
+    --dot: rgba(180, 219, 255, 0.35);
+    --pencil: #B4DBFF;
+    --pencil-light: #7FA9D6;
+    --highlight: rgba(255, 255, 255, 0.2);
+    --sticky: rgba(255, 255, 255, 0.12);
+    --sticky-ink: #D4EAFF;
+    --sketch-shadow: rgba(0, 0, 0, 0.35);
+}
+
+.sketch-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+}
+
+/* The desk */
+
+body.sketchbook-page,
+body.sketchbook-page.blueprint-view {
+    background-color: var(--desk);
+    background-image: radial-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+    background-size: 5px 5px;
+}
+
+/* The open notebook: <main> becomes the page */
+
+.sketchbook-page main {
+    position: relative;
+    margin: 32px auto 48px;
+    padding: 0 56px 0 112px;
+    background-color: var(--sketch-paper);
+    background-image: radial-gradient(var(--dot) 1.1px, transparent 1.3px);
+    background-size: 22px 22px;
+    background-position: 11px 11px;
+    border-radius: 3px 8px 8px 3px;
+    box-shadow:
+        0 2px 0 rgba(255, 255, 255, 0.4),
+        0 4px 0 rgba(0, 0, 0, 0.05),
+        0 18px 40px var(--sketch-shadow);
+}
+
+/* Spiral binding */
+
+.sketchbook-page main::before {
+    content: "";
+    position: absolute;
+    top: 18px;
+    bottom: 18px;
+    left: 22px;
+    width: 44px;
+    background-image:
+        radial-gradient(circle at 34px 50%, #3B3F42 0 5px, transparent 5.5px),
+        radial-gradient(ellipse 22px 7px at 18px 50%, transparent 0 4px, #8A8F93 4.5px 6.5px, transparent 7px);
+    background-size: 44px 28px;
+    background-repeat: repeat-y;
+    pointer-events: none;
+}
+
+/* Red margin line */
+
+.sketchbook-page main::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 82px;
+    border-left: 1.5px solid var(--burnt-orange);
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+/* Pencilled lines between sheets instead of solid rules */
+
+.sketchbook-page main > section {
+    border-bottom: 1.5px dashed var(--pencil-light);
+}
+
+/* Header and footer sit on the desk, outside the notebook */
+
+.sketchbook-page .site-header {
+    background-color: transparent;
+    border-bottom: none;
+}
+
+.sketchbook-page .site-header .brand a,
+.sketchbook-page .site-header .brand span {
+    font-family: var(--font-handwritten);
+}
+
+/* Shared sketchbook helpers */
+
+.sketchbook-page .hl {
+    background: linear-gradient(transparent 50%, var(--highlight) 50% 92%, transparent 92%);
+    padding: 0 2px;
+    color: inherit;
+}
+
+.sketchbook-page .circled {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 1.5em;
+    height: 1.5em;
+    font-family: var(--font-handwritten);
+    font-size: 0.8em;
+    color: var(--burnt-orange);
+}
+
+.sketchbook-page .circled::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid var(--burnt-orange);
+    border-radius: 50%;
+    filter: url(#rough);
+}
+
+.sketchbook-page .page-no {
+    position: absolute;
+    top: var(--space-xl);
+    right: 0;
+    font-family: var(--font-handwritten);
+    font-size: 14px;
+    color: var(--pencil);
+}
+
+/* ---------- SHEET 01 ---------- */
+
+.sketchbook-page .workbench .greeting {
+    font-family: var(--font-handwritten);
+    font-size: 20px;
+    color: var(--pencil);
+}
+
+.sketchbook-page .workbench h1 .name-line {
+    white-space: nowrap;
+}
+
+.sketchbook-page .workbench-tagline {
+    font-family: var(--font-handwritten);
+    font-style: normal;
+    color: var(--navy);
+}
+
+/* Pencil construction lines, ink cube */
+
+.sketchbook-page .sketch-construction {
+    stroke: var(--pencil-light);
+    opacity: 0.9;
+}
+
+.sketchbook-page .sketch-hidden {
+    stroke: var(--steel-blue);
+}
+
+.sketchbook-page .sketch-cube {
+    stroke: var(--navy);
+    stroke-width: 2.4;
+}
+
+.sketchbook-page .sketch-dimensions,
+.sketchbook-page .sketch-dimensions text {
+    stroke: var(--pencil);
+}
+
+.sketchbook-page .sketch-dimensions text {
+    stroke: none;
+    fill: var(--pencil);
+    font-family: var(--font-handwritten);
+    font-size: 12px;
+    letter-spacing: 0;
+}
+
+.sketchbook-page .development-stamp {
+    background-color: var(--sketch-paper);
+}
+
+/* Introduction written straight onto the page (no box) */
+
+.sketchbook-page .workbench .personal-introduction,
+.sketchbook-page.blueprint-view .workbench .personal-introduction {
+    background: none;
+    border: none;
+    padding: 0;
+}
+
+/* Designer specs on a sticky note with a paper clip */
+
+.sketchbook-page .workbench-sidebar .profile-specifications,
+.sketchbook-page.blueprint-view .workbench-sidebar .profile-specifications {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 6px 14px;
+    padding: 30px 22px 20px;
+    background: var(--sticky);
+    border: none;
+    box-shadow: 2px 6px 12px var(--sketch-shadow);
+    transform: rotate(1.5deg);
+}
+
+.sketchbook-page .workbench-sidebar .specification {
+    display: contents;
+}
+
+.sketchbook-page .workbench-sidebar .specification span {
+    margin: 0;
+    padding-top: 3px;
+    font-size: 10px;
+    color: var(--sticky-ink);
+}
+
+.sketchbook-page .workbench-sidebar .specification p {
+    font-family: var(--font-handwritten);
+    font-size: 15px;
+    font-weight: normal;
+    color: var(--navy);
+}
+
+/* Folded corner on the sticky note */
+
+.sketchbook-page .workbench-sidebar .profile-specifications::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    border-style: solid;
+    border-width: 0 0 18px 18px;
+    border-color: transparent transparent var(--sketch-paper) rgba(0, 0, 0, 0.12);
+}
+
+.sketchbook-page .paper-clip {
+    position: absolute;
+    top: -22px;
+    left: 26px;
+    z-index: 2;
+    width: 18px;
+    height: 58px;
+    border: 2.5px solid #8C949A;
+    border-radius: 10px;
+}
+
+.sketchbook-page .paper-clip::after {
+    content: "";
+    position: absolute;
+    left: 3px;
+    top: 8px;
+    width: 7px;
+    height: 36px;
+    border: 2.5px solid #8C949A;
+    border-top: none;
+    border-radius: 0 0 6px 6px;
+}
+
+/* "Currently on my mind": hand-drawn box */
+
+.sketchbook-page .on-my-mind,
+.sketchbook-page.blueprint-view .on-my-mind {
+    background: none;
+    border: none;
+}
+
+.sketchbook-page .on-my-mind::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid var(--navy);
+    border-radius: 3px;
+    filter: url(#rough);
+    pointer-events: none;
+}
+
+.sketchbook-page .on-my-mind li::before {
+    font-family: var(--font-handwritten);
+    font-size: 20px;
+    top: -4px;
+}
+
+/* Manifesto: numbered, stepping across the page */
+
+.sketchbook-page .workbench-manifesto {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-lg);
+    font-family: var(--font-handwritten);
+    font-size: clamp(20px, 2.6vw, 28px);
+    line-height: 1.6;
+    color: var(--navy);
+}
+
+.sketchbook-page .workbench-manifesto li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+}
+
+.sketchbook-page .workbench-manifesto li:nth-child(2) { padding-left: 1.5em; }
+.sketchbook-page .workbench-manifesto li:nth-child(3) { padding-left: 3em; color: var(--burnt-orange); }
+
+/* Mobile: narrower binding and margins */
+
+@media (max-width: 800px) {
+
+    .sketchbook-page main {
+        width: 96%;
+        padding: 0 18px 0 64px;
+    }
+
+    .sketchbook-page main::before { left: 6px; }
+    .sketchbook-page main::after { left: 54px; }
+
+}
+
+@media (max-width: 480px) {
+
+    .sketchbook-page .page-no { display: none; }
+
+    /* Sticky note: label above value so nothing breaks mid-word */
+    .sketchbook-page .workbench-sidebar .profile-specifications,
+    .sketchbook-page.blueprint-view .workbench-sidebar .profile-specifications {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+    .sketchbook-page .workbench-sidebar .specification p {
+        margin-bottom: 8px;
+    }
+
+}
+
+/* Keep decorations (coffee ring, arrowheads) from widening the page */
+
+.sketchbook-page main {
+    overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sketchbook-page .workbench-sidebar .profile-specifications { transform: none; }
+
+}
+
+/* Blueprint view: white ink */
+
+.sketchbook-page.blueprint-view .sketch-cube { stroke: #FFFFFF; }
+.sketchbook-page.blueprint-view .workbench-tagline { color: #FFFFFF; }
+.sketchbook-page.blueprint-view .workbench-manifesto { color: #FFFFFF; }
+.sketchbook-page.blueprint-view .on-my-mind::before { border-color: #FFFFFF; }
+
+.sketchbook-page.blueprint-view .workbench-sidebar .specification p {
+    color: #FFFFFF;
+}
+
+
+/* -----------------------------------------
+   28b / SKETCHBOOK: SHEET 02
+   Step 27.2. Pencil past, inked present,
+   hand-drawn line and frame.
+   ----------------------------------------- */
+
+/* Hand-drawn line, ticks and dots */
+
+.sketchbook-page .revision-timeline .revision-stage::after,
+.sketchbook-page .revision-timeline .revision-stage::before,
+.sketchbook-page .revision-timeline::after {
+    filter: url(#rough);
+}
+
+/* Past revisions in pencil */
+
+.sketchbook-page .revision-timeline .revision-stage.established,
+.sketchbook-page .revision-timeline .revision-stage.established h3 {
+    color: var(--pencil);
+}
+
+.sketchbook-page .revision-timeline .revision-stage.established::after {
+    --rail: var(--pencil);
+}
+
+.sketchbook-page .revision-timeline .revision-stage.established::before {
+    border-color: var(--pencil);
+    background-color: var(--pencil);
+}
+
+.sketchbook-page .revision-timeline .revision-stage.future,
+.sketchbook-page .revision-timeline .revision-stage.future h3 {
+    color: var(--pencil);
+}
+
+.sketchbook-page .revision-timeline .revision-stage.future::after {
+    --rail: var(--pencil-light);
+}
+
+.sketchbook-page .revision-timeline .revision-stage.future::before {
+    border-color: var(--pencil-light);
+}
+
+/* Current revision: inked, with a hand-drawn frame.
+   The real border stays (transparent) so the line and
+   node keep their exact positions. */
+
+.sketchbook-page .revision-timeline .revision-stage.current {
+    border-color: transparent;
+    background-color: rgba(255, 255, 255, 0.55);
+    box-shadow: none;
+}
+
+.sketchbook-page .revision-timeline .sketch-frame {
+    position: absolute;
+    inset: -4px -1px -1px;
+    border: 1.5px solid var(--navy);
+    border-top: 3px solid var(--burnt-orange);
+    border-radius: 3px;
+    filter: url(#rough);
+    pointer-events: none;
+}
+
+.sketchbook-page .revision-timeline .revision-stage.current::before {
+    box-shadow:
+        0 0 0 5px var(--sketch-paper),
+        0 0 0 7px var(--burnt-orange);
+}
+
+/* Subtitles follow the stage's pencil or ink color */
+
+.sketchbook-page .revision-timeline .revision-subtitle {
+    color: inherit;
+}
+
+/* Blueprint view */
+
+.sketchbook-page.blueprint-view .revision-timeline .revision-stage.current {
+    background-color: rgba(5, 43, 101, 0.6);
+}
+
+.sketchbook-page.blueprint-view .revision-timeline .sketch-frame {
+    border-color: #FFFFFF;
+}
+
+.sketchbook-page.blueprint-view .revision-timeline .revision-stage.current::before {
+    box-shadow:
+        0 0 0 5px var(--sketch-paper),
+        0 0 0 7px #FFFFFF;
+}
+
+
+/* -----------------------------------------
+   28c / SHEET 02: STRONGER CURRENT STAGE
+   Step 27.2b
+   ----------------------------------------- */
+
+/* Panel lifts off the page */
+
+.sketchbook-page .revision-timeline .revision-stage.current {
+    background-color: rgba(255, 255, 255, 0.8);
+    box-shadow: 8px 10px 0 rgba(193, 92, 54, 0.14);
+}
+
+/* Bigger title with a highlighter swipe */
+
+.sketchbook-page .revision-timeline .revision-stage.current h3 {
+    display: inline;
+    font-size: clamp(24px, 2.1vw, 30px);
+    line-height: 1.35;
+    background: linear-gradient(
+        100deg,
+        transparent 0 1%,
+        var(--highlight) 2% 97%,
+        transparent 98%
+    );
+    background-size: 100% 55%;
+    background-position: 0 85%;
+    background-repeat: no-repeat;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+.sketchbook-page .revision-timeline .revision-stage.current .revision-number {
+    display: block;
+    margin-bottom: var(--space-xs);
+}
+
+.sketchbook-page .revision-timeline .revision-stage.current h3 + .revision-subtitle {
+    margin-top: var(--space-sm);
+}
+
+/* Hand-scribbled double circle around the current dot.
+   Drawn on the sketch frame, which already has the
+   hand-drawn filter. */
+
+.sketchbook-page .revision-timeline .sketch-frame::before,
+.sketchbook-page .revision-timeline .sketch-frame::after {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: -56px;
+    width: 64px;
+    height: 44px;
+    border: 2px solid var(--burnt-orange);
+    border-radius: 50%;
+    transform: rotate(-16deg);
+}
+
+.sketchbook-page .revision-timeline .sketch-frame::after {
+    left: 13px;
+    top: -61px;
+    width: 54px;
+    height: 54px;
+    border-width: 1.5px;
+    border-radius: 46% 54% 50% 50%;
+    transform: rotate(24deg);
+    opacity: 0.7;
+}
+
+@media (max-width: 1100px) {
+
+    .sketchbook-page .revision-timeline .sketch-frame::before,
+    .sketchbook-page .revision-timeline .sketch-frame::after {
+        left: -67px;
+        top: 16px;
+    }
+
+    .sketchbook-page .revision-timeline .sketch-frame::after {
+        left: -61px;
+        top: 11px;
+    }
+
+}
+
+/* Blueprint view */
+
+.sketchbook-page.blueprint-view .revision-timeline .revision-stage.current {
+    background-color: rgba(5, 43, 101, 0.8);
+    box-shadow: 8px 10px 0 rgba(0, 0, 0, 0.22);
+}
+
+.sketchbook-page.blueprint-view .revision-timeline .sketch-frame::before,
+.sketchbook-page.blueprint-view .revision-timeline .sketch-frame::after {
+    border-color: #FFFFFF;
+}
+
+
+/* -----------------------------------------
+   28d / SKETCHBOOK: SHEET 03
+   Step 27.3. Metrics written on the page,
+   $25K on a taped index card, hand-drawn visuals.
+   ----------------------------------------- */
+
+/* Small metrics: no boxes, written straight on the page */
+
+.sketchbook-page .dashboard-grid .metric-card,
+.sketchbook-page.blueprint-view .dashboard-grid .metric-card {
+    background: none;
+    border: none;
+    box-shadow: none;
+}
+
+.sketchbook-page .dashboard-grid .metric-card::before,
+.sketchbook-page .dashboard-grid .metric-card::after {
+    content: none;
+}
+
+.sketchbook-page .dashboard-grid .metric-label,
+.sketchbook-page.blueprint-view .dashboard-grid .metric-label {
+    margin: 0 0 var(--space-xs);
+    padding: 0;
+    background: none;
+    border: none;
+}
+
+.sketchbook-page .dashboard-grid hr {
+    border-top: 1.5px dashed var(--pencil-light);
+}
+
+.sketchbook-page .dashboard-grid .metric-source {
+    font-family: var(--font-handwritten);
+    letter-spacing: 0;
+    color: var(--pencil);
+}
+
+.sketchbook-page .dashboard-grid .metric-source::before {
+    content: "src: ";
+    font-family: var(--font-technical);
+}
+
+/* Hand-drawn visuals */
+
+.sketchbook-page .metric-arr .arr-fill,
+.sketchbook-page .deploy-track,
+.sketchbook-page .adoption-ring circle,
+.sketchbook-page .adoption-ring line {
+    filter: url(#rough);
+}
+
+/* 35 accounts as tally marks */
+
+.sketchbook-page .metric-accounts .tally {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    width: 160px;
+}
+
+.sketchbook-page .tally svg {
+    width: 34px;
+    height: 30px;
+    transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+}
+
+.sketchbook-page .tally g {
+    filter: url(#rough);
+}
+
+.sketchbook-page .tally line {
+    stroke: var(--navy);
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.sketchbook-page .tally .cross {
+    stroke: var(--burnt-orange);
+}
+
+.sketchbook-page .tally svg:nth-child(2) { transition-delay: 0.06s; }
+.sketchbook-page .tally svg:nth-child(3) { transition-delay: 0.12s; }
+.sketchbook-page .tally svg:nth-child(4) { transition-delay: 0.18s; }
+.sketchbook-page .tally svg:nth-child(5) { transition-delay: 0.24s; }
+.sketchbook-page .tally svg:nth-child(6) { transition-delay: 0.3s; }
+.sketchbook-page .tally svg:nth-child(7) { transition-delay: 0.36s; }
+
+.sketchbook-page .dashboard-grid.will-animate:not(.is-visible) .tally svg {
+    opacity: 0;
+    transform: translateY(4px);
+}
+
+/* $25K on a taped, lined index card */
+
+.sketchbook-page .dashboard-grid .featured-metric,
+.sketchbook-page.blueprint-view .dashboard-grid .featured-metric {
+    align-self: start;
+    color: var(--black);
+    background-color: #FFFDF6;
+    background-image:
+        linear-gradient(transparent 62px, rgba(193, 92, 54, 0.5) 62px 63.5px, transparent 63.5px),
+        repeating-linear-gradient(transparent 0 27px, rgba(84, 123, 153, 0.25) 27px 28px);
+    background-size: auto;
+    background-position: 0 0, 0 62px;
+    border: none;
+    box-shadow: 3px 8px 18px var(--sketch-shadow);
+    transform: rotate(-1.2deg);
+}
+
+.sketchbook-page .dashboard-grid .featured-metric .metric-label,
+.sketchbook-page .dashboard-grid .featured-metric .metric-category,
+.sketchbook-page .dashboard-grid .featured-metric .metric-source::before {
+    color: var(--steel-blue);
+}
+
+.sketchbook-page .dashboard-grid .featured-metric .metric-source,
+.sketchbook-page .dashboard-grid .featured-metric .metric-description {
+    color: var(--black);
+}
+
+.sketchbook-page .dashboard-grid .featured-metric .metric-value {
+    color: var(--burnt-orange);
+}
+
+/* Ink circle around $25K */
+.sketchbook-page .dashboard-grid .featured-metric .metric-value::after {
+    border-color: var(--navy);
+}
+
+.sketchbook-page .dashboard-grid .featured-metric hr {
+    border-top-color: var(--pencil-light);
+}
+
+/* "Personal favorite" as a handwritten scrawl */
+.sketchbook-page .dashboard-grid .featured-stamp {
+    top: 14px;
+    right: 20px;
+    border: none;
+    padding: 0;
+    font-size: 16px;
+    color: var(--burnt-orange);
+}
+
+/* Flow written by hand instead of boxed chips */
+.sketchbook-page .expansion-flow li {
+    border: none;
+    padding: 0;
+    font-family: var(--font-handwritten);
+    font-size: 15px;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--navy);
+}
+
+.sketchbook-page .expansion-flow li:last-child {
+    color: var(--burnt-orange);
+}
+
+.sketchbook-page .expansion-flow li + li::before {
+    color: var(--burnt-orange);
+}
+
+@media (max-width: 480px) {
+
+    .sketchbook-page .metric-accounts .tally {
+        width: 104px;
+        gap: 4px 6px;
+    }
+
+    .sketchbook-page .tally svg {
+        width: 24px;
+        height: 22px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sketchbook-page .dashboard-grid .featured-metric { transform: none; }
+    .sketchbook-page .tally svg { transition: none; }
+
+}
+
+/* Blueprint view: card turns into a translucent sheet */
+
+.sketchbook-page.blueprint-view .dashboard-grid .featured-metric {
+    background-color: rgba(5, 43, 101, 0.75);
+    background-image:
+        linear-gradient(transparent 62px, rgba(255, 211, 189, 0.5) 62px 63.5px, transparent 63.5px),
+        repeating-linear-gradient(transparent 0 27px, rgba(180, 219, 255, 0.2) 27px 28px);
+}
+
+.sketchbook-page.blueprint-view .dashboard-grid .featured-metric .metric-value::after,
+.sketchbook-page.blueprint-view .tally line {
+    border-color: #FFFFFF;
+    stroke: #FFFFFF;
+}
+
+.sketchbook-page.blueprint-view .expansion-flow li,
+.sketchbook-page.blueprint-view .dashboard-grid .featured-metric .metric-source,
+.sketchbook-page.blueprint-view .dashboard-grid .featured-metric .metric-description {
+    color: #FFFFFF;
+}
+
+
+/* -----------------------------------------
+   28e / SHEET 03: LAYOUT AND SPACING
+   Step 27.3b
+   ----------------------------------------- */
+
+/* Rows size to their content instead of stretching,
+   so the right-hand metrics end level with the card */
+
+.sketchbook-page .dashboard-grid {
+    align-items: start;
+    row-gap: var(--space-md);
+    column-gap: var(--space-lg);
+}
+
+.sketchbook-page .dashboard-grid .metric-arr,
+.sketchbook-page .dashboard-grid .metric-accounts,
+.sketchbook-page .dashboard-grid .metric-adoption {
+    grid-template-rows: auto auto auto auto auto auto;
+    padding: var(--space-xs) 0 0;
+}
+
+.sketchbook-page .dashboard-grid .metric-deployment {
+    padding: var(--space-xs) 0 0;
+}
+
+.sketchbook-page .dashboard-grid .metric-card > hr {
+    margin: var(--space-sm) 0 var(--space-xs);
+}
+
+.sketchbook-page .dashboard-grid .metric-source {
+    margin-top: 2px;
+}
+
+/* Tallies a little narrower so the description has room */
+
+.sketchbook-page .metric-accounts .tally {
+    width: 130px;
+    gap: 4px 8px;
+}
+
+.sketchbook-page .tally svg {
+    width: 28px;
+    height: 26px;
+}
+
+/* Card: a bit more breathing room inside */
+
+.sketchbook-page .dashboard-grid .featured-metric {
+    padding: var(--space-lg) var(--space-md) var(--space-md);
+}
+
+.sketchbook-page .dashboard-grid .featured-metric .metric-value {
+    margin-top: var(--space-sm);
+}
+
+.sketchbook-page .dashboard-grid .featured-metric .expansion-flow {
+    margin-top: var(--space-sm);
+}
+
+/* Closing note tucked under the card */
+
+.sketchbook-page .dashboard-note {
+    margin-top: var(--space-md);
+}
+
+/* Tablet: card across the top, then two columns */
+
+@media (max-width: 1100px) {
+
+    .sketchbook-page .dashboard-grid .featured-metric {
+        max-width: 560px;
+    }
+
+}
+
+/* Phones: shrink tallies again (keeps the earlier phone sizes) */
+
+@media (max-width: 480px) {
+
+    .sketchbook-page .metric-accounts .tally {
+        width: 104px;
+        gap: 4px 6px;
+    }
+
+    .sketchbook-page .tally svg {
+        width: 24px;
+        height: 22px;
+    }
+
+}
+
+
+/* -----------------------------------------
+   28f / SKETCHBOOK: SHEET 04
+   Step 27.4. Experience as logbook entries
+   that open and close (<details>, no JS needed).
+   ----------------------------------------- */
+
+.sketchbook-page .experience-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-md);
+}
+
+/* Entry: no card, a hand-drawn frame instead */
+
+.sketchbook-page .log-entry,
+.sketchbook-page.blueprint-view .log-entry {
+    position: relative;
+    display: block;
+    padding: 0;
+    background: none;
+    border: none;
+}
+
+.sketchbook-page .log-entry::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid var(--navy);
+    border-radius: 3px;
+    filter: url(#rough);
+    pointer-events: none;
+}
+
+.sketchbook-page .log-entry.current-role {
+    background-color: rgba(255, 255, 255, 0.6);
+}
+
+.sketchbook-page .log-entry.current-role::before {
+    border-top: 3px solid var(--burnt-orange);
+}
+
+/* Earlier jobs: pencilled, dashed frame */
+
+.sketchbook-page .log-entry.archived::before {
+    border: 1.5px dashed var(--pencil-light);
+}
+
+.sketchbook-page .log-entry.archived,
+.sketchbook-page .log-entry.archived h3,
+.sketchbook-page .log-entry.archived .job-title {
+    color: var(--pencil);
+}
+
+/* Summary row: the part you click */
+
+.sketchbook-page .log-summary {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr) auto;
+    grid-template-areas:
+        "num    title  tog"
+        "status job    tog"
+        ".      date   tog";
+    column-gap: var(--space-md);
+    align-items: baseline;
+    padding: var(--space-md);
+    cursor: pointer;
+    list-style: none;
+}
+
+.sketchbook-page .log-summary::-webkit-details-marker {
+    display: none;
+}
+
+.sketchbook-page .log-summary:focus-visible {
+    outline: 2px solid var(--burnt-orange);
+    outline-offset: 4px;
+}
+
+.sketchbook-page .log-summary .experience-number { grid-area: num; }
+
+.sketchbook-page .log-summary .experience-status {
+    grid-area: status;
+    margin: 0;
+}
+
+.sketchbook-page .log-summary h3 {
+    grid-area: title;
+    margin: 0;
+    font-size: clamp(24px, 2.4vw, 32px);
+}
+
+.sketchbook-page .log-summary .job-title {
+    grid-area: job;
+    margin: 0;
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-weight: normal;
+}
+
+.sketchbook-page .log-summary .employment-date {
+    grid-area: date;
+    margin: 0;
+    font-family: var(--font-handwritten);
+    color: var(--pencil);
+}
+
+/* "open +" / "close -" scrawl on the right */
+
+.sketchbook-page .log-toggle {
+    grid-area: tog;
+    align-self: center;
+    font-family: var(--font-handwritten);
+    font-size: 15px;
+    color: var(--burnt-orange);
+    white-space: nowrap;
+}
+
+.sketchbook-page .log-entry details:not([open]) .log-toggle::after {
+    content: "open +";
+}
+
+.sketchbook-page .log-entry details[open] .log-toggle::after {
+    content: "close \2212";
+}
+
+.sketchbook-page .log-summary:hover .log-toggle {
+    text-decoration: underline wavy;
+}
+
+/* Body */
+
+.sketchbook-page .log-body {
+    padding: 0 var(--space-md) var(--space-md) calc(150px + var(--space-md) * 2);
+}
+
+.sketchbook-page .log-body hr {
+    border-top: 1.5px dashed var(--pencil-light);
+    margin: 0 0 var(--space-sm);
+}
+
+.sketchbook-page .log-body h4 {
+    font-family: var(--font-handwritten);
+    font-size: 16px;
+    color: var(--burnt-orange);
+}
+
+.sketchbook-page .log-body .contributions li::marker {
+    content: "\2013  ";
+    color: var(--pencil);
+}
+
+/* Tags written in the margin like hashtags */
+
+.sketchbook-page .log-body .technology-tags {
+    gap: 4px 16px;
+    padding-top: var(--space-xs);
+}
+
+.sketchbook-page .log-body .technology-tags span {
+    padding: 0;
+    background: none;
+    border: none;
+    font-family: var(--font-handwritten);
+    font-size: 14px;
+    color: var(--steel-blue);
+}
+
+.sketchbook-page .log-body .technology-tags span::before {
+    content: "#";
+    color: var(--pencil-light);
+}
+
+/* Phones: stack the summary */
+
+@media (max-width: 700px) {
+
+    .sketchbook-page .log-summary {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "num    tog"
+            "status tog"
+            "title  title"
+            "job    job"
+            "date   date";
+        row-gap: 2px;
+    }
+
+    .sketchbook-page .log-summary h3 {
+        margin-top: var(--space-xs);
+    }
+
+    .sketchbook-page .log-body {
+        padding: 0 var(--space-md) var(--space-md);
+    }
+
+}
+
+/* Blueprint view */
+
+.sketchbook-page.blueprint-view .log-entry::before {
+    border-color: #FFFFFF;
+}
+
+.sketchbook-page.blueprint-view .log-entry.current-role {
+    background-color: rgba(5, 43, 101, 0.6);
+}
+
+.sketchbook-page.blueprint-view .log-entry.archived::before {
+    border-color: var(--pencil-light);
+}
+
+
+/* -----------------------------------------
+   28g / SKETCHBOOK: SHEET 05
+   Step 27.5. Exploded layer sketch with
+   phase buttons and a hand-drawn phase card.
+   ----------------------------------------- */
+
+.mind-layout {
+    display: grid;
+    grid-template-columns: minmax(260px, 1fr) minmax(0, 1.2fr);
+    gap: var(--space-lg);
+    align-items: center;
+    margin-top: var(--space-lg);
+}
+
+/* The exploded drawing */
+
+.layer-stack {
+    text-align: center;
+}
+
+.layers-svg {
+    display: block;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+    overflow: visible;
+}
+
+.layers-svg .stack-label {
+    font-family: var(--font-technical);
+    font-size: 11px;
+    letter-spacing: 2px;
+    fill: var(--steel-blue);
+}
+
+.layers-svg .layer {
+    cursor: pointer;
+    transition: transform 0.5s ease;
+}
+
+.layers-svg .layer polygon {
+    fill: var(--sketch-paper, var(--ivory));
+    stroke: var(--pencil, var(--graphite));
+    stroke-width: 1.6;
+}
+
+.layers-svg .layer text {
+    font-family: var(--font-handwritten);
+    font-size: 15px;
+    fill: var(--pencil, var(--graphite));
+}
+
+.layers-svg .layer.active polygon {
+    fill: var(--highlight, rgba(193, 92, 54, 0.15));
+    stroke: var(--burnt-orange);
+    stroke-width: 2.6;
+}
+
+.layers-svg .layer.active text {
+    fill: var(--burnt-orange);
+}
+
+/* Reassembled: all layers slide together */
+
+.layer-stack.assembled .layer {
+    transform: translateY(0) !important;
+}
+
+/* The toggle only makes sense with JavaScript */
+
+.explode-toggle {
+    display: none;
+    margin-top: var(--space-sm);
+    padding: 6px 14px;
+    border: 1.5px dashed var(--pencil, var(--graphite));
+    background: transparent;
+    color: var(--navy);
+    font-family: var(--font-technical);
+    font-size: 12px;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.js-enabled .explode-toggle {
+    display: inline-block;
+}
+
+.explode-toggle:focus-visible {
+    outline: 2px solid var(--burnt-orange);
+    outline-offset: 3px;
+}
+
+/* Phase buttons: hand-labelled tabs */
+
+.phase-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin-bottom: var(--space-sm);
+}
+
+.sketchbook-page .phase-buttons .phase-node,
+.sketchbook-page.blueprint-view .phase-buttons .phase-node {
+    display: inline-flex;
+    gap: 6px;
+    align-items: baseline;
+    padding: 6px 14px;
+    border: 1.5px dashed var(--pencil);
+    background: transparent;
+    color: var(--navy);
+    font-family: var(--font-technical);
+    font-size: 12px;
+    letter-spacing: 1px;
+    box-shadow: none;
+    transform: none;
+}
+
+.sketchbook-page .phase-buttons .phase-node .phase-name {
+    font-family: var(--font-handwritten);
+    font-size: 15px;
+    letter-spacing: 0;
+}
+
+.sketchbook-page .phase-buttons .phase-node.active,
+.sketchbook-page.blueprint-view .phase-buttons .phase-node.active {
+    border-style: solid;
+    border-color: var(--burnt-orange);
+    color: var(--burnt-orange);
+    background: none;
+    box-shadow: none;
+}
+
+/* Phase card with a hand-drawn frame */
+
+.sketchbook-page .mind-panel .phase-details,
+.sketchbook-page.blueprint-view .mind-panel .phase-details {
+    position: relative;
+    min-height: 210px;
+    padding: var(--space-md);
+    background: none;
+    border: none;
+}
+
+.sketchbook-page .mind-panel .phase-details::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid var(--navy);
+    border-radius: 3px;
+    filter: url(#rough);
+    pointer-events: none;
+}
+
+.sketchbook-page .mind-panel .phase-label,
+.sketchbook-page .mind-panel .output-label {
+    display: block;
+    font-family: var(--font-technical);
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--steel-blue);
+}
+
+.sketchbook-page .mind-panel .phase-output {
+    margin-top: var(--space-sm);
+}
+
+.sketchbook-page .mind-panel #phase-output {
+    font-family: var(--font-handwritten);
+    color: var(--burnt-orange);
+}
+
+.sketchbook-page .mind-panel #phase-output::before {
+    content: "\2192\00a0";
+}
+
+.coffee-note {
+    font-size: 16px;
+    transform: rotate(-1.5deg);
+    transform-origin: left;
+}
+
+/* Tablet and phones: stack */
+
+@media (max-width: 900px) {
+
+    .mind-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .layers-svg {
+        max-width: 300px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .layers-svg .layer { transition: none; }
+    .coffee-note { transform: none; }
+
+}
+
+/* Blueprint view */
+
+.sketchbook-page.blueprint-view .mind-panel .phase-details::before {
+    border-color: #FFFFFF;
+}
+
+.sketchbook-page.blueprint-view .phase-buttons .phase-node {
+    color: #FFFFFF;
+}
+
+.blueprint-view .explode-toggle {
+    color: #FFFFFF;
+}
+
+
+/* -----------------------------------------
+   28h / SKETCHBOOK: SHEET 06
+   Step 27.6. A sketched toolbox with four
+   drawers, and a hand-ruled notebook table.
+   ----------------------------------------- */
+
+/* Toolbox handle */
+
+.toolbox-handle {
+    display: none;
+}
+
+.sketchbook-page .toolbox-handle {
+    display: block;
+    width: 96px;
+    height: 18px;
+    margin: var(--space-lg) auto -2px;
+    border: 2px solid var(--navy);
+    border-bottom: none;
+    border-radius: 12px 12px 0 0;
+    filter: url(#rough);
+}
+
+/* The box: one hand-drawn outline, four drawers inside */
+
+.sketchbook-page .toolkit-grid {
+    position: relative;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    margin-top: 0;
+}
+
+.sketchbook-page .toolkit-grid::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--navy);
+    border-radius: 4px;
+    filter: url(#rough);
+    pointer-events: none;
+}
+
+.sketchbook-page .toolset-card,
+.sketchbook-page.blueprint-view .toolset-card {
+    position: relative;
+    padding: var(--space-md) var(--space-md) var(--space-sm);
+    background: none;
+    border: none;
+}
+
+/* Drawer dividers */
+
+.sketchbook-page .toolset-card + .toolset-card::before {
+    content: "";
+    position: absolute;
+    top: 14px;
+    bottom: 14px;
+    left: 0;
+    border-left: 1.5px dashed var(--pencil-light);
+}
+
+/* Drawer pull under each heading */
+
+.sketchbook-page .toolset-card hr {
+    width: 36px;
+    height: 8px;
+    margin: 4px 0 var(--space-sm);
+    border: 1.5px solid var(--pencil);
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+}
+
+.sketchbook-page .toolset-card h3 {
+    font-size: clamp(18px, 1.6vw, 22px);
+    margin-bottom: 0;
+}
+
+.sketchbook-page .toolset-skills {
+    list-style: none;
+    padding-left: 0;
+}
+
+.sketchbook-page .toolset-skills li {
+    font-family: var(--font-handwritten);
+    font-size: 15px;
+    padding: 2px 0;
+    color: var(--navy);
+}
+
+.sketchbook-page .toolset-skills li::before {
+    content: "\2013\00a0\00a0";
+    color: var(--pencil-light);
+}
+
+/* Hand-ruled table (same table, caption and structure) */
+
+.sketchbook-page .technical-applications,
+.sketchbook-page.blueprint-view .technical-applications {
+    margin-top: var(--space-lg);
+    background: none;
+}
+
+.sketchbook-page .technical-applications th,
+.sketchbook-page .technical-applications td {
+    border: none;
+    border-bottom: 1px solid var(--pencil-light);
+}
+
+.sketchbook-page .technical-applications th,
+.sketchbook-page.blueprint-view .technical-applications th {
+    background: none;
+    color: var(--burnt-orange);
+    font-family: var(--font-handwritten);
+    font-size: 16px;
+    border-bottom: 2px solid var(--navy);
+}
+
+.sketchbook-page .technical-applications tbody tr:nth-child(even),
+.sketchbook-page.blueprint-view .technical-applications tbody tr:nth-child(even) {
+    background: none;
+}
+
+.sketchbook-page .technical-applications tbody tr:hover,
+.sketchbook-page.blueprint-view .technical-applications tbody tr:hover {
+    background-color: var(--highlight);
+}
+
+/* Tablet: 2 x 2 drawers; phones: one column */
+
+@media (max-width: 900px) {
+
+    .sketchbook-page .toolkit-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sketchbook-page .toolset-card:nth-child(3)::before {
+        content: none;
+    }
+
+    .sketchbook-page .toolset-card:nth-child(n + 3) {
+        border-top: 1.5px dashed var(--pencil-light);
+    }
+
+}
+
+@media (max-width: 520px) {
+
+    .sketchbook-page .toolkit-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sketchbook-page .toolset-card + .toolset-card::before {
+        content: none;
+    }
+
+    .sketchbook-page .toolset-card + .toolset-card {
+        border-top: 1.5px dashed var(--pencil-light);
+    }
+
+    .sketchbook-page .technical-applications {
+        table-layout: auto;
+        overflow-wrap: normal;
+    }
+
+    .sketchbook-page .technical-applications th,
+    .sketchbook-page .technical-applications td {
+        padding: 6px 3px;
+        font-size: 11px;
+        hyphens: auto;
+    }
+
+    .sketchbook-page .technical-applications th {
+        font-size: 12px;
+    }
+
+}
+
+/* Blueprint view */
+
+.sketchbook-page.blueprint-view .toolkit-grid::before,
+.sketchbook-page.blueprint-view .toolbox-handle {
+    border-color: #FFFFFF;
+}
+
+.sketchbook-page.blueprint-view .toolset-skills li {
+    color: #FFFFFF;
+}
+
+.sketchbook-page.blueprint-view .technical-applications th {
+    border-bottom-color: #FFFFFF;
+}
+
+
+/* -----------------------------------------
+   28i / SKETCHBOOK: SHEET 07
+   Step 27.7. Migration Toolkit as a tabbed
+   notebook; AI Assistant as a pencilled
+   "in development" sketch.
+   ----------------------------------------- */
+
+/* Project cards: hand-drawn frames instead of boxes */
+
+.sketchbook-page .project-card,
+.sketchbook-page.blueprint-view .project-card {
+    position: relative;
+    background: none;
+    border: none;
+}
+
+.sketchbook-page .project-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid var(--navy);
+    border-radius: 4px;
+    filter: url(#rough);
+    pointer-events: none;
+}
+
+.sketchbook-page .featured-project {
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+.sketchbook-page .featured-project::before {
+    border-top: 3px solid var(--burnt-orange);
+}
+
+.sketchbook-page .development-project::before {
+    border: 1.5px dashed var(--pencil-light);
+}
+
+.sketchbook-page .project-card h3 {
+    font-size: clamp(30px, 4vw, 48px);
+}
+
+/* Notebook tabs (only when JavaScript is running) */
+
+.notebook-tabs {
+    display: none;
+}
+
+.js-enabled .notebook-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: var(--space-md);
+    border-bottom: 1.5px solid var(--navy);
+}
+
+.notebook-tabs [role="tab"] {
+    margin-bottom: -1.5px;
+    padding: 8px 18px 6px;
+    border: 1.5px solid var(--pencil-light);
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    background: var(--sketch-paper, var(--ivory));
+    color: var(--pencil, var(--graphite));
+    font-family: var(--font-handwritten);
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.notebook-tabs [role="tab"][aria-selected="true"] {
+    border-color: var(--navy);
+    border-bottom: 1.5px solid var(--sketch-paper, var(--ivory));
+    color: var(--burnt-orange);
+}
+
+.notebook-tabs [role="tab"]:focus-visible {
+    outline: 2px solid var(--burnt-orange);
+    outline-offset: 2px;
+}
+
+/* Panels: headed sections without JS, tab pages with it */
+
+.notebook-panel {
+    padding-top: var(--space-md);
+}
+
+.notebook-panel .panel-title {
+    font-family: var(--font-handwritten);
+    font-size: 20px;
+    color: var(--burnt-orange);
+    border-bottom: 1.5px dashed var(--pencil-light, var(--steel-blue));
+    padding-bottom: 4px;
+}
+
+.tabs-ready .notebook-panel .panel-title {
+    display: none;
+}
+
+.notebook-panel[hidden] {
+    display: none;
+}
+
+/* Initial idea: problem and solution side by side */
+
+.sketchbook-page .notebook-panel .project-overview {
+    margin: 0;
+}
+
+.sketchbook-page .project-solution {
+    border-left: 1.5px dashed var(--pencil-light);
+}
+
+/* Prototype: pipeline drawn by hand */
+
+.sketchbook-page .project-architecture,
+.sketchbook-page.blueprint-view .project-architecture {
+    margin: 0;
+    padding: 0;
+    background: none;
+    color: inherit;
+}
+
+.sketchbook-page .project-architecture .technical-label {
+    color: var(--steel-blue);
+}
+
+.sketchbook-page .project-architecture h4,
+.sketchbook-page .project-architecture h5 {
+    color: var(--navy);
+}
+
+.sketchbook-page .architecture-pipeline {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--space-md);
+}
+
+.sketchbook-page .pipeline-stage,
+.sketchbook-page.blueprint-view .pipeline-stage {
+    position: relative;
+    padding: var(--space-sm);
+    background: none;
+    border: none;
+    text-align: center;
+}
+
+.sketchbook-page .pipeline-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid var(--navy);
+    border-radius: 50%;
+    filter: url(#rough);
+    pointer-events: none;
+}
+
+.sketchbook-page .pipeline-stage:last-child::before {
+    border-color: var(--burnt-orange);
+    border-width: 2px;
+}
+
+.sketchbook-page .pipeline-stage:hover {
+    transform: none;
+}
+
+.sketchbook-page .pipeline-stage + .pipeline-stage::after {
+    content: "\2192";
+    position: absolute;
+    left: calc(var(--space-md) * -0.85);
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--font-handwritten);
+    color: var(--burnt-orange);
+}
+
+.sketchbook-page .pipeline-stage .stage-number {
+    color: var(--steel-blue);
+}
+
+.sketchbook-page .pipeline-stage h5 {
+    font-family: var(--font-handwritten);
+    font-size: 16px;
+}
+
+.sketchbook-page .pipeline-stage p {
+    color: var(--pencil);
+    font-size: 12px;
+}
+
+/* Application: capabilities as a ticked list */
+
+.sketchbook-page .project-features {
+    margin: 0;
+}
+
+.sketchbook-page .project-features .feature-list li,
+.sketchbook-page.blueprint-view .project-features .feature-list li {
+    position: relative;
+    padding: 4px 0 4px 26px;
+    background: none;
+    border: none;
+}
+
+.sketchbook-page .project-features .feature-list li::before {
+    content: "\2713";
+    position: absolute;
+    left: 0;
+    top: 2px;
+    font-family: var(--font-handwritten);
+    font-size: 18px;
+    color: var(--burnt-orange);
+}
+
+/* Tech stack as hashtags */
+
+.sketchbook-page .workshop .technology-tags span {
+    padding: 0;
+    background: none;
+    border: none;
+    font-family: var(--font-handwritten);
+    font-size: 14px;
+    color: var(--steel-blue);
+}
+
+.sketchbook-page .workshop .technology-tags span::before {
+    content: "#";
+    color: var(--pencil-light);
+}
+
+.sketchbook-page .project-actions {
+    border-top: 1.5px dashed var(--pencil-light);
+}
+
+.sketchbook-page .project-launch[disabled] {
+    border: 1.5px dashed var(--pencil);
+    background: none;
+    color: var(--pencil);
+}
+
+/* AI Assistant: rubber stamp and lifecycle sketch */
+
+.sketchbook-page .in-development-stamp {
+    display: inline-block;
+    padding: 4px 12px;
+    border: 3px double var(--burnt-orange);
+    font-weight: bold;
+    letter-spacing: 2px;
+    transform: rotate(-4deg);
+}
+
+.lifecycle-sketch {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs) var(--space-lg);
+    list-style: none;
+    padding: 0;
+    margin: var(--space-md) 0;
+}
+
+.lifecycle-sketch li {
+    position: relative;
+    margin: 0;
+    padding: 6px 14px;
+    font-family: var(--font-handwritten);
+    font-size: 15px;
+    color: var(--pencil, var(--graphite));
+    border: 1.5px dashed var(--pencil-light, var(--steel-blue));
+    border-radius: 999px;
+}
+
+.lifecycle-sketch li + li::before {
+    content: "\2192";
+    position: absolute;
+    left: calc(var(--space-lg) * -0.7);
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--pencil-light, var(--steel-blue));
+}
+
+.sketchbook-page .development-project,
+.sketchbook-page.blueprint-view .development-project {
+    background-image: none;
+}
+
+.sketchbook-page .development-project > p:not(.annotation),
+.sketchbook-page.blueprint-view .development-project > p:not(.annotation) {
+    padding: 0;
+    background: none;
+}
+
+.sketchbook-page .development-project .project-status {
+    background: none;
+}
+
+.sketchbook-page .development-project .feature-list {
+    display: block;
+    columns: 2;
+    column-gap: var(--space-lg);
+}
+
+.sketchbook-page .development-project .feature-list li,
+.sketchbook-page.blueprint-view .development-project .feature-list li {
+    break-inside: avoid;
+    margin-bottom: var(--space-sm);
+    padding: 0;
+    background: none;
+    border: none;
+    color: var(--pencil);
+    font-size: 14px;
+}
+
+.sketchbook-page .development-project .feature-list li::before {
+    content: none;
+}
+
+.sketchbook-page .development-project .feature-list strong {
+    display: block;
+}
+
+.sketchbook-page .development-project .feature-list strong {
+    font-family: var(--font-handwritten);
+    font-weight: normal;
+    color: var(--navy);
+}
+
+/* Tablet and phones */
+
+@media (max-width: 1000px) {
+
+    .sketchbook-page .architecture-pipeline {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .sketchbook-page .pipeline-stage:nth-child(4)::after {
+        content: none;
+    }
+
+}
+
+@media (max-width: 640px) {
+
+    .sketchbook-page .architecture-pipeline {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sketchbook-page .pipeline-stage:nth-child(odd)::after {
+        content: none;
+    }
+
+    .sketchbook-page .development-project .feature-list {
+        columns: 1;
+    }
+
+    .sketchbook-page .pipeline-stage h5 {
+        font-size: 14px;
+    }
+
+    .sketchbook-page .pipeline-stage p {
+        font-size: 11px;
+    }
+
+    .notebook-tabs [role="tab"] {
+        padding: 6px 10px 4px;
+        font-size: 14px;
+    }
+
+}
+
+/* Blueprint view */
+
+.sketchbook-page.blueprint-view .featured-project {
+    background-color: rgba(5, 43, 101, 0.5);
+}
+
+.sketchbook-page.blueprint-view .project-card::before,
+.sketchbook-page.blueprint-view .pipeline-stage::before,
+.sketchbook-page.blueprint-view .js-enabled .notebook-tabs {
+    border-color: #FFFFFF;
+}
+
+.blueprint-view .notebook-tabs {
+    border-bottom-color: #FFFFFF;
+}
+
+.blueprint-view .notebook-tabs [role="tab"][aria-selected="true"] {
+    border-color: #FFFFFF;
+    border-bottom-color: var(--sketch-paper, #073B86);
+}
+
+.sketchbook-page.blueprint-view .development-project::before {
+    border-color: var(--pencil-light);
+}
+
+.sketchbook-page.blueprint-view .project-architecture h4,
+.sketchbook-page.blueprint-view .project-architecture h5,
+.sketchbook-page.blueprint-view .development-project .feature-list strong {
+    color: #FFFFFF;
+}
+
+
+/* -----------------------------------------
+   28j / SKETCHBOOK: SHEET 08
+   Step 27.8. Foundations as one hand-drawn
+   knowledge map: degrees -> ways of thinking
+   -> combined output -> implementation.
+   ----------------------------------------- */
+
+.map-heading {
+    margin-top: var(--space-lg);
+}
+
+.map-heading h3 {
+    font-family: var(--font-handwritten);
+    font-size: clamp(20px, 2.2vw, 26px);
+    color: var(--burnt-orange);
+}
+
+/* Degrees: two nodes side by side */
+
+.sketchbook-page .foundations .education-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-xl);
+    margin-top: var(--space-md);
+}
+
+.sketchbook-page .education-card,
+.sketchbook-page.blueprint-view .education-card {
+    position: relative;
+    background: none;
+    border: none;
+}
+
+.sketchbook-page .education-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid var(--navy);
+    border-radius: 4px;
+    filter: url(#rough);
+    pointer-events: none;
+}
+
+.sketchbook-page .current-education {
+    background-color: rgba(255, 255, 255, 0.55);
+}
+
+.sketchbook-page .current-education::before {
+    border-top: 3px solid var(--burnt-orange);
+}
+
+.sketchbook-page .completed-education::before {
+    border: 1.5px dashed var(--pencil-light);
+}
+
+.sketchbook-page .completed-education,
+.sketchbook-page .completed-education h3,
+.sketchbook-page .completed-education .institution {
+    color: var(--pencil);
+}
+
+.sketchbook-page .education-card h3 {
+    font-size: clamp(22px, 2.4vw, 30px);
+}
+
+.sketchbook-page .education-card .institution {
+    font-family: var(--font-handwritten);
+    font-weight: normal;
+    font-size: 17px;
+}
+
+.sketchbook-page .education-card hr {
+    border-top: 1.5px dashed var(--pencil-light);
+}
+
+.sketchbook-page .education-card h4 {
+    font-family: var(--font-handwritten);
+    font-size: 16px;
+    color: var(--burnt-orange);
+}
+
+.sketchbook-page .education-focus {
+    list-style: none;
+    padding-left: 0;
+}
+
+.sketchbook-page .education-focus li {
+    font-family: var(--font-handwritten);
+    font-size: 15px;
+    margin-bottom: 2px;
+}
+
+.sketchbook-page .education-focus li::before {
+    content: "\2013\00a0\00a0";
+    color: var(--pencil-light);
+}
+
+/* Lines from each degree down to its way of thinking */
+
+.map-links {
+    display: none;
+}
+
+.sketchbook-page .map-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-xl);
+    height: 56px;
+}
+
+.sketchbook-page .map-links span {
+    justify-self: center;
+    border-left: 2px dashed var(--pencil);
+    filter: url(#rough);
+}
+
+/* Ways of thinking + combined output: no box around them */
+
+.sketchbook-page .interdisciplinary-foundation,
+.sketchbook-page.blueprint-view .interdisciplinary-foundation {
+    margin-top: 0;
+    padding: 0;
+    background: none;
+    border: none;
+}
+
+.sketchbook-page .foundation-inputs {
+    gap: var(--space-xl);
+    margin-top: 0;
+    padding-bottom: 64px;
+}
+
+/* Inputs as hand-drawn bubbles */
+
+.sketchbook-page .foundation-input,
+.sketchbook-page.blueprint-view .foundation-input {
+    background: none;
+    border: none;
+    padding: var(--space-md) var(--space-lg);
+}
+
+.sketchbook-page .foundation-input::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid var(--navy);
+    border-radius: 50%;
+    filter: url(#rough);
+    pointer-events: none;
+}
+
+.sketchbook-page .foundation-input h4 {
+    font-family: var(--font-handwritten);
+    font-size: 19px;
+}
+
+/* Converging lines into the output */
+
+.sketchbook-page .foundation-input::after {
+    width: 0;
+    height: 32px;
+    background: none;
+    border-left: 2px dashed var(--pencil);
+}
+
+.sketchbook-page .foundation-inputs::before {
+    bottom: 32px;
+    border-top: 2px dashed var(--pencil);
+    filter: url(#rough);
+}
+
+.sketchbook-page .foundation-inputs::after {
+    height: 32px;
+    width: 0;
+    background: none;
+    border-left: 2px solid var(--burnt-orange);
+}
+
+/* Combined output: circled twice in orange */
+
+.sketchbook-page .foundation-output,
+.sketchbook-page.blueprint-view .foundation-output {
+    position: relative;
+    max-width: 460px;
+    padding: var(--space-lg) var(--space-lg);
+    background: var(--highlight);
+    border: none;
+    border-radius: 50%;
+    color: var(--black);
+}
+
+.sketchbook-page .foundation-output::before,
+.sketchbook-page .foundation-output::after {
+    content: "";
+    position: absolute;
+    inset: -6px -10px;
+    border: 2px solid var(--burnt-orange);
+    border-radius: 50%;
+    filter: url(#rough);
+    transform: rotate(-3deg);
+    pointer-events: none;
+}
+
+.sketchbook-page .foundation-output::after {
+    inset: -2px -4px;
+    border-width: 1.5px;
+    transform: rotate(2deg);
+    opacity: 0.7;
+}
+
+.sketchbook-page .foundation-output .output-label {
+    color: var(--steel-blue);
+}
+
+.sketchbook-page .foundation-output h4 {
+    color: var(--navy);
+}
+
+.sketchbook-page .foundation-output p {
+    color: var(--pencil);
+    font-family: var(--font-handwritten);
+}
+
+/* Third branch: technical implementation (links to Sheet 04) */
+
+.map-ref {
+    text-align: center;
+    margin-top: var(--space-md);
+}
+
+.map-ref a {
+    position: relative;
+    display: inline-block;
+    padding-top: 28px;
+    font-family: var(--font-handwritten);
+    font-size: 17px;
+    color: var(--burnt-orange);
+}
+
+.map-ref a::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    height: 22px;
+    border-left: 2px dashed var(--pencil, var(--steel-blue));
+}
+
+.map-ref a:focus-visible {
+    outline: 2px solid var(--burnt-orange);
+    outline-offset: 4px;
+}
+
+/* Phones: stack the map, keep the connectors simple */
+
+@media (max-width: 760px) {
+
+    .sketchbook-page .foundations .education-grid,
+    .sketchbook-page .foundation-inputs {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+    }
+
+    .sketchbook-page .map-links,
+    .sketchbook-page .foundation-inputs::before,
+    .sketchbook-page .foundation-input::after {
+        display: none;
+    }
+
+    .sketchbook-page .foundation-inputs {
+        margin-top: var(--space-md);
+    }
+
+    .sketchbook-page .foundation-output,
+    .sketchbook-page.blueprint-view .foundation-output {
+        border-radius: 40%;
+        padding: var(--space-lg) var(--space-md);
+    }
+
+}
+
+/* Blueprint view */
+
+.sketchbook-page.blueprint-view .education-card::before,
+.sketchbook-page.blueprint-view .foundation-input::before {
+    border-color: #FFFFFF;
+}
+
+.sketchbook-page.blueprint-view .completed-education::before {
+    border-color: var(--pencil-light);
+}
+
+.sketchbook-page.blueprint-view .current-education {
+    background-color: rgba(5, 43, 101, 0.6);
+}
+
+.sketchbook-page.blueprint-view .foundation-output h4 {
+    color: #FFFFFF;
+}
+
+.sketchbook-page.blueprint-view .foundation-output::before,
+.sketchbook-page.blueprint-view .foundation-output::after,
+.sketchbook-page.blueprint-view .foundation-inputs::after {
+    border-color: #FFFFFF;
+}
+
+
+/* -----------------------------------------
+   28k / SKETCHBOOK: SHEET 09
+   Step 27.9. Field Notes as an expedition
+   journal spread: field sketch, park tracker,
+   checklist log and a lined journal entry.
+   ----------------------------------------- */
+
+.sketchbook-page .field-notes-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: var(--space-xl);
+    align-items: start;
+}
+
+/* Left page: expedition card with a hand-drawn frame */
+
+.sketchbook-page .field-note,
+.sketchbook-page.blueprint-view .field-note {
+    position: relative;
+    background: none;
+    border: none;
+    box-shadow: none;
+}
+
+.sketchbook-page .expedition-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid var(--navy);
+    border-radius: 4px;
+    filter: url(#rough);
+    pointer-events: none;
+}
+
+.sketchbook-page .expedition-card {
+    padding: var(--space-lg) var(--space-md) var(--space-md);
+}
+
+/* Field sketch */
+
+.field-sketch {
+    display: block;
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+    margin: var(--space-sm) 0 var(--space-md);
+    overflow: visible;
+}
+
+.field-sketch polyline,
+.field-sketch path,
+.field-sketch circle,
+.field-sketch line {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.field-sketch .ink { stroke: var(--navy); stroke-width: 2.2; }
+.field-sketch .pencil { stroke: var(--pencil, var(--graphite)); stroke-width: 1.4; }
+.field-sketch .river { stroke: var(--steel-blue); stroke-width: 1.6; stroke-dasharray: 6 5; }
+.field-sketch .compass { stroke: var(--burnt-orange); stroke-width: 1.8; }
+.field-sketch .needle { fill: var(--burnt-orange); }
+
+.field-sketch .sketch-label {
+    font-family: var(--font-technical);
+    font-size: 11px;
+    fill: var(--pencil, var(--graphite));
+}
+
+/* Metrics written as a sticky note */
+
+.sketchbook-page .expedition-metrics,
+.sketchbook-page.blueprint-view .expedition-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    background: var(--sticky);
+    border: none;
+    box-shadow: 2px 6px 12px var(--sketch-shadow);
+    transform: rotate(-1deg);
+}
+
+.sketchbook-page .expedition-metric,
+.sketchbook-page.blueprint-view .expedition-metric {
+    padding: 0;
+    background: none;
+    border: none;
+    text-align: center;
+}
+
+.sketchbook-page .expedition-value {
+    font-family: var(--font-heading);
+    font-size: clamp(24px, 2.4vw, 32px);
+    color: var(--navy);
+}
+
+.sketchbook-page .expedition-metric p {
+    margin: 0;
+    font-family: var(--font-handwritten);
+    font-size: 13px;
+    line-height: 1.3;
+    color: var(--sticky-ink);
+}
+
+/* Park tracker: 64 hand-drawn boxes, visited ones filled */
+
+.park-tracker {
+    margin: var(--space-md) 0 var(--space-sm);
+}
+
+.park-grid {
+    display: grid;
+    grid-template-columns: repeat(16, 1fr);
+    gap: 4px;
+    max-width: 360px;
+}
+
+.park {
+    display: inline-block;
+    aspect-ratio: 1;
+    border: 1.5px solid var(--pencil-light, var(--steel-blue));
+    border-radius: 2px;
+}
+
+.park.visited {
+    background-color: var(--burnt-orange);
+    border-color: var(--burnt-orange);
+}
+
+.park-key {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: var(--space-xs);
+    font-family: var(--font-handwritten);
+    font-size: 14px;
+    color: var(--pencil, var(--graphite));
+}
+
+.park-key .park {
+    width: 12px;
+    margin-left: var(--space-xs);
+}
+
+.park-key .park:first-child {
+    margin-left: 0;
+}
+
+/* Expedition log as a ticked checklist */
+
+.sketchbook-page .expedition-log .technical-label {
+    color: var(--steel-blue);
+}
+
+.sketchbook-page .expedition-list {
+    list-style: none;
+    padding: 0;
+}
+
+.sketchbook-page .expedition-entry,
+.sketchbook-page.blueprint-view .expedition-entry {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--space-sm);
+    align-items: baseline;
+    padding: 6px 0;
+    background: none;
+    border: none;
+    border-bottom: 1px dotted var(--pencil-light);
+}
+
+.sketchbook-page .expedition-entry::before {
+    content: "\2713";
+    grid-row: span 3;
+    font-family: var(--font-handwritten);
+    font-size: 20px;
+    color: var(--burnt-orange);
+}
+
+.sketchbook-page .expedition-entry .expedition-id,
+.sketchbook-page .expedition-entry .visited-status {
+    display: none;
+}
+
+.sketchbook-page .expedition-entry h5 {
+    margin: 0;
+    font-family: var(--font-handwritten);
+    font-weight: normal;
+    font-size: 18px;
+    color: var(--navy);
+}
+
+.sketchbook-page .expedition-entry p {
+    margin: 0;
+    font-family: var(--font-technical);
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--pencil);
+}
+
+/* Right page: lined journal entry, taped in */
+
+.sketchbook-page .personal-reflection,
+.sketchbook-page.blueprint-view .personal-reflection {
+    padding: var(--space-lg) var(--space-md) var(--space-md);
+    background-color: #FFFDF6;
+    background-image: repeating-linear-gradient(
+        transparent 0 31px,
+        rgba(84, 123, 153, 0.22) 31px 32px
+    );
+    background-position: 0 18px;
+    box-shadow: 3px 8px 18px var(--sketch-shadow);
+    transform: rotate(0.8deg);
+}
+
+.sketchbook-page .personal-reflection::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 40%;
+    width: 96px;
+    height: 24px;
+    background-color: rgba(222, 211, 178, 0.8);
+    background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.28) 0 2px, transparent 2px 6px);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    transform: rotate(-3deg);
+}
+
+.sketchbook-page .personal-reflection p:not(.annotation) {
+    line-height: 32px;
+    font-size: 16px;
+}
+
+.sketchbook-page .personal-reflection h3 {
+    font-family: var(--font-handwritten);
+    font-size: 22px;
+    color: var(--burnt-orange);
+}
+
+/* Tablet and phones */
+
+@media (max-width: 900px) {
+
+    .sketchbook-page .field-notes-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-lg);
+    }
+
+}
+
+@media (max-width: 520px) {
+
+    .sketchbook-page .expedition-metrics,
+    .sketchbook-page.blueprint-view .expedition-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .park-grid {
+        grid-template-columns: repeat(8, 1fr);
+        max-width: 220px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sketchbook-page .expedition-metrics,
+    .sketchbook-page .personal-reflection {
+        transform: none;
+    }
+
+}
+
+/* Blueprint view */
+
+.sketchbook-page.blueprint-view .expedition-card::before {
+    border-color: #FFFFFF;
+}
+
+.sketchbook-page.blueprint-view .field-sketch .ink {
+    stroke: #FFFFFF;
+}
+
+.sketchbook-page.blueprint-view .expedition-value,
+.sketchbook-page.blueprint-view .expedition-entry h5 {
+    color: #FFFFFF;
+}
+
+.sketchbook-page.blueprint-view .personal-reflection {
+    background-color: rgba(5, 43, 101, 0.75);
+    background-image: repeating-linear-gradient(
+        transparent 0 31px,
+        rgba(180, 219, 255, 0.2) 31px 32px
+    );
+}
+
+.sketchbook-page.blueprint-view .personal-reflection::before {
+    background-color: rgba(212, 234, 255, 0.35);
+}
+
+.sketchbook-page.blueprint-view .park.visited {
+    background-color: #FFFFFF;
+    border-color: #FFFFFF;
+}
+
+/* 28k fixes: the old dark-card colours, and keep ticks beside names */
+
+.sketchbook-page .expedition-card,
+.sketchbook-page .expedition-card .expedition-description {
+    color: var(--black);
+}
+
+.sketchbook-page .expedition-card h3,
+.sketchbook-page .expedition-log h4 {
+    color: var(--navy);
+}
+
+.sketchbook-page .expedition-card h3 {
+    font-size: clamp(26px, 3vw, 36px);
+}
+
+.sketchbook-page .expedition-log h4 {
+    font-family: var(--font-handwritten);
+    font-size: 20px;
+    color: var(--burnt-orange);
+}
+
+.sketchbook-page .expedition-number,
+.sketchbook-page .expedition-log .technical-label {
+    color: var(--steel-blue);
+}
+
+.sketchbook-page .expedition-status {
+    color: var(--burnt-orange);
+}
+
+.sketchbook-page .expedition-card .annotation {
+    color: var(--burnt-orange);
+}
+
+.sketchbook-page .expedition-log {
+    border-top: 1.5px dashed var(--pencil-light);
+}
+
+.sketchbook-page .expedition-entry h5,
+.sketchbook-page .expedition-entry p {
+    grid-column: 2;
+}
+
+.sketchbook-page .expedition-entry:hover {
+    background: none;
+}
+
+.sketchbook-page.blueprint-view .expedition-card,
+.sketchbook-page.blueprint-view .expedition-card .expedition-description,
+.sketchbook-page.blueprint-view .expedition-card h3 {
+    color: #FFFFFF;
+}
+
+
+/* -----------------------------------------
+   28l / SKETCHBOOK: SHEET 10
+   Step 27.10. The footer becomes the last
+   notebook page: an inked engineering title
+   block, signed off by hand.
+   ----------------------------------------- */
+
+/* Last page: same paper, binding and margin as <main> */
+
+.sketchbook-page .site-footer {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    margin: 0 auto 64px;
+    padding: var(--space-xl) 56px var(--space-lg) 112px;
+    background-color: var(--sketch-paper);
+    background-image: radial-gradient(var(--dot) 1.1px, transparent 1.3px);
+    background-size: 22px 22px;
+    background-position: 11px 11px;
+    border: none;
+    border-radius: 3px 8px 8px 3px;
+    box-shadow:
+        0 2px 0 rgba(255, 255, 255, 0.4),
+        0 4px 0 rgba(0, 0, 0, 0.05),
+        0 18px 40px var(--sketch-shadow);
+}
+
+.sketchbook-page .site-footer::before {
+    content: "";
+    position: absolute;
+    top: 18px;
+    bottom: 18px;
+    left: 22px;
+    width: 44px;
+    background-image:
+        radial-gradient(circle at 34px 50%, #3B3F42 0 5px, transparent 5.5px),
+        radial-gradient(ellipse 22px 7px at 18px 50%, transparent 0 4px, #8A8F93 4.5px 6.5px, transparent 7px);
+    background-size: 44px 28px;
+    background-repeat: repeat-y;
+    pointer-events: none;
+}
+
+.sketchbook-page .site-footer::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 82px;
+    border-left: 1.5px solid var(--burnt-orange);
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+.sketchbook-page .site-footer .page-no {
+    top: var(--space-xl);
+    right: 56px;
+}
+
+/* Order: label, title block, then the handwritten sign-off */
+
+.sketchbook-page .site-footer .technical-label { order: 1; }
+.sketchbook-page .engineering-title-block      { order: 2; }
+.sketchbook-page .closing-statement            { order: 3; }
+.sketchbook-page .copyright                    { order: 4; }
+
+/* The title block: hand-ruled ink grid */
+
+.sketchbook-page .engineering-title-block,
+.sketchbook-page.blueprint-view .engineering-title-block {
+    position: relative;
+    background: none;
+    border: none;
+}
+
+.sketchbook-page .engineering-title-block::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2.5px solid var(--navy);
+    filter: url(#rough);
+    pointer-events: none;
+}
+
+.sketchbook-page .title-block-project {
+    position: relative;
+    border-bottom: 1.5px solid var(--navy);
+}
+
+.sketchbook-page .title-block-project h2 {
+    font-size: clamp(28px, 3.6vw, 44px);
+}
+
+.sketchbook-page .title-block-project p {
+    font-family: var(--font-handwritten);
+    color: var(--pencil);
+}
+
+.sketchbook-page .title-block-specifications,
+.sketchbook-page.blueprint-view .title-block-specifications {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0;
+    background: none;
+}
+
+.sketchbook-page .title-block-cell,
+.sketchbook-page.blueprint-view .title-block-cell {
+    background: none;
+    border-right: 1.5px solid var(--navy);
+}
+
+.sketchbook-page .title-block-cell:last-child {
+    border-right: none;
+}
+
+.sketchbook-page .title-block-cell p,
+.sketchbook-page #current-date {
+    font-family: var(--font-handwritten);
+    font-size: 16px;
+    font-weight: normal;
+    color: var(--navy);
+}
+
+/* Sign-off */
+
+.sketchbook-page .closing-statement {
+    align-self: flex-end;
+    margin: var(--space-lg) 0 0;
+    font-size: clamp(24px, 3vw, 34px);
+    transform: rotate(-2deg);
+}
+
+.sketchbook-page .copyright {
+    margin-top: var(--space-lg);
+    color: var(--pencil);
+}
+
+/* Tablet and phones */
+
+@media (max-width: 900px) {
+
+    .sketchbook-page .title-block-specifications,
+    .sketchbook-page.blueprint-view .title-block-specifications {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sketchbook-page .title-block-cell {
+        border-right: none;
+        border-bottom: 1.5px solid var(--navy);
+    }
+
+    .sketchbook-page .title-block-cell:nth-child(odd) {
+        border-right: 1.5px solid var(--navy);
+    }
+
+    .sketchbook-page .title-block-cell:last-child {
+        border-bottom: none;
+        border-right: none;
+        grid-column: 1 / -1;
+    }
+
+}
+
+@media (max-width: 800px) {
+
+    .sketchbook-page .site-footer {
+        width: 96%;
+        padding: var(--space-lg) 18px var(--space-md) 64px;
+    }
+
+    .sketchbook-page .site-footer::before { left: 6px; }
+    .sketchbook-page .site-footer::after { left: 54px; }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sketchbook-page .closing-statement { transform: none; }
+
+}
+
+/* Blueprint view */
+
+.sketchbook-page.blueprint-view .engineering-title-block::before {
+    border-color: #FFFFFF;
+}
+
+.sketchbook-page.blueprint-view .title-block-project,
+.sketchbook-page.blueprint-view .title-block-cell,
+.sketchbook-page.blueprint-view .title-block-cell:nth-child(odd) {
+    border-color: rgba(255, 255, 255, 0.8);
+}
+
+.sketchbook-page.blueprint-view .title-block-cell p,
+.sketchbook-page.blueprint-view #current-date {
+    color: #FFFFFF;
+}
+
+
+/* -----------------------------------------
+   28m / SKETCHBOOK: COVER LETTER
+   Step 27.11. The letter is a lined sheet of
+   writing paper laid on the notebook page;
+   the margin column holds handwritten notes.
+   Uses the shared foundation in section 28.
+   ----------------------------------------- */
+
+.sketchbook-page .personal-correspondence {
+    border-bottom: none;
+}
+
+.sketchbook-page .personal-correspondence h1 {
+    font-size: clamp(36px, 5vw, 64px);
+}
+
+.sketchbook-page .personal-correspondence h1 em {
+    font-family: var(--font-handwritten);
+    font-style: normal;
+    color: var(--burnt-orange);
+}
+
+.sketchbook-page .personal-correspondence > hr {
+    border-top: 1.5px dashed var(--pencil-light);
+}
+
+/* The letter: lined writing paper, taped to the page */
+
+.sketchbook-page .personal-letter,
+.sketchbook-page.blueprint-view .personal-letter {
+    background-color: #FFFDF6;
+    background-image:
+        linear-gradient(90deg, transparent 52px, rgba(193, 92, 54, 0.35) 52px 53.5px, transparent 53.5px),
+        repeating-linear-gradient(transparent 0 33px, rgba(84, 123, 153, 0.22) 33px 34px);
+    background-position: 0 0, 0 22px;
+    border: none;
+    box-shadow: 3px 10px 24px var(--sketch-shadow);
+    padding: var(--space-xl) clamp(24px, 5vw, 64px) var(--space-lg) clamp(72px, 7vw, 96px);
+    color: var(--black);
+}
+
+.sketchbook-page .personal-letter::before,
+.sketchbook-page .personal-letter::after {
+    content: "";
+    position: absolute;
+    top: -12px;
+    width: 96px;
+    height: 24px;
+    background-color: rgba(222, 211, 178, 0.8);
+    background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.28) 0 2px, transparent 2px 6px);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.sketchbook-page .personal-letter::before {
+    left: 14%;
+    transform: rotate(-4deg);
+}
+
+.sketchbook-page .personal-letter::after {
+    right: 14%;
+    transform: rotate(3deg);
+}
+
+.sketchbook-page .personal-letter > p {
+    line-height: 34px;
+}
+
+.sketchbook-page .letter-heading h2 {
+    font-family: var(--font-handwritten);
+    color: var(--navy);
+}
+
+.sketchbook-page .personal-letter hr {
+    border-top: 1.5px solid var(--navy);
+    filter: url(#rough);
+}
+
+/* Highlighted sentence: a real highlighter swipe */
+
+.sketchbook-page .personal-letter .letter-highlight,
+.sketchbook-page.blueprint-view .personal-letter .letter-highlight {
+    padding: 0;
+    background: none;
+    border: none;
+}
+
+.sketchbook-page .letter-highlight mark,
+.sketchbook-page.blueprint-view .letter-highlight mark {
+    background: linear-gradient(100deg, transparent 0 1%, rgba(241, 196, 83, 0.55) 2% 97%, transparent 98%);
+    background-size: 100% 60%;
+    background-position: 0 80%;
+    background-repeat: no-repeat;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    color: var(--black);
+}
+
+/* Signature: bigger, inked, slightly tilted */
+
+.sketchbook-page .letter-signature {
+    border-top: none;
+}
+
+.sketchbook-page .handwritten-signature {
+    font-size: clamp(30px, 4vw, 44px);
+    font-style: normal;
+    color: var(--navy);
+    transform: rotate(-3deg);
+    transform-origin: left;
+}
+
+.sketchbook-page .signature-caption {
+    font-family: var(--font-handwritten);
+    font-size: 15px;
+    letter-spacing: 0;
+    color: var(--burnt-orange);
+}
+
+/* Margin notes: written straight in the notebook margin */
+
+.sketchbook-page .notebook-margin > .technical-label {
+    border-bottom: 1.5px dashed var(--pencil-light);
+}
+
+.sketchbook-page .margin-note .annotation {
+    color: var(--burnt-orange);
+}
+
+.sketchbook-page .margin-note:nth-of-type(2) .annotation {
+    transform: rotate(1.5deg);
+    color: var(--navy);
+}
+
+.sketchbook-page .margin-note::after {
+    border-bottom: 1.5px solid currentColor;
+    color: var(--pencil-light);
+    filter: url(#rough);
+}
+
+/* Iteration sketch in pencil and ink */
+
+.sketchbook-page .notebook-sketch .sketch-layer {
+    stroke: var(--navy);
+    stroke-width: 1.8;
+}
+
+.sketchbook-page .notebook-sketch .layer-question {
+    stroke: var(--pencil);
+}
+
+.sketchbook-page .notebook-sketch .layer-reimagine {
+    stroke: var(--burnt-orange);
+    stroke-width: 2.2;
+}
+
+.sketchbook-page .notebook-sketch .construction-lines {
+    stroke: var(--pencil-light);
+    opacity: 0.8;
+}
+
+.sketchbook-page .notebook-sketch figcaption {
+    font-family: var(--font-handwritten);
+    font-size: 15px;
+    letter-spacing: 0;
+    color: var(--burnt-orange);
+}
+
+/* Phones */
+
+@media (max-width: 800px) {
+
+    .sketchbook-page .personal-letter,
+    .sketchbook-page.blueprint-view .personal-letter {
+        padding: var(--space-lg) var(--space-md) var(--space-md) 48px;
+        background-image:
+            linear-gradient(90deg, transparent 32px, rgba(193, 92, 54, 0.35) 32px 33.5px, transparent 33.5px),
+            repeating-linear-gradient(transparent 0 33px, rgba(84, 123, 153, 0.22) 33px 34px);
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sketchbook-page .handwritten-signature,
+    .sketchbook-page .margin-note .annotation {
+        transform: none;
+    }
+
+}
+
+/* Blueprint view: the letter becomes a translucent sheet */
+
+.sketchbook-page.blueprint-view .personal-letter {
+    background-color: rgba(5, 43, 101, 0.75);
+    background-image:
+        linear-gradient(90deg, transparent 52px, rgba(255, 211, 189, 0.4) 52px 53.5px, transparent 53.5px),
+        repeating-linear-gradient(transparent 0 33px, rgba(180, 219, 255, 0.2) 33px 34px);
+    color: #FFFFFF;
+}
+
+.sketchbook-page.blueprint-view .personal-letter::before,
+.sketchbook-page.blueprint-view .personal-letter::after {
+    background-color: rgba(212, 234, 255, 0.35);
+}
+
+.sketchbook-page.blueprint-view .letter-heading h2,
+.sketchbook-page.blueprint-view .handwritten-signature,
+.sketchbook-page.blueprint-view .margin-note:nth-of-type(2) .annotation {
+    color: #FFFFFF;
+}
+
+.sketchbook-page.blueprint-view .letter-highlight mark {
+    background: linear-gradient(100deg, transparent 0 1%, rgba(255, 255, 255, 0.22) 2% 97%, transparent 98%);
+    background-size: 100% 60%;
+    background-position: 0 80%;
+    background-repeat: no-repeat;
+    color: #FFFFFF;
+}
+
+.sketchbook-page.blueprint-view .personal-letter hr {
+    border-top-color: #FFFFFF;
+}
+
+.sketchbook-page.blueprint-view .notebook-sketch .sketch-layer {
+    stroke: #FFFFFF;
+}
+
+
+/* -----------------------------------------
+   28n / SKETCHBOOK: CAREER GOALS
+   Step 27.12. "I have a plan. It's written in
+   pencil." The roadmap is pencilled, the plan
+   is a checklist, principles are sticky notes,
+   media are taped in and the form is clipped.
+   Style only: no form field, name, type,
+   action or media element is changed.
+   ----------------------------------------- */
+
+/* Hero: the second line really is in pencil */
+
+.sketchbook-page .future-hero h1 em {
+    display: block;
+    font-family: var(--font-handwritten);
+    font-style: normal;
+    color: var(--pencil);
+}
+
+.sketchbook-page .future-hero .vision-statement {
+    max-width: 62ch;
+}
+
+/* Shared: dashed pencil rules instead of solid lines */
+
+.sketchbook-page .future-architecture-page section > hr {
+    border-top: 1.5px dashed var(--pencil-light);
+}
+
+/* ---------- Roadmap: a pencilled route ---------- */
+
+.sketchbook-page .roadmap-grid {
+    gap: var(--space-xl);
+}
+
+.sketchbook-page .roadmap-card,
+.sketchbook-page.blueprint-view .roadmap-card {
+    position: relative;
+    background: none;
+    border: none;
+    box-shadow: none;
+}
+
+.sketchbook-page .roadmap-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1.5px dashed var(--pencil-light);
+    border-radius: 4px;
+    filter: url(#rough);
+    pointer-events: none;
+}
+
+.sketchbook-page .roadmap-card.current-stage {
+    background-color: rgba(255, 255, 255, 0.55);
+}
+
+.sketchbook-page .roadmap-card.current-stage::before {
+    border: 1.5px solid var(--navy);
+    border-top: 3px solid var(--burnt-orange);
+}
+
+.sketchbook-page .roadmap-card.future-stage::before {
+    border-style: dotted;
+}
+
+/* Arrows between stages */
+
+.sketchbook-page .roadmap-card + .roadmap-card::after {
+    content: "\2192";
+    position: absolute;
+    top: 40%;
+    left: calc(var(--space-xl) * -0.68);
+    font-family: var(--font-handwritten);
+    font-size: 28px;
+    color: var(--burnt-orange);
+}
+
+.sketchbook-page .roadmap-card .stage-goals {
+    list-style: none;
+    padding-left: 0;
+}
+
+.sketchbook-page .roadmap-card .stage-goals li {
+    font-family: var(--font-handwritten);
+    font-size: 15px;
+}
+
+.sketchbook-page .roadmap-card .stage-goals li::before {
+    content: "\2013\00a0\00a0";
+    color: var(--pencil-light);
+}
+
+.sketchbook-page .roadmap-card.future-stage h3 {
+    font-style: italic;
+    color: var(--pencil);
+}
+
+/* ---------- Development plan: checklist pages ---------- */
+
+.sketchbook-page .development-card,
+.sketchbook-page.blueprint-view .development-card {
+    position: relative;
+    background: none;
+    border: none;
+}
+
+.sketchbook-page .development-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid var(--navy);
+    border-radius: 4px;
+    filter: url(#rough);
+    pointer-events: none;
+}
+
+.sketchbook-page .development-card ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.sketchbook-page .development-card li {
+    position: relative;
+    padding-left: 26px;
+    font-family: var(--font-handwritten);
+    font-size: 15px;
+}
+
+.sketchbook-page .development-card li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.45em;
+    width: 13px;
+    height: 13px;
+    border: 1.5px solid var(--pencil);
+    border-radius: 2px;
+}
+
+.sketchbook-page .development-status {
+    color: var(--burnt-orange);
+}
+
+/* ---------- Design philosophy ---------- */
+
+/* The recurring thought: a taped index card */
+
+.sketchbook-page .vision-card,
+.sketchbook-page.blueprint-view .vision-card {
+    position: relative;
+    max-width: 760px;
+    padding: var(--space-lg) var(--space-lg) var(--space-md);
+    background-color: #FFFDF6;
+    background-image:
+        linear-gradient(transparent 58px, rgba(193, 92, 54, 0.5) 58px 59.5px, transparent 59.5px),
+        repeating-linear-gradient(transparent 0 27px, rgba(84, 123, 153, 0.22) 27px 28px);
+    background-position: 0 0, 0 58px;
+    border: none;
+    box-shadow: 3px 8px 18px var(--sketch-shadow);
+    transform: rotate(-0.8deg);
+    color: var(--black);
+}
+
+.sketchbook-page .vision-card::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 42%;
+    width: 96px;
+    height: 24px;
+    background-color: rgba(222, 211, 178, 0.8);
+    background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.28) 0 2px, transparent 2px 6px);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    transform: rotate(-3deg);
+}
+
+.sketchbook-page .vision-card h3 {
+    font-family: var(--font-handwritten);
+    color: var(--burnt-orange);
+}
+
+/* Principles: four sticky notes */
+
+.sketchbook-page .principles-grid {
+    gap: var(--space-lg);
+}
+
+.sketchbook-page .principle-card,
+.sketchbook-page.blueprint-view .principle-card {
+    position: relative;
+    background: var(--sticky);
+    border: none;
+    box-shadow: 2px 6px 12px var(--sketch-shadow);
+}
+
+.sketchbook-page .principle-card:nth-child(1) { transform: rotate(-2deg); }
+.sketchbook-page .principle-card:nth-child(2) { transform: rotate(1.5deg); }
+.sketchbook-page .principle-card:nth-child(3) { transform: rotate(-1deg); }
+.sketchbook-page .principle-card:nth-child(4) { transform: rotate(2deg); }
+
+.sketchbook-page .principle-card .technical-label {
+    color: var(--sticky-ink);
+}
+
+.sketchbook-page .principle-card h3 {
+    color: var(--navy);
+}
+
+.sketchbook-page .principle-card .principle-statement,
+.sketchbook-page.blueprint-view .principle-card .principle-statement {
+    font-family: var(--font-handwritten);
+    font-size: 19px;
+    color: var(--burnt-orange);
+}
+
+.sketchbook-page .principle-card p {
+    color: var(--sticky-ink);
+}
+
+/* ---------- Multimedia: taped into the notebook ---------- */
+
+.sketchbook-page .portrait-card,
+.sketchbook-page.blueprint-view .portrait-card {
+    position: relative;
+    padding: 12px 12px 40px;
+    background: #FFFFFF;
+    border: none;
+    box-shadow: 2px 8px 16px var(--sketch-shadow);
+    transform: rotate(-2.5deg);
+}
+
+.sketchbook-page .portrait-card img {
+    display: block;
+    width: 100%;
+    min-height: 180px;
+    object-fit: cover;
+    background: #EDEAE0;
+    border: 1px solid #D8D3C3;
+}
+
+.sketchbook-page .portrait-card figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 10px;
+    text-align: center;
+    font-family: var(--font-handwritten);
+    font-size: 14px;
+    color: #182D42;
+}
+
+.sketchbook-page .portrait-card::before,
+.sketchbook-page .video-card::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 38%;
+    width: 90px;
+    height: 24px;
+    z-index: 1;
+    background-color: rgba(222, 211, 178, 0.8);
+    background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.28) 0 2px, transparent 2px 6px);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    transform: rotate(4deg);
+}
+
+.sketchbook-page .video-card,
+.sketchbook-page .audio-card,
+.sketchbook-page.blueprint-view .video-card,
+.sketchbook-page.blueprint-view .audio-card {
+    position: relative;
+    background: none;
+    border: none;
+}
+
+.sketchbook-page .video-card::after,
+.sketchbook-page .audio-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid var(--navy);
+    border-radius: 4px;
+    filter: url(#rough);
+    pointer-events: none;
+}
+
+.sketchbook-page .video-card video,
+.sketchbook-page .audio-card audio {
+    width: 100%;
+}
+
+/* ---------- Contact form: clipped into the notebook ---------- */
+
+.sketchbook-page .contact-panel,
+.sketchbook-page.blueprint-view .contact-panel {
+    position: relative;
+    padding: var(--space-xl) var(--space-lg) var(--space-lg);
+    background-color: #FFFDF6;
+    border: none;
+    box-shadow: 3px 10px 24px var(--sketch-shadow);
+    color: var(--black);
+}
+
+/* Paper clip */
+
+.sketchbook-page .contact-panel::before {
+    content: "";
+    position: absolute;
+    top: -22px;
+    left: 32px;
+    z-index: 2;
+    width: 18px;
+    height: 58px;
+    border: 2.5px solid #8C949A;
+    border-radius: 10px;
+}
+
+.sketchbook-page .contact-panel::after {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 38px;
+    z-index: 2;
+    width: 7px;
+    height: 36px;
+    border: 2.5px solid #8C949A;
+    border-top: none;
+    border-radius: 0 0 6px 6px;
+}
+
+.sketchbook-page .form-field label,
+.sketchbook-page .contact-time legend,
+.sketchbook-page.blueprint-view .form-field label,
+.sketchbook-page.blueprint-view .contact-time legend {
+    font-family: var(--font-handwritten);
+    font-size: 15px;
+    color: var(--navy);
+}
+
+/* Inputs: written on the line */
+
+.sketchbook-page .form-field input,
+.sketchbook-page .form-field select,
+.sketchbook-page .form-field textarea,
+.sketchbook-page.blueprint-view .form-field input,
+.sketchbook-page.blueprint-view .form-field select,
+.sketchbook-page.blueprint-view .form-field textarea {
+    background: transparent;
+    border: none;
+    border-bottom: 1.5px solid var(--navy);
+    border-radius: 0;
+    color: var(--black);
+}
+
+.sketchbook-page .form-field textarea {
+    background-image: repeating-linear-gradient(transparent 0 27px, rgba(84, 123, 153, 0.25) 27px 28px);
+}
+
+.sketchbook-page .form-field input:focus-visible,
+.sketchbook-page .form-field select:focus-visible,
+.sketchbook-page .form-field textarea:focus-visible {
+    outline: 2px solid var(--burnt-orange);
+    outline-offset: 2px;
+    background-color: var(--highlight);
+}
+
+.sketchbook-page .contact-time,
+.sketchbook-page.blueprint-view .contact-time {
+    border: none;
+}
+
+.sketchbook-page .contact-submit,
+.sketchbook-page.blueprint-view .contact-submit {
+    background: transparent;
+    border: 2px solid var(--burnt-orange);
+    color: var(--burnt-orange);
+    font-family: var(--font-handwritten);
+    font-size: 17px;
+}
+
+.sketchbook-page .contact-submit:hover,
+.sketchbook-page .contact-submit:focus-visible {
+    background: var(--burnt-orange);
+    color: #FFFFFF;
+}
+
+/* ---------- Phones and reduced motion ---------- */
+
+@media (max-width: 900px) {
+
+    .sketchbook-page .roadmap-grid {
+        gap: var(--space-lg);
+    }
+
+    .sketchbook-page .roadmap-card + .roadmap-card::after {
+        content: "\2193";
+        top: calc(var(--space-lg) * -0.95);
+        left: 50%;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .sketchbook-page .contact-panel,
+    .sketchbook-page.blueprint-view .contact-panel {
+        padding: var(--space-lg) var(--space-md) var(--space-md);
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sketchbook-page .vision-card,
+    .sketchbook-page .principle-card,
+    .sketchbook-page .portrait-card {
+        transform: none !important;
+    }
+
+}
+
+/* ---------- Blueprint view ---------- */
+
+.sketchbook-page.blueprint-view .roadmap-card.current-stage {
+    background-color: rgba(5, 43, 101, 0.6);
+}
+
+.sketchbook-page.blueprint-view .roadmap-card.current-stage::before,
+.sketchbook-page.blueprint-view .development-card::before,
+.sketchbook-page.blueprint-view .video-card::after,
+.sketchbook-page.blueprint-view .audio-card::after {
+    border-color: #FFFFFF;
+}
+
+.sketchbook-page.blueprint-view .vision-card,
+.sketchbook-page.blueprint-view .contact-panel {
+    background-color: rgba(5, 43, 101, 0.75);
+    background-image: none;
+    color: #FFFFFF;
+}
+
+.sketchbook-page.blueprint-view .principle-card h3,
+.sketchbook-page.blueprint-view .form-field label,
+.sketchbook-page.blueprint-view .contact-time legend {
+    color: #FFFFFF;
+}
+
+.sketchbook-page.blueprint-view .form-field input,
+.sketchbook-page.blueprint-view .form-field select,
+.sketchbook-page.blueprint-view .form-field textarea {
+    border-bottom-color: #FFFFFF;
+    color: #FFFFFF;
+}
+
+.sketchbook-page.blueprint-view .form-field select option {
+    color: #111111;
+}
+
+.sketchbook-page.blueprint-view .contact-submit {
+    border-color: #FFFFFF;
+    color: #FFFFFF;
+}
+
+/* 28n fixes: old dark "current stage" card colours, list position, hover lift */
+
+.sketchbook-page .roadmap-card.current-stage {
+    color: var(--black);
+    border-top: none;
+}
+
+.sketchbook-page .current-stage h3 {
+    color: var(--navy);
+}
+
+.sketchbook-page .current-stage .stage-number {
+    color: var(--steel-blue);
+}
+
+.sketchbook-page .current-stage .stage-status,
+.sketchbook-page .current-stage .current-indicator {
+    color: var(--burnt-orange);
+}
+
+.sketchbook-page .roadmap-card:hover {
+    transform: none;
+}
+
+.sketchbook-page .development-card ul {
+    margin-top: var(--space-sm);
+    border-top: 1.5px dashed var(--pencil-light);
+}
+
+.sketchbook-page.blueprint-view .roadmap-card.current-stage,
+.sketchbook-page.blueprint-view .current-stage h3 {
+    color: #FFFFFF;
+}
+
+.sketchbook-page .vision-card p,
+.sketchbook-page .vision-card .technical-label {
+    color: var(--black);
+}
+
+.sketchbook-page .vision-card .technical-label {
+    color: var(--steel-blue);
+}
+
+.sketchbook-page.blueprint-view .vision-card p {
+    color: #FFFFFF;
+}
+
+/* Blueprint view: draw native form controls (radios, select arrow)
+   in their dark style so unselected radios don't look filled */
+.sketchbook-page.blueprint-view .contact-panel {
+    color-scheme: dark;
+}
+
+/* Radios drawn as pencil circles; the chosen one gets a filled dot.
+   Same native <input type="radio">, so keyboard and screen readers work as before. */
+.sketchbook-page .contact-time input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    margin: 0 6px 0 0;
+    vertical-align: -3px;
+    border: 1.5px solid var(--navy);
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+}
+
+.sketchbook-page .contact-time input[type="radio"]:checked {
+    background: radial-gradient(circle, var(--burnt-orange) 0 4px, transparent 4.5px);
+    border-color: var(--burnt-orange);
+}
+
+.sketchbook-page .contact-time input[type="radio"]:focus-visible {
+    outline: 2px solid var(--burnt-orange);
+    outline-offset: 3px;
+}
+
+.sketchbook-page.blueprint-view .contact-time input[type="radio"] {
+    border-color: #FFFFFF;
+}
+
+.sketchbook-page.blueprint-view .contact-time input[type="radio"]:checked {
+    background: radial-gradient(circle, #FFFFFF 0 4px, transparent 4.5px);
+}
+
+
+/* -----------------------------------------
+   28o / SKETCHBOOK: SHEET 09 TRAVEL PHOTOS
+   Two instant-style prints taped onto the
+   journal page, captioned by hand.
+   ----------------------------------------- */
+
+.travel-photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
+    margin: var(--space-lg) 0 var(--space-md);
+}
+
+.travel-photo {
+    position: relative;
+    margin: 0;
+    padding: 10px 10px 12px;
+    background: #FFFFFF;
+    box-shadow: 2px 6px 14px var(--sketch-shadow, rgba(0, 0, 0, 0.18));
+    transform: rotate(-2deg);
+}
+
+.travel-photo:nth-child(2) {
+    transform: rotate(1.8deg);
+    margin-top: var(--space-sm);
+}
+
+/* Strip of tape across the top of each print */
+.travel-photo::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    width: 72px;
+    height: 20px;
+    margin-left: -36px;
+    background-color: rgba(222, 211, 178, 0.8);
+    background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.28) 0 2px, transparent 2px 6px);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    transform: rotate(3deg);
+}
+
+.travel-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.travel-photo figcaption {
+    margin-top: 8px;
+    font-family: var(--font-handwritten);
+    font-size: 15px;
+    line-height: 1.3;
+    letter-spacing: 0;
+    color: var(--navy);
+}
+
+@media (max-width: 520px) {
+
+    .travel-photos {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 300px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .travel-photo,
+    .travel-photo:nth-child(2) {
+        transform: none;
+    }
+
+}
+
+/* Blueprint view: prints stay white, so captions keep dark ink */
+.sketchbook-page.blueprint-view .travel-photo figcaption {
+    color: #182D42;
+}
+
+.sketchbook-page.blueprint-view .travel-photo::before {
+    background-color: rgba(212, 234, 255, 0.35);
+}
+
+
+/* -----------------------------------------
+   28p / REFERENCES AND MEDIA CREDIT
+   Aspect E: reference list in the last
+   notebook page, APA hanging indent.
+   ----------------------------------------- */
+
+.sketchbook-page .references    { order: 4; }
+.sketchbook-page .media-credit  { order: 4; }
+.sketchbook-page .copyright     { order: 5; }
+
+.references {
+    margin-top: var(--space-lg);
+    padding-top: var(--space-md);
+    border-top: 1.5px dashed var(--pencil-light, var(--steel-blue));
+}
+
+.references h3 {
+    margin: 0 0 var(--space-sm);
+    font-family: var(--font-technical);
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--navy);
+}
+
+.reference-entry {
+    margin: 0 0 var(--space-sm);
+    padding-left: 2em;
+    text-indent: -2em;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.reference-entry a {
+    color: inherit;
+}
+
+.media-credit {
+    margin: var(--space-sm) 0 0;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--pencil, var(--graphite));
+}
+
+/* Blueprint view */
+.sketchbook-page.blueprint-view .references {
+    border-top-color: rgba(255, 255, 255, 0.5);
+}
+
+.sketchbook-page.blueprint-view .references h3,
+.sketchbook-page.blueprint-view .reference-entry,
+.sketchbook-page.blueprint-view .media-credit {
+    color: #FFFFFF;
+}
