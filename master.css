@@ -1703,7 +1703,7 @@ section li {
 .roadmap-grid {
     display: grid;
     grid-template-columns:
-        repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+        repeat(auto-fit, minmax(min(100%, 420px), 1fr));
     gap: var(--space-md);
     margin-top: var(--space-lg);
 }
@@ -7847,5 +7847,117 @@ body.sketchbook-page.blueprint-view {
 .sketchbook-page.blueprint-view .references h3,
 .sketchbook-page.blueprint-view .reference-entry,
 .sketchbook-page.blueprint-view .media-credit {
+    color: #FFFFFF;
+}
+
+/* 07.2 / FIELD TEST: THE MORNING EDITION (screenshot gallery) */
+.field-test {
+    margin-top: var(--space-lg);
+    padding: var(--space-md);
+    background-color: var(--ivory);
+    border: 1px dashed var(--steel-blue);
+}
+
+.field-test > p:not(.annotation) {
+    max-width: 900px;
+}
+
+.screenshot-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: var(--space-lg) var(--space-md);
+    margin-top: var(--space-lg);
+}
+
+.screenshot {
+    position: relative;
+    margin: 0;
+    padding: 10px 10px 14px;
+    background-color: var(--white);
+    box-shadow: 0 6px 18px rgba(40, 35, 20, 0.18);
+    transition: transform 0.2s ease;
+}
+
+.screenshot:nth-child(odd)  { transform: rotate(-0.8deg); }
+.screenshot:nth-child(even) { transform: rotate(0.7deg); }
+
+.screenshot:hover,
+.screenshot:focus-within {
+    transform: rotate(0deg) translateY(-3px);
+}
+
+/* A strip of tape holding each screenshot in the notebook */
+.screenshot::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    width: 96px;
+    height: 24px;
+    transform: translateX(-50%) rotate(-2deg);
+    background-color: rgba(246, 230, 166, 0.75);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.screenshot a {
+    display: block;
+    line-height: 0;
+}
+
+.screenshot a:focus-visible {
+    outline: 3px solid var(--burnt-orange);
+    outline-offset: 3px;
+}
+
+.screenshot img {
+    display: block;
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    object-position: top left;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.screenshot figcaption {
+    margin-top: 12px;
+    font-family: var(--font-handwritten);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--graphite);
+}
+
+.screenshot figcaption .note-reference {
+    margin-bottom: 4px;
+}
+
+.field-test .annotation {
+    text-align: right;
+    margin-top: var(--space-md);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .screenshot,
+    .screenshot:hover,
+    .screenshot:focus-within {
+        transform: none;
+        transition: none;
+    }
+}
+
+/* Blueprint view */
+.sketchbook-page.blueprint-view .field-test {
+    background-color: transparent;
+    border-color: var(--pencil-light);
+}
+
+.sketchbook-page.blueprint-view .screenshot {
+    background-color: rgba(255, 255, 255, 0.08);
+    box-shadow: none;
+    outline: 1px solid var(--pencil-light);
+}
+
+.sketchbook-page.blueprint-view .screenshot figcaption,
+.sketchbook-page.blueprint-view .field-test h4,
+.sketchbook-page.blueprint-view .field-test p {
     color: #FFFFFF;
 }
