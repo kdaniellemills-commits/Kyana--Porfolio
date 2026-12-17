@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Migration Toolkit</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1d1d1b;--dim:#6b6b66;--line:#e3e2dc;--accent:#2f5d50;--accent-soft:#e6efeb;--fix:#2f6f4f;--fix-bg:#e7f3ec;--flag:#8a5a00;--flag-bg:#fbf0d9;--block:#a33a2a;--block-bg:#fbe5e1;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#161615;--card:#1f1f1d;--ink:#ecebe6;--dim:#9b9a93;--line:#34332f;--accent:#8cc5b0;--accent-soft:#233430;--fix:#8fd1ac;--fix-bg:#1e3328;--flag:#f0c46a;--flag-bg:#3a2f17;--block:#f29a8a;--block-bg:#3d211c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 20px 80px}
+h1{font-size:24px;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--dim);margin:0 0 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:16px}
+.card h2{font-size:16px;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+.step{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--card);font-size:13px;font-weight:600}
+.hint{color:var(--dim);font-size:13.5px;margin:0 0 12px}
+.drop{border:1.5px dashed var(--line);border-radius:8px;padding:18px;text-align:center;color:var(--dim);cursor:pointer;transition:.15s}
+.drop:hover,.drop.over{border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
+.drop input{display:none}
+label.drop{display:block}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:7px;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--card);font-weight:600}
+button:disabled{opacity:.45;cursor:default}
+.pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+.pill.fixed{background:var(--fix-bg);color:var(--fix)}.pill.flag{background:var(--flag-bg);color:var(--flag)}.pill.block{background:var(--block-bg);color:var(--block)}
+.warn{background:var(--flag-bg);color:var(--flag);border-radius:7px;padding:9px 12px;font-size:13.5px;margin-top:10px}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{text-align:left;font-weight:600;color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:6px 8px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card)}
+.tbl td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+select,input[type=text]{font:inherit;font-size:13px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);max-width:100%}
+.mono{font-family:var(--mono);font-size:12.5px}
+.sample{color:var(--dim);font-family:var(--mono);font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:6px 0 16px}
+.stat{border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.stat b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.stat span{color:var(--dim);font-size:12.5px}
+.hidden{display:none}
+.filters{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.sumhead{font-size:16px;line-height:1.5;margin:0 0 14px}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;display:flex;margin:6px 0 2px}
+.bar i{display:block;height:100%}
+.sumgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin:12px 0 18px}
+.sumcol{border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.sumcol h4{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.sumitem{padding:7px 0;border-top:1px solid var(--line);font-size:13.5px}
+.sumitem:first-of-type{border-top:0}
+.sumitem b{font-variant-numeric:tabular-nums}
+.sumitem .ex{color:var(--dim);font-size:12.5px;margin-top:2px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:8px;font-size:14px;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1}
+details summary{cursor:pointer;color:var(--dim);font-size:13.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Migration Toolkit</h1>
+  <p class="sub">Drop in an import template and the customer's files. It fills the template, cleans every cell, removes duplicates, and lists only what needs a human decision. Files stay in your browser.</p>
+  <div class="card" style="border-color:var(--accent);background:var(--accent-soft)">
+    <b>Try it with sample data</b> (synthetic, no real customers)
+    <ol style="margin:6px 0 4px;padding-left:20px">
+      <li>Download <a href="samples/legacy_accounts.csv" download>legacy_accounts.csv</a> and <a href="samples/legacy_contacts.csv" download>legacy_contacts.csv</a>.</li>
+      <li>In step 1, choose the <b>Accounts</b> template, then drop <span class="mono">legacy_accounts.csv</span> into step 3.</li>
+      <li>Check the column matches and click <b>Run validation</b>. To see what it caught, look at <b>Issues, grouped</b>.</li>
+      <li>Reload the page, choose <b>Contacts</b>, and drop <span class="mono">legacy_contacts.csv</span>.</li>
+    </ol>
+    <a href="../index.html">&larr; Back to the portfolio</a>
+  </div>
+
+  <div class="card">
+    <h2><span class="step">1</span> Template</h2>
+    <p class="hint">Pick a template from your library, or drop in any importer's CSV (header row). Optionally load a saved setup to reuse rules and column matches.</p>
+    <div class="row" style="margin-bottom:10px">
+      <label style="flex:2">Library <select id="libTpl" style="width:100%"></select></label>
+      <span class="hint" id="libInfo" style="margin:0;flex:1"></span>
+    </div>
+    <div class="row">
+      <label class="drop" style="flex:2"><input type="file" id="tplFile" accept=".csv">Drop template CSV or click</label>
+      <label class="drop" style="flex:1"><input type="file" id="setupFile" accept=".json">Load saved setup (.json)</label>
+    </div>
+    <div id="tplInfo"></div>
+    <details id="libBox" style="margin-top:10px"><summary>Template library</summary>
+      <p class="hint" style="margin:8px 0">No templates come built in. Load a vendor's import-template workbook (.xlsx: one sheet per template, headers in row 1, column descriptions in row 2) and the toolkit builds a library from it, with rules read from the descriptions. It's stored in this browser; download it as .json to keep a copy or share it with your team.</p>
+      <div class="row" style="margin-bottom:8px"><label style="flex:1">Vendor name <input id="libVendor" placeholder="e.g. Acme" style="width:100%"></label></div>
+      <div class="row"><label class="drop" style="flex:1"><input type="file" id="libFile" accept=".xlsx,.json">Load vendor workbook (.xlsx) or library (.json)</label>
+      <button id="libDownload">Download library (.json)</button><button id="libReset">Clear library</button></div>
+    </details>
+  </div>
+
+  <div class="card hidden" id="rulesCard">
+    <h2><span class="step">2</span> Rules</h2>
+    <p class="hint">Built-in templates come with rules from the vendor's own column descriptions (hover ⓘ to read them). Other templates get types guessed from column names. Adjust anything here. Allowed values are separated by <span class="mono">|</span> (e.g. <span class="mono">monthly|quarterly</span>).</p>
+    <div class="filters"><input type="text" id="ruleFilter" placeholder="Filter columns…"><label><input type="checkbox" id="ruleMappedOnly"> Only matched columns</label><label><input type="checkbox" id="ruleAdvanced"> Show advanced rules</label></div>
+    <details id="advHelp" class="hidden" style="margin-bottom:10px"><summary>What the advanced rules do</summary><div class="hint" style="margin:8px 0 0">
+      <b>Aliases</b> — standardize values: <span class="mono">q, qtr = quarterly; m = monthly</span> ·
+      <b>Unit</b> — units that are fine to strip: <span class="mono">yd|yard</span> (any other unit gets flagged) ·
+      <b>Default</b> — fills blanks and flags them as an assumption ·
+      <b>Case</b> — fix capitalization ·
+      <b>Match key</b> — rows with the same value here are checked as possible duplicates (e.g. service address) ·
+      <b>Required if / Flag blank if</b> — <span class="mono">accountType=commercial</span> ·
+      <b>Standard values</b> — expected value by other columns. Key columns: <span class="mono">containerSize, serviceFrequency</span>; table: <span class="mono">4,1=145; 4,2=261</span>. Anything different is flagged as a possible custom rate. <b>Fill</b> uses the standard for blanks (flagged).</div></details>
+    <div class="scroll"><table class="tbl" id="rulesTbl"></table></div>
+  </div>
+
+  <div class="card hidden" id="srcCard">
+    <h2><span class="step">3</span> Source files</h2>
+    <p class="hint">One or more customer CSVs. Rows from every file are combined into the template.</p>
+    <label class="drop"><input type="file" id="srcFiles" accept=".csv" multiple>Drop source CSVs or click</label>
+    <div id="srcList"></div>
+  </div>
+
+  <div class="card hidden" id="mapCard">
+    <h2><span class="step">4</span> Match columns</h2>
+    <p class="hint">Confirm where each source column goes. Low-confidence or unmatched columns are highlighted — this is the one step that needs your eyes.</p>
+    <div id="mapArea"></div>
+  </div>
+
+  <div class="card hidden" id="clusterCard">
+    <h2><span class="step">5</span> Find similar values <span class="pill" style="margin-left:4px">optional</span></h2>
+    <p class="hint">Groups values that are probably the same thing ("Castro Laundry" / "Castro Laundry LLC", "Q" / "Quarterly"). Approve a merge and it's saved to this setup's rules, so it applies on every future run. Only text columns are listed: dates, numbers, phones and frequencies are already standardized by their type. Numbers inside a value must match exactly, so 112 and 1112 Rivera St are never grouped.</p>
+    <div class="row" style="margin-bottom:10px">
+      <label>Column <select id="clCol"></select></label>
+      <label>Method <select id="clMethod">
+        <option value="fingerprint">Same words, different case/spacing/order</option>
+        <option value="business">Business names (ignores LLC, Inc, Co)</option>
+        <option value="ngram">Same characters (6YD / 6 yd)</option>
+        <option value="abbreviation">Short codes (Q → Quarterly)</option>
+        <option value="nearest">Similar spelling (review carefully)</option>
+      </select></label>
+      <label id="clRadiusWrap" class="hidden">Max differences <input type="text" id="clRadius" value="2" style="width:40px"></label>
+      <button id="clRun">Find clusters</button>
+      <button id="clAll">Scan all columns</button>
+    </div>
+    <div id="clNote" class="hint" style="margin:0"></div>
+    <div id="clOut"></div>
+  </div>
+
+  <div class="card hidden" id="runCard">
+    <h2><span class="step">6</span> Validate</h2>
+    <div class="row"><button class="primary" id="runBtn">Run validation</button><span class="hint" id="runNote" style="margin:0"></span></div>
+    <div id="results" class="hidden">
+      <div class="stats" id="stats"></div>
+      <div id="summary"></div>
+      <h3 style="font-size:15px;margin:4px 0 8px">Issues, grouped</h3>
+      <div class="filters">
+        <label><input type="checkbox" class="sevF" value="block" checked> <span class="pill block">Blocked</span></label>
+        <label><input type="checkbox" class="sevF" value="flag" checked> <span class="pill flag">Flagged</span></label>
+        <label><input type="checkbox" class="sevF" value="fixed"> <span class="pill fixed">Auto-fixed</span></label>
+      </div>
+      <div class="scroll"><table class="tbl" id="groupTbl"></table></div>
+      <details style="margin-top:14px"><summary>Spot-check: 5 random rows the tool marked clean</summary><div class="scroll" style="margin-top:8px"><table class="tbl" id="spotTbl"></table></div></details>
+      <h3 style="font-size:15px;margin:18px 0 8px">Downloads</h3>
+      <div class="row" id="dlRow">
+        <button data-dl="import">Import-ready CSV</button>
+        <button data-dl="exceptions">Exception report CSV</button>
+        <button data-dl="staging">Staging sheet (all rows + status)</button>
+        <button data-dl="questions">Customer question list (.md)</button>
+        <button data-dl="copyq">Copy question list</button>
+        <button data-dl="setup">Save setup (.json)</button>
+      </div>
+      <p class="hint" id="dlNote" style="margin-top:8px"></p>
+    </div>
+  </div>
+
+  <div class="card" id="packCard">
+    <h2><span class="step">7</span> Import pack <span class="pill" style="margin-left:4px">many templates, one run</span></h2>
+    <p class="hint">Set up a template above, then add it here. Repeat for every template you're uploading. <b>Run pack</b> checks all of them together, in upload order, including every name that must exist in another template (billing groups, customers, products…), and downloads them as one numbered zip.</p>
+    <div class="row" style="margin-bottom:10px">
+      <button class="primary" id="packAdd">+ Add current template to pack</button>
+      <label class="drop" style="padding:8px 14px"><input type="file" id="packLoad" accept=".json">Load pack (.json)</label>
+      <button id="packSave">Save pack (.json)</button>
+    </div>
+    <div id="packList"></div>
+    <details style="margin:10px 0"><summary>Known names (things that already exist in the target system)</summary>
+      <p class="hint" style="margin:8px 0">Names the pack can't create, like Products, or things already set up in the account. One line per template: <span class="mono">Products: Basic Plan, Premium Plan</span></p>
+      <textarea id="packKnown" rows="4" style="width:100%;font:13px var(--mono);border:1px solid var(--line);border-radius:6px;padding:8px;background:var(--card);color:var(--ink)" placeholder="Products: Basic Plan, Premium Plan&#10;Locations: Main Office, Warehouse"></textarea>
+    </details>
+    <div class="row"><button class="primary" id="packRun">Run pack</button><span class="hint" id="packNote" style="margin:0"></span></div>
+    <div id="packOut"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* Migration Toolkit core: template-driven fill + validation. No dependencies. */
+const MT = (() => {
+  // ---------- CSV ----------
+  function parseCSV(text) {
+    if (text.charCodeAt(0) === 0xfeff) text = text.slice(1);
+    const rows = [];
+    let row = [], field = '', i = 0, inQ = false;
+    while (i < text.length) {
+      const c = text[i];
+      if (inQ) {
+        if (c === '"') {
+          if (text[i + 1] === '"') { field += '"'; i += 2; continue; }
+          inQ = false; i++; continue;
+        }
+        field += c; i++; continue;
+      }
+      if (c === '"') { inQ = true; i++; continue; }
+      if (c === ',') { row.push(field); field = ''; i++; continue; }
+      if (c === '\r') { i++; continue; }
+      if (c === '\n') { row.push(field); rows.push(row); row = []; field = ''; i++; continue; }
+      field += c; i++;
+    }
+    if (field !== '' || row.length) { row.push(field); rows.push(row); }
+    // drop fully empty rows
+    return rows.filter(r => r.some(v => v.trim() !== ''));
+  }
+  function csvCell(v) {
+    v = v == null ? '' : String(v);
+    return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+  }
+  function toCSV(rows) { return rows.map(r => r.map(csvCell).join(',')).join('\r\n') + '\r\n'; }
+
+  // ---------- Header helpers ----------
+  const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const SYNONYMS = [
+    ['id', 'assetid', 'userfacingid', 'containernumber', 'containerid', 'tag', 'tagnumber', 'binid', 'serial', 'serialnumber', 'assetnumber'],
+    ['size', 'sizeyd', 'yards', 'yardage', 'containersize', 'binsize', 'capacity'],
+    ['name', 'customer', 'customername', 'accountname', 'acctname', 'businessname', 'company', 'companyname', 'client'],
+    ['address', 'street', 'streetaddress', 'serviceaddress', 'address1', 'addressline1', 'siteaddress'],
+    ['city', 'town'], ['state', 'st', 'province'],
+    ['zip', 'zipcode', 'postal', 'postalcode'],
+    ['phone', 'phonenumber', 'tel', 'telephone', 'mobile', 'cell'],
+    ['email', 'emailaddress', 'mail'],
+    ['rate', 'price', 'amount', 'monthlyrate', 'monthlyprice', 'charge', 'fee'],
+    ['frequency', 'freq', 'servicefrequency', 'svcfreq', 'pickupfrequency', 'timesperweek'],
+    ['terms', 'paymentterms', 'netterms'],
+    ['billingfrequency', 'billingcycle', 'billfreq', 'billing'],
+    ['startdate', 'servicestart', 'start', 'begindate'],
+    ['notes', 'note', 'comments', 'comment', 'memo'],
+    ['jobsite', 'site', 'jobsitename', 'sitename', 'customersitename', 'location'],
+    ['accountid', 'acctid', 'accountnumber', 'acctno', 'acctnum', 'accountno'],
+    ['contactid', 'contid', 'contactnumber', 'contactno'],
+    ['firstname', 'first', 'fname', 'givenname'],
+    ['lastname', 'last', 'lname', 'surname', 'familyname'],
+    ['createddate', 'created', 'datecreated', 'createdon', 'opendate', 'opened'],
+  ];
+  const synGroup = h => { const n = norm(h); return SYNONYMS.findIndex(g => g.includes(n)); };
+  function bigramSim(a, b) {
+    a = norm(a); b = norm(b);
+    if (a.length < 2 || b.length < 2) return a === b ? 1 : 0;
+    const grams = s => { const m = new Map(); for (let i = 0; i < s.length - 1; i++) { const g = s.slice(i, i + 2); m.set(g, (m.get(g) || 0) + 1); } return m; };
+    const A = grams(a), B = grams(b); let inter = 0;
+    for (const [g, n] of A) inter += Math.min(n, B.get(g) || 0);
+    return (2 * inter) / (a.length - 1 + b.length - 1);
+  }
+  function headerScore(src, tgt) {
+    const a = norm(src), b = norm(tgt);
+    if (!a || !b) return 0;
+    if (a === b) return 1;
+    const ga = synGroup(src), gb = synGroup(tgt);
+    if (ga >= 0 && ga === gb) return 0.9;
+    if (a.length >= 4 && b.length >= 4 && (a.includes(b) || b.includes(a))) {
+      const [sh, lo] = a.length <= b.length ? [a, b] : [b, a];
+      const extra = lo.replace(sh, '');
+      return /^(billing|site|contact|primary|customer|service|account|main|default|job|number|address|name|full|line|one|1)*$/.test(extra) ? 0.75 : 0.45;
+    }
+    return bigramSim(a, b) * 0.8;
+  }
+
+  // ---------- Rules ----------
+  const TYPES = ['text', 'number', 'integer', 'money', 'frequency', 'boolean', 'date', 'email', 'phone', 'zip', 'json'];
+  function inferType(h) {
+    if (/taxable$|enabled$|^always|^startrental|^is[A-Z]|^has[A-Z]/i.test(h) || /^(is|has)[A-Z]/.test(h)) return 'boolean';
+    if (/json$/i.test(h)) return 'json';
+    if (/(fee|amount|price|rate|cost|charge)$/i.test(h) && !/name$/i.test(h)) return 'money';
+    if (!/(unit|uom|type)$/i.test(h) && /(limit|count|qty|quantity|interval|periodamount|size|yards|yd|gallons|gal|tons|weight)$/i.test(h) || (/^size/i.test(h) && !/(unit|uom|type)$/i.test(h))) return 'number';
+    if (/freq|frequency|timesperweek/i.test(h) && !/billing|recurr|interval/i.test(h)) return 'frequency';
+    if (/(date|ts|_at|At)$/.test(h) || /date/i.test(h)) return 'date';
+    if (/email/i.test(h)) return 'email';
+    if (/phone|mobile|^tel/i.test(h)) return 'phone';
+    if (/zip|postal/i.test(h)) return 'zip';
+    return 'text';
+  }
+  function inferRules(headers) {
+    const seen = {};
+    return headers.map((h, pos) => {
+      seen[h] = (seen[h] || 0) + 1;
+      return { pos, name: h, occurrence: seen[h], type: inferType(h), required: pos === 0, unique: pos === 0, allowed: '', pattern: '', map: '', unit: '', default: '', textCase: '', matchKey: false, aliasPairs: [], requiredIf: '', flagBlankIf: '', expected: '', expectedKeys: '', fillBlank: false };
+    });
+  }
+  function duplicateHeaders(headers) {
+    const m = {};
+    headers.forEach((h, i) => { (m[h] = m[h] || []).push(i); });
+    return Object.entries(m).filter(([, v]) => v.length > 1).map(([name, positions]) => ({ name, positions }));
+  }
+  function label(rule) { return `#${rule.pos + 1} ${rule.name}${rule.occurrence > 1 ? ` (copy ${rule.occurrence})` : ''}`; }
+
+  // ---------- Auto-mapping ----------
+  function autoMap(srcHeaders, rules, saved) {
+    // saved: {normalizedSourceHeader: targetPos}
+    const cands = [];
+    const savedSplits = {};
+    srcHeaders.forEach((sh, si) => {
+      const sv = saved ? saved[norm(sh)] : null;
+      if (sv && typeof sv === 'object' && sv.split) { savedSplits[si] = sv.split; return; }
+      if (sv != null) { cands.push({ si, pos: sv, score: 2 }); return; }
+      rules.forEach(r => { const s = headerScore(sh, r.name) - (r.ref ? 0.1 : 0); if (s >= 0.6) cands.push({ si, pos: r.pos, score: s - (r.occurrence - 1) * 0.01 }); });
+    });
+    cands.sort((a, b) => b.score - a.score);
+    const usedS = new Set(), usedT = new Set(), map = srcHeaders.map(() => ({ target: -1, confidence: 0 }));
+    Object.entries(savedSplits).forEach(([si, sp]) => { map[si] = { target: -1, split: { ...sp }, confidence: 1, saved: true }; usedS.add(+si); SPLIT_PARTS.forEach(k => { if (sp[k] >= 0) usedT.add(sp[k]); }); });
+    // address columns → split into street / city / state / ZIP when the template has separate columns
+    srcHeaders.forEach((sh, si) => {
+      if (usedS.has(si)) return;
+      if (saved && saved[norm(sh)] != null) return;
+      const n = norm(sh);
+      if (!(synGroup(sh) === synGroup('address') || /address$/.test(n))) return;
+      const t = guessSplitTargets(rules, sh);
+      if (!t) return;
+      map[si] = { target: -1, split: t, confidence: 0.9 };
+      usedS.add(si); SPLIT_PARTS.forEach(k => { if (t[k] >= 0) usedT.add(t[k]); });
+    });
+    for (const c of cands) {
+      if (usedS.has(c.si) || usedT.has(c.pos)) continue;
+      usedS.add(c.si); usedT.add(c.pos);
+      map[c.si] = { target: c.pos, confidence: c.score >= 2 ? 1 : Math.min(1, c.score), saved: c.score >= 2 };
+    }
+    return map;
+  }
+
+  // ---------- Cell cleaning ----------
+  const BOOL_T = ['true', 'yes', 'y', '1', 't', 'x'], BOOL_F = ['false', 'no', 'n', '0', 'f'];
+  const MONTHS = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+  const fixYear = y => (y < 100 ? (y < 70 ? 2000 + y : 1900 + y) : y);
+  function parseDate(v) {
+    let m;
+    if ((m = v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))) return { d: [+m[1], +m[2], +m[3]] };
+    if ((m = v.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})$/))) return { d: [fixYear(+m[3]), +m[1], +m[2]] };
+    if ((m = v.match(/^(\d{1,2})[\s\-]([A-Za-z]{3})[a-z]*\.?[\s\-,]+(\d{2,4})$/)) && MONTHS[m[2].toLowerCase()]) return { d: [fixYear(+m[3]), MONTHS[m[2].toLowerCase()], +m[1]] };
+    if ((m = v.match(/^([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2}),?\s+(\d{2,4})$/)) && MONTHS[m[1].toLowerCase()]) return { d: [fixYear(+m[3]), MONTHS[m[1].toLowerCase()], +m[2]] };
+    if ((m = v.match(/^(\d{5})(\.\d+)?$/)) && +m[1] > 20000 && +m[1] < 80000) {
+      const dt = new Date(Date.UTC(1899, 11, 30) + (+m[1]) * 86400000);
+      return { d: [dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate()], excel: true };
+    }
+    return null;
+  }
+  const pad = n => String(n).padStart(2, '0');
+  const PLACEHOLDER = /(\?|^\s*(tbd|tba|n\/a|na|unknown|pending|none given|missing)\s*$|\b(call|ask|check with|confirm with|see)\s+\w+)/i;
+  function parseMap(str) {
+    const m = new Map();
+    String(str || '').split(/[;\n]/).forEach(pair => {
+      const i = pair.indexOf('='); if (i < 0) return;
+      const to = pair.slice(i + 1).trim();
+      pair.slice(0, i).split(',').forEach(f => { f = f.trim().toLowerCase(); if (f) m.set(f, to); });
+    });
+    return m;
+  }
+  function titleCase(v) { return v.split(/(\s+|-|\/)/).map(w => { const letters = w.replace(/[^A-Za-z]/g, ''); if (!letters) return w; if (letters === letters.toUpperCase() && letters.length <= 3) return w; if (letters === letters.toUpperCase() || letters === letters.toLowerCase()) return w.toLowerCase().replace(/(^|['(])([a-z])/g, (a, b, c) => b + c.toUpperCase()).replace(/^Mc([a-z])/, (a, c) => 'Mc' + c.toUpperCase()); return w; }).join(''); }
+  function parseFrequency(v) {
+    const s = v.toLowerCase().replace(/\s+/g, '');
+    let m;
+    if ((m = s.match(/^(\d+)(x|times)?(\/|per)?(wk|week|weekly)?$/))) return +m[1];
+    if (/^(weekly|once|onceaweek|once\/wk|1xweekly)$/.test(s)) return 1;
+    if (/^(twice|twiceaweek|twice\/wk|semiweekly)$/.test(s)) return 2;
+    if (/^(thrice|threetimes)$/.test(s)) return 3;
+    return null;
+  }
+  // rule fields: type, required, unique, allowed, pattern, map, unit, default, textCase, matchKey, expected, expectedKeys
+  function cleanValue(raw, rule) {
+    const issues = []; // {sev:'fixed'|'flag'|'block', msg}
+    let v = raw == null ? '' : String(raw);
+    const orig = v;
+    v = v.replace(/[\u0000-\u001f ​-‍﻿]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (v !== orig) issues.push({ sev: 'fixed', msg: 'Trimmed extra spaces / hidden characters' });
+    // placeholders like "call Amanda", "?", "TBD"
+    if (v && PLACEHOLDER.test(v)) {
+      if (rule.type === 'text') issues.push({ sev: 'flag', msg: `Needs follow-up — ${v}` });
+      else { issues.push({ sev: rule.required ? 'block' : 'flag', msg: `"${v}" is a placeholder, not a value — needs an answer` }); v = ''; return { value: v, issues, placeholder: true }; }
+    }
+    // value aliases (e.g. Q=quarterly)
+    if (v && rule.map) {
+      const to = parseMap(rule.map).get(v.toLowerCase());
+      if (to != null && to !== v) { issues.push({ sev: 'fixed', msg: `Standardized "${v}" → "${to}"` }); v = to; }
+    }
+    if (v && rule.aliasPairs && rule.aliasPairs.length) {
+      const hit = rule.aliasPairs.find(([from]) => from.toLowerCase() === v.toLowerCase());
+      if (hit && hit[1] !== v) { issues.push({ sev: 'fixed', msg: `Merged "${v}" → "${hit[1]}" (cluster rule)` }); v = hit[1]; }
+    }
+    if (v === '') {
+      if (rule.default) { issues.push({ sev: 'flag', msg: `Blank — filled with default "${rule.default}" (assumption, confirm)` }); v = rule.default; }
+      else { if (rule.required) issues.push({ sev: 'block', msg: 'Required field is empty' }); return { value: '', issues }; }
+    }
+    if (rule.textCase && rule.type === 'text') {
+      const out = rule.textCase === 'title' ? titleCase(v) : rule.textCase === 'upper' ? v.toUpperCase() : rule.textCase === 'lower' ? v.toLowerCase() : v;
+      if (out !== v) { issues.push({ sev: 'fixed', msg: `Capitalization "${v}" → "${out}"` }); v = out; }
+    }
+    const lc = v.toLowerCase();
+    switch (rule.type) {
+      case 'number': case 'integer': case 'money': {
+        let s = v.replace(/[$,\s]/g, '');
+        let neg = false;
+        if (/^\(.*\)$/.test(s)) { neg = true; s = s.slice(1, -1); }
+        let m = s.match(/^(-?\d*\.?\d+)([a-zA-Z%.]+)?$/);
+        if (!m) { issues.push({ sev: 'block', msg: `"${v}" is not a number` }); return { value: v, issues }; }
+        let n = parseFloat(m[1]) * (neg ? -1 : 1);
+        if (m[2]) {
+          const units = String(rule.unit || '').split('|').map(u => u.trim().toLowerCase().replace(/\.$/, '')).filter(Boolean);
+          const got = m[2].toLowerCase().replace(/\.$/, '');
+          if (units.includes(got)) issues.push({ sev: 'fixed', msg: `Removed expected unit from "${v}"` });
+          else issues.push({ sev: 'flag', msg: `Unit "${m[2]}" in "${v}" doesn't match this column${units.length ? ` (expected ${units[0]})` : ''} — confirm` });
+        }
+        if (rule.type === 'integer' && !Number.isInteger(n)) { issues.push({ sev: 'block', msg: `"${v}" must be a whole number` }); return { value: v, issues }; }
+        const out = rule.type === 'money' ? String(Math.round(n * 100) / 100) : String(n);
+        if (out !== v && !m[2]) issues.push({ sev: 'fixed', msg: `Number format "${v}" → "${out}"` });
+        v = out; break;
+      }
+      case 'frequency': {
+        const n = parseFrequency(v);
+        if (n == null) { issues.push({ sev: 'block', msg: `"${v}" isn't a recognizable times-per-week` }); return { value: v, issues }; }
+        if (String(n) !== v) issues.push({ sev: 'fixed', msg: `Frequency "${v}" → ${n}x/week` });
+        v = String(n); break;
+      }
+      case 'boolean':
+        { const T = rule.boolStyle === 'yesno' ? 'Yes' : 'true', F = rule.boolStyle === 'yesno' ? 'No' : 'false';
+        if (BOOL_T.includes(lc)) { if (v !== T) issues.push({ sev: 'fixed', msg: `Yes/no value "${v}" → "${T}"` }); v = T; }
+        else if (BOOL_F.includes(lc)) { if (v !== F) issues.push({ sev: 'fixed', msg: `Yes/no value "${v}" → "${F}"` }); v = F; }
+        else { issues.push({ sev: 'block', msg: `"${v}" is not yes/no` }); return { value: v, issues }; } }
+        break;
+      case 'date': {
+        if (/^\d{4}-\d{2}-\d{2}T/.test(v) && !isNaN(Date.parse(v))) break;
+        const p = parseDate(v), d = p && p.d;
+        if (!d || d[1] < 1 || d[1] > 12 || d[2] < 1 || d[2] > 31) { issues.push({ sev: 'block', msg: `"${v}" is not a recognizable date` }); return { value: v, issues }; }
+        const out = `${d[0]}-${pad(d[1])}-${pad(d[2])}`;
+        if (out !== v) issues.push({ sev: 'fixed', msg: p.excel ? `Excel date number "${v}" → "${out}"` : `Date "${v}" → "${out}"` });
+        v = out;
+        const today = new Date().toISOString().slice(0, 10);
+        if (v > today && !/next|end|expir|until|due/i.test(rule.name || '')) issues.push({ sev: 'flag', msg: `Date "${v}" is in the future` });
+        if (d[0] < 1980) issues.push({ sev: 'flag', msg: `Date "${v}" looks too old` });
+        break;
+      }
+      case 'email':
+        if (v !== lc) { issues.push({ sev: 'fixed', msg: 'Lower-cased email' }); v = lc; }
+        if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(v)) issues.push({ sev: 'flag', msg: `"${v}" doesn't look like a valid email` });
+        break;
+      case 'phone': {
+        let d = v.replace(/\D/g, '');
+        if (d.length === 11 && d[0] === '1') d = d.slice(1);
+        if (d.length !== 10) { issues.push({ sev: 'flag', msg: `Phone "${v}" isn't 10 digits` }); break; }
+        const out = rule.phoneStyle === 'e164' ? `+1${d}` : `${d.slice(0, 3)}-${d.slice(3, 6)}-${d.slice(6)}`;
+        if (out !== v) issues.push({ sev: 'fixed', msg: `Phone "${v}" → "${out}"` });
+        v = out; break;
+      }
+      case 'zip':
+        if (/^\d{4}$/.test(v)) { issues.push({ sev: 'flag', msg: `ZIP "${v}" padded to "0${v}" (likely lost leading zero) — confirm` }); v = '0' + v; }
+        else if (!/^\d{5}(-\d{4})?$/.test(v)) issues.push({ sev: 'flag', msg: `ZIP "${v}" isn't 5 digits` });
+        break;
+      case 'json':
+        try { JSON.parse(v); } catch { issues.push({ sev: 'block', msg: 'Invalid JSON' }); }
+        break;
+      default: break;
+    }
+    if (rule.allowed && rule.allowed.trim()) {
+      const opts = rule.allowed.split('|').map(s => s.trim()).filter(Boolean);
+      const hit = opts.find(o => o.toLowerCase() === v.toLowerCase());
+      if (!hit) issues.push({ sev: 'block', msg: `"${v}" is not an allowed value (${opts.join(', ')})` });
+      else if (hit !== v) { issues.push({ sev: 'fixed', msg: `Allowed value "${v}" → "${hit}"` }); v = hit; }
+    }
+    if (rule.pattern && rule.pattern.trim()) {
+      let re; try { re = new RegExp('^(?:' + rule.pattern + ')$'); } catch { re = null; }
+      if (re && !re.test(v)) issues.push({ sev: 'block', msg: `"${v}" doesn't match the required pattern` });
+    }
+    return { value: v, issues };
+  }
+
+  // ---------- Address splitting ----------
+  const STATES = 'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY PR'.split(' ');
+  const UNIT = /^(apt|apartment|unit|ste|suite|#|bldg|building|fl|floor|rm|room|lot|space|trlr)\b\.?\s*/i;
+  function splitAddress(raw) {
+    let v = String(raw || '').replace(/\s+/g, ' ').trim();
+    if (!v) return null;
+    let m = v.match(/^(.*?)[,\s]+([A-Za-z]{2})\.?[,\s]+(\d{5}(?:-\d{4})?)$/);
+    let zip = '', state = '', rest = v;
+    if (m && STATES.includes(m[2].toUpperCase())) { rest = m[1]; state = m[2].toUpperCase(); zip = m[3]; }
+    else if ((m = v.match(/^(.*?)[,\s]+([A-Za-z]{2})\.?$/)) && STATES.includes(m[2].toUpperCase())) { rest = m[1]; state = m[2].toUpperCase(); }
+    else return null;
+    const parts = rest.split(',').map(x => x.trim()).filter(Boolean);
+    if (parts.length < 2) return null; // need at least street + city
+    const city = parts.pop(), street = parts.shift();
+    let street2 = parts.join(', ');
+    // "123 Main St Apt 4" with no comma
+    if (!street2) { const u = street.match(/^(.*?)\s+((?:apt|apartment|unit|ste|suite|#|bldg|building)\b\.?\s*\S+)$/i); if (u) return { street: u[1], street2: u[2], city, state, zip }; }
+    if (street2 && !UNIT.test(street2) && !/\d/.test(street2)) return null; // unexpected extra part
+    if (!/\d/.test(street) && !/^p\.?\s?o\.?\s*box/i.test(street)) return null;
+    return { street, street2, city, state, zip };
+  }
+  const SPLIT_PARTS = ['street', 'street2', 'city', 'state', 'zip'];
+  function guessSplitTargets(rules, srcHeader) {
+    const pick = (re, not) => { const r = rules.find(x => re.test(x.name) && !(not && not.test(x.name))); return r ? r.pos : -1; };
+    const billing = /bill/i.test(srcHeader || '');
+    const pre = billing ? /bill/i : null, notPre = billing ? null : /bill/i;
+    const f = (re) => { const r = rules.find(x => re.test(x.name) && (pre ? pre.test(x.name) : !notPre.test(x.name))); return r ? r.pos : -1; };
+    const t = {
+      street: f(/(street(addresspartone)?|address1|addressline1|streetaddress)$/i),
+      street2: f(/(street2|streetaddressparttwo|address2|addressline2|line2)$/i),
+      city: f(/city$/i), state: f(/state$/i), zip: f(/(zip|postalcode|zipcode)$/i),
+    };
+    return t.street >= 0 && (t.city >= 0 || t.zip >= 0) ? t : null;
+  }
+
+  // ---------- Run ----------
+  const keyNorm = s => String(s).toLowerCase().replace(/\b(llc|inc|co|corp|corporation|ltd|company)\b/g, '').replace(/[^a-z0-9]/g, '');
+  const ADDR = [[/\bstreet\b/g, 'st'], [/\bavenue\b/g, 'ave'], [/\bboulevard\b/g, 'blvd'], [/\bdrive\b/g, 'dr'], [/\broad\b/g, 'rd'], [/\bsuite\b/g, 'ste']];
+  const looseNorm = s => { let x = String(s).toLowerCase(); ADDR.forEach(([a, b]) => { x = x.replace(a, b); }); return x.replace(/[^a-z0-9]/g, ''); };
+  const TESTISH = /^(test|testing|dummy|sample|delete|do not use|asdf|xxx+)(\s+(test|customer|account|row))?$/i;
+  function parseExpected(str) {
+    // "4,1=145; 4,2=261"  or "=32"  or "32"
+    const m = new Map(); String(str || '').split(/[;\n]/).forEach(p => {
+      p = p.trim(); if (!p) return; const i = p.lastIndexOf('=');
+      if (i < 0) { m.set('', p); return; }
+      m.set(p.slice(0, i).split(',').map(x => x.trim().toLowerCase()).join(','), p.slice(i + 1).trim());
+    }); return m;
+  }
+  function run(templateHeaders, rules, sources) {
+    const out = [];
+    const fixCounts = {};
+    for (const src of sources) {
+      if (!src.mapping.some(m => m.target >= 0 || m.split)) continue;
+      src.rows.forEach((r, ri) => {
+        const cells = new Array(templateHeaders.length).fill('');
+        const filled = new Array(templateHeaders.length).fill(false);
+        const issues = [];
+        (src.constants || []).forEach(c => {
+          if (c.pos == null || c.pos < 0) return;
+          filled[c.pos] = true;
+          const res = cleanValue(c.value, rules[c.pos]); cells[c.pos] = res.value;
+          res.issues.filter(x => x.sev !== 'fixed').forEach(x => issues.push({ pos: c.pos, ...x, raw: c.value }));
+        });
+        src.mapping.forEach((m, si) => {
+          if (m.split) {
+            const raw = r[si] ?? '', parts = splitAddress(raw), targets = SPLIT_PARTS.filter(k => m.split[k] >= 0);
+            targets.forEach(k => { filled[m.split[k]] = true; });
+            if (!String(raw).trim()) { targets.forEach(k => { if (rules[m.split[k]].required) issues.push({ pos: m.split[k], sev: 'block', msg: 'Required field is empty', raw: '' }); }); return; }
+            if (!parts) { const p = m.split.street >= 0 ? m.split.street : targets.map(k => m.split[k])[0]; issues.push({ pos: p, sev: targets.some(k => rules[m.split[k]].required) ? 'block' : 'flag', msg: `Couldn't split address "${String(raw).trim()}" into street / city / state / ZIP`, raw }); return; }
+            let fixedOnce = false;
+            targets.forEach(k => {
+              const res = cleanValue(parts[k] || '', rules[m.split[k]]);
+              cells[m.split[k]] = res.value;
+              res.issues.filter(x => x.sev !== 'fixed').forEach(x => issues.push({ pos: m.split[k], ...x, raw }));
+            });
+            if (!fixedOnce) { issues.push({ pos: m.split[targets[0]], sev: 'fixed', msg: `Split address "${String(raw).trim()}" into ${targets.length} columns`, raw }); fixedOnce = true; }
+            if (m.split.zip >= 0 && !parts.zip) issues.push({ pos: m.split.zip, sev: 'flag', msg: `Address "${String(raw).trim()}" has no ZIP`, raw });
+            return;
+          }
+          if (m.target < 0) return;
+          filled[m.target] = true;
+          const res = cleanValue(r[si] ?? '', rules[m.target]);
+          cells[m.target] = res.value;
+          res.issues.forEach(x => issues.push({ pos: m.target, ...x, raw: r[si] ?? '' }));
+        });
+        rules.forEach(rule => {
+          if (filled[rule.pos]) return;
+          if (rule.default) { cells[rule.pos] = rule.default; return; }
+          if (rule.required) issues.push({ pos: rule.pos, sev: 'block', msg: 'Required field — no source column is mapped to it', raw: '' });
+        });
+        if (r.length !== src.headers.length) issues.push({ pos: -1, sev: 'flag', msg: `Row has ${r.length} values but the file has ${src.headers.length} columns — check for a stray comma`, raw: '' });
+        if (r.some(v => TESTISH.test(String(v).trim()))) issues.push({ pos: -1, sev: 'block', msg: 'Looks like test data — held back', raw: r.find(v => TESTISH.test(String(v).trim())) });
+        out.push({ src: src.name, srcRow: ri + 2, cells, issues, dupOf: null });
+      });
+    }
+    const posByName = {}; rules.forEach(r => { if (posByName[r.name] == null) posByName[r.name] = r.pos; });
+    // conditional required (e.g. containerSize required when accountType=commercial)
+    const condRules = [];
+    rules.forEach(r => { if (r.requiredIf && r.requiredIf.trim()) condRules.push([r, r.requiredIf, 'block']); if (r.flagBlankIf && r.flagBlankIf.trim()) condRules.push([r, r.flagBlankIf, 'flag']); });
+    condRules.forEach(([rule, condStr, sev]) => {
+      const conds = condStr.split(';').map(c => c.split('=').map(x => x.trim())).filter(c => c.length === 2 && posByName[c[0]] != null);
+      for (const row of out) {
+        if (row.cells[rule.pos] !== '') continue;
+        const hit = conds.find(([k, val]) => String(row.cells[posByName[k]]).toLowerCase() === val.toLowerCase());
+        if (hit && !row.issues.some(i => i.pos === rule.pos && (i.sev === 'block' || /placeholder/.test(i.msg)))) row.issues.push({ pos: rule.pos, sev, msg: sev === 'block' ? `Required when ${hit[0]} is ${hit[1]} — blank` : `Blank — needs a value when ${hit[0]} is ${hit[1]}`, raw: '' });
+      }
+    });
+    // expected-value checks (e.g. standard rates)
+    rules.filter(r => r.expected && r.expected.trim()).forEach(rule => {
+      const table = parseExpected(rule.expected);
+      const keys = String(rule.expectedKeys || '').split(',').map(k => k.trim()).filter(Boolean);
+      const kpos = keys.map(k => posByName[k]);
+      for (const row of out) {
+        const v = row.cells[rule.pos];
+        const kv = kpos.map(p => (p == null ? '' : String(row.cells[p]).toLowerCase()));
+        if (v === '') {
+          const e = table.get(kv.join(','));
+          if (rule.fillBlank && e != null && !row.issues.some(i => i.pos === rule.pos && /placeholder/.test(i.msg))) {
+            row.cells[rule.pos] = e;
+            row.issues = row.issues.filter(i => !(i.pos === rule.pos && i.msg === 'Required field is empty'));
+            row.issues.push({ pos: rule.pos, sev: 'flag', msg: `Blank — filled with the standard ${e} (assumption, confirm)`, raw: '' });
+          }
+          continue;
+        }
+        if (isNaN(parseFloat(v))) continue;
+        const exp0 = table.get(kv.join(','));
+        if (exp0 == null && kpos.some(p => p != null && row.issues.some(i => i.pos === p && i.sev === 'block'))) continue;
+        if (exp0 == null && kv.some(x => x === '')) { row.issues.push({ pos: rule.pos, sev: 'flag', msg: `Can't check ${rule.name} against the standard — ${keys.filter((k, i) => kv[i] === '').join(', ')} is blank`, raw: v }); continue; }
+        const exp = exp0;
+        const where = keys.length ? ` for ${keys.map((k, i) => kv[i] === '' ? null : `${k} ${kv[i]}`).filter(Boolean).join(', ')}` : '';
+        if (exp == null) { row.issues.push({ pos: rule.pos, sev: 'flag', msg: `No standard ${rule.name}${where} — check this row belongs in this file`, raw: v }); continue; }
+        const n = parseFloat(v), e = parseFloat(exp);
+        if (Math.abs(n - e) > 0.005) row.issues.push({ pos: rule.pos, sev: 'flag', msg: `${rule.name} ${n} differs from standard ${e}${where} (${Math.round(n / e * 100)}% of standard) — custom rate?`, raw: v });
+      }
+    });
+    // exact duplicates
+    const seen = new Map();
+    for (const row of out) {
+      const k = row.cells.join('\u0001');
+      if (row.cells.every(c => c === '')) { row.issues.push({ pos: -1, sev: 'block', msg: 'Row is empty after mapping', raw: '' }); continue; }
+      if (seen.has(k)) { const f = seen.get(k); row.dupOf = f; row.issues.push({ pos: -1, sev: 'fixed', msg: `Exact duplicate of ${f.src} row ${f.srcRow} — removed`, raw: '' }); }
+      else seen.set(k, row);
+    }
+    // record matching (same address etc.)
+    const mk = rules.filter(r => r.matchKey);
+    if (mk.length) {
+      const groups = new Map();
+      for (const row of out) {
+        if (row.dupOf) continue;
+        const parts = mk.map(r => looseNorm(row.cells[r.pos]));
+        if (parts.some(p => !p)) continue;
+        const k = parts.join('|');
+        if (!groups.has(k)) { groups.set(k, row); continue; }
+        const first = groups.get(k);
+        const same = row.cells.every((c, i) => looseNorm(c) === looseNorm(first.cells[i]));
+        if (same) { row.dupOf = first; row.issues.push({ pos: -1, sev: 'fixed', msg: `Same record as ${first.src} row ${first.srcRow} apart from spacing/capitalization — removed`, raw: '' }); }
+        else {
+          const diff = rules.filter(r => looseNorm(row.cells[r.pos]) !== looseNorm(first.cells[r.pos])).slice(0, 3)
+            .map(r => `${r.name}: "${first.cells[r.pos]}" vs "${row.cells[r.pos]}"`).join('; ');
+          row.issues.push({ pos: -1, sev: 'flag', msg: `Possible duplicate — same ${mk.map(r => r.name).join(' + ')} as ${first.src} row ${first.srcRow} (${diff})`, raw: '' });
+        }
+      }
+    }
+    // unique keys
+    rules.filter(r => r.unique).forEach(rule => {
+      const exact = new Map(), loose = new Map();
+      for (const row of out) {
+        if (row.dupOf) continue;
+        const v = row.cells[rule.pos]; if (v === '') continue;
+        if (exact.has(v)) { const f = exact.get(v); row.issues.push({ pos: rule.pos, sev: 'block', msg: `"${v}" already used by ${f.src} row ${f.srcRow} with different data — must appear once`, raw: v }); continue; }
+        exact.set(v, row);
+        if (rule.type === 'text') {
+          const k = keyNorm(v);
+          if (k && loose.has(k)) { const f = loose.get(k); row.issues.push({ pos: rule.pos, sev: 'flag', msg: `"${v}" looks like the same entry as "${f.cells[rule.pos]}" (${f.src} row ${f.srcRow})`, raw: v }); }
+          else if (k) loose.set(k, row);
+        }
+      }
+    });
+    return finalize(out);
+  }
+  function finalize(out) {
+    const fixCounts = {};
+    for (const row of out) {
+      row.status = row.dupOf ? 'duplicate' : row.issues.some(i => i.sev === 'block') ? 'blocked' : row.issues.some(i => i.sev === 'flag') ? 'flagged' : 'clean';
+      row.issues.filter(i => i.sev === 'fixed').forEach(i => { const k = i.msg.replace(/"[^"]*"/g, '…').replace(/of .* row \d+|as .* row \d+/, 'of an earlier row'); fixCounts[k] = (fixCounts[k] || 0) + 1; });
+    }
+    const importRows = out.filter(r => r.status === 'clean' || r.status === 'flagged');
+    const summary = {
+      rowsIn: out.length,
+      ready: importRows.length,
+      clean: out.filter(r => r.status === 'clean').length,
+      flagged: out.filter(r => r.status === 'flagged').length,
+      blocked: out.filter(r => r.status === 'blocked').length,
+      duplicates: out.filter(r => r.status === 'duplicate').length,
+      fixes: out.reduce((n, r) => n + r.issues.filter(i => i.sev === 'fixed').length, 0),
+      fixCounts,
+    };
+    return { rows: out, importRows, summary };
+  }
+
+  function exportImport(templateHeaders, result) { return toCSV([templateHeaders, ...result.importRows.map(r => r.cells)]); }
+  function exportExceptions(templateHeaders, rules, result) {
+    const rows = [['severity', 'source_file', 'source_row', 'template_column', 'original_value', 'issue', 'row_status']];
+    for (const r of result.rows) for (const i of visibleIssues(r))
+      rows.push([i.sev, r.src, r.srcRow, i.pos >= 0 ? label(rules[i.pos]) : '(whole row)', i.raw, i.msg, r.status]);
+    const order = { block: 0, flag: 1, fixed: 2 };
+    const head = rows.shift(); rows.sort((a, b) => order[a[0]] - order[b[0]]);
+    return toCSV([head, ...rows]);
+  }
+  function exportStaging(templateHeaders, result) {
+    return toCSV([['row_status', 'source_file', 'source_row', 'issues', ...templateHeaders],
+      ...result.rows.map(r => [r.status, r.src, r.srcRow, r.issues.filter(i => i.sev !== 'fixed').map(i => i.msg).join(' | '), ...r.cells])]);
+  }
+
+  // a removed duplicate only reports that it was a duplicate
+  const visibleIssues = r => r.status === 'duplicate' ? r.issues.filter(i => i.pos === -1) : r.issues;
+  function groupIssues(rules, result) {
+    const g = new Map();
+    for (const r of result.rows) for (const i of visibleIssues(r)) {
+      const kind = i.msg.replace(/"[^"]*"/g, '…').replace(/\(.*row \d+\)|of .* row \d+|by .* row \d+/g, '…');
+      const key = i.sev + '|' + i.pos + '|' + kind;
+      if (!g.has(key)) g.set(key, { sev: i.sev, column: i.pos >= 0 ? label(rules[i.pos]) : '(whole row)', kind, example: i.msg, count: 0, rows: [] });
+      const e = g.get(key); e.count++; if (e.rows.length < 8) e.rows.push({ src: r.src, row: r.srcRow });
+    }
+    const order = { block: 0, flag: 1, fixed: 2 };
+    return [...g.values()].sort((a, b) => order[a.sev] - order[b.sev] || b.count - a.count);
+  }
+  // ---------- Clustering (OpenRefine-style) ----------
+  const deaccent = s => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
+  const LEGAL = /\b(llc|l\.l\.c|inc|incorporated|co|corp|corporation|ltd|company|the)\b/g;
+  // numbers must match exactly and in order; only words are compared loosely
+  const nums = v => (deaccent(v).match(/\d+(\.\d+)?/g) || []).join(',');
+  const words = (v, legal) => { let x = deaccent(v).toLowerCase().replace(/[.,']/g, ''); if (legal) x = x.replace(LEGAL, ' '); return [...new Set(x.replace(/\d+(\.\d+)?/g, ' ').replace(/[^a-z#\s]/g, ' ').split(/\s+/).filter(Boolean))].sort().join(' '); };
+  const KEYERS = {
+    fingerprint: v => nums(v) + '|' + words(v, false),
+    business: v => nums(v) + '|' + words(v, true),
+    ngram: v => { if (v.length > 15) return ''; const s = deaccent(v).toLowerCase().replace(/[^a-z0-9#]/g, ''); const g = new Set(); for (let i = 0; i < s.length - 1; i++) g.add(s.slice(i, i + 2)); return nums(v) + '|' + (s.length < 2 ? s : [...g].sort().join('')); },
+  };
+  const CLUSTERABLE = ['text'];
+  function levenshtein(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+      const cur = [i]; let rowMin = i;
+      for (let j = 1; j <= b.length; j++) { cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); rowMin = Math.min(rowMin, cur[j]); }
+      if (rowMin > max) return max + 1; prev = cur;
+    }
+    return prev[b.length];
+  }
+  // counts: Map(value -> rows). method: fingerprint | ngram | business | nearest | abbreviation
+  function cluster(counts, method, opts = {}) {
+    const vals = [...counts.keys()].filter(v => v.trim() !== '');
+    let groups = [];
+    if (KEYERS[method]) {
+      const by = new Map();
+      vals.forEach(v => { const k = KEYERS[method](v); if (!k) return; (by.get(k) || by.set(k, []).get(k)).push(v); });
+      groups = [...by.values()].filter(g => g.length > 1);
+    } else if (method === 'nearest') {
+      const radius = opts.radius ?? 2, list = vals.slice(0, 3000).map(v => [v, v.toLowerCase().replace(/\s+/g, ' ').trim()]);
+      const parent = list.map((_, i) => i), find = i => (parent[i] === i ? i : (parent[i] = find(parent[i])));
+      for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
+        const a = list[i][1], b = list[j][1]; if (Math.min(a.length, b.length) < 4 || nums(a) !== nums(b)) continue;
+        if (levenshtein(a, b, radius) <= radius) parent[find(j)] = find(i);
+      }
+      const by = new Map(); list.forEach(([v], i) => { const r = find(i); (by.get(r) || by.set(r, []).get(r)).push(v); });
+      groups = [...by.values()].filter(g => g.length > 1);
+    } else if (method === 'abbreviation') {
+      // short codes that start a longer value: Q → Quarterly, M → MONTHLY
+      const lc = vals.map(v => [v, v.toLowerCase().replace(/[^a-z0-9]/g, '')]);
+      const longs = lc.filter(([, k]) => k.length > 3), by = new Map();
+      lc.forEach(([v, k]) => {
+        if (!k || k.length > 3) return;
+        const hits = longs.filter(([, L]) => L.startsWith(k));
+        const heads = new Set(hits.map(([, L]) => L));
+        if (heads.size === 1) { const head = hits[0][1]; (by.get(head) || by.set(head, hits.map(h => h[0])).get(head)).push(v); }
+      });
+      // also merge case-only variants of the long values
+      longs.forEach(([v, k]) => { if (by.has(k) && !by.get(k).includes(v)) by.get(k).push(v); });
+      groups = [...by.values()].map(g => [...new Set(g)]).filter(g => g.length > 1);
+    }
+    const pretty = v => /[a-z]/.test(v) && /[A-Z]/.test(v) ? 2 : /[a-z]/.test(v) ? 1 : 0; // prefer Mixed Case
+    return groups.map(g => {
+      const values = g.map(v => ({ value: v, rows: counts.get(v) || 0 })).sort((a, b) => b.rows - a.rows || pretty(b.value) - pretty(a.value) || b.value.length - a.value.length);
+      let suggested = values[0].value;
+      if (method === 'abbreviation') suggested = values.reduce((a, b) => (b.value.length > a.value.length || (b.value.length === a.value.length && pretty(b.value) > pretty(a.value)) ? b : a)).value;
+      if (suggested.length > 3 && suggested === suggested.toUpperCase() && /[A-Z]/.test(suggested)) {
+        const better = values.find(x => x.value !== x.value.toUpperCase() && x.value.toLowerCase() === suggested.toLowerCase());
+        suggested = better ? better.value : suggested.charAt(0) + suggested.slice(1).toLowerCase();
+      }
+      return { values, suggested, rows: values.reduce((n, x) => n + x.rows, 0), safe: new Set(values.map(x => x.value.toLowerCase().replace(/\s+/g, ' ').trim())).size === 1 };
+    }).sort((a, b) => b.rows - a.rows);
+  }
+  function columnValues(sources, pos) {
+    const counts = new Map();
+    sources.forEach(s => s.mapping.forEach((m, si) => { if (m.target !== pos) return; s.rows.forEach(r => { const v = String(r[si] ?? '').replace(/\s+/g, ' ').trim(); if (v) counts.set(v, (counts.get(v) || 0) + 1); }); }));
+    // keep raw spacing variants distinct so "Sue  Ulibarri" can be merged
+    sources.forEach(s => s.mapping.forEach((m, si) => { if (m.target !== pos) return; s.rows.forEach(r => { const raw = String(r[si] ?? ''); const t = raw.replace(/\s+/g, ' ').trim(); if (raw.trim() !== t && t) { counts.set(raw.trim(), (counts.get(raw.trim()) || 0) + 1); counts.set(t, counts.get(t) - 1); } }); }));
+    for (const [k, n] of counts) if (n <= 0) counts.delete(k);
+    return counts;
+  }
+  function addMerges(rule, merges) { // merges: [{from:[...], to}]
+    rule.aliasPairs = rule.aliasPairs || [];
+    let added = 0;
+    merges.forEach(({ from, to }) => from.forEach(f => {
+      if (f === to) return;
+      const i = rule.aliasPairs.findIndex(([x]) => x.toLowerCase() === f.toLowerCase());
+      if (i >= 0) rule.aliasPairs[i] = [f, to]; else rule.aliasPairs.push([f, to]);
+      added++;
+    }));
+    return added;
+  }
+  // ---------- Vendor template library: rules from column descriptions ----------
+  function ruleFromDescription(rule, desc, templateNames) {
+    const d = String(desc || ''), h = rule.name;
+    const out = { description: d };
+    out.required = /^\s*\[Required\]/i.test(d);
+    out.unique = false;
+    // type
+    let type = inferType(h);
+    if (/\(?yyyy-mm-dd\)?|iso format/i.test(d) && !/whole number|ranges/i.test(d)) type = 'date';
+    if (/\btrue\s*\/\s*false\b|\btrue or false\b|\byes\s*\/\s*no\b|\benter yes\b|optional yes\/no|optional boolean/i.test(d)) type = 'boolean';
+    if (/in dollars|numeric amount|no currency symbol|amount in dollars|dollar total|\bin currency units/i.test(d) && type !== 'boolean') type = 'money';
+    if (/whole number|positive integer|\binteger\b/i.test(d) && type !== 'boolean' && type !== 'date') type = 'integer';
+    if (/percentage|latitude|longitude|decimal value|nonnegative number|\brate as a\b/i.test(d) && !['boolean', 'date'].includes(type)) type = 'number';
+    if (/json array|json object/i.test(d) || /json$/i.test(h)) type = 'json';
+    if (/email/i.test(h) && !/send|receipt|notification/i.test(h)) type = 'email';
+    if (/phone/i.test(h) && !/send/i.test(h)) type = 'phone';
+    if (/zip|postal/i.test(h)) type = 'zip';
+    if (type === 'frequency' || type === 'number' && /^(limit|count)$/i.test(h)) type = 'number';
+    if (type === 'date' && d && !/yyyy-mm-dd|iso format|date \(/i.test(d)) type = 'text';
+    if (/whole days|number of days|days from|model year/i.test(d) && type === 'text') type = 'integer';
+    out.type = type;
+    if (type === 'boolean') out.boolStyle = /yes\s*\/\s*no|enter yes/i.test(d) && !/true\s*\/\s*false|true or false/i.test(d) ? 'yesno' : 'truefalse';
+    if (type === 'phone') out.phoneStyle = /e\.164/i.test(d) ? 'e164' : '';
+    // allowed values (enums written in CAPS in the description)
+    const E = '[A-Z][A-Z0-9_]+';
+    let m, allowed = null;
+    const caps = str => (str.match(new RegExp(E, 'g')) || []);
+    if ((m = d.match(new RegExp(`(?:[Oo]ne of|[Ee]nter|[Uu]se)[:\\s]+((?:${E}(?:\\s*,\\s*|\\s*,?\\s*or\\s+))+${E})`)))) allowed = caps(m[1]);
+    else if ((m = d.match(new RegExp(`\\((${E}(?:\\s*(?:\\/|,|,?\\s*or)\\s*${E})+)\\)`)))) allowed = caps(m[1]);
+    else if ((m = d.match(new RegExp(`(${E})\\s*\\([^)]*\\)\\s*or\\s+(${E})\\s*\\(`)))) allowed = [m[1], m[2]];
+    else if ((m = d.match(new RegExp(`[Ee]nter (${E}) (?:for|to) [^.]*? or (${E}) (?:for|to)\\b`)))) allowed = [m[1], m[2]];
+    else if ((m = d.match(new RegExp(`(?:^|:\\s*|\\]\\s*)((?:${E}\\s*,\\s*)*${E},?\\s+or\\s+${E})\\b`)))) allowed = caps(m[1]);
+    else if ((m = d.match(/((?:\d+\s*=\s*[A-Z]+\s*,\s*)+\d+\s*=\s*[A-Z]+)/))) allowed = m[1].split(',').map(x => x.split('=')[0].trim());
+    else if ((m = d.match(/[Ee]nter ((?:\d+ for \w+,?\s*)+)/))) allowed = (m[1].match(/\d+(?= for)/g) || []);
+    else if ((m = d.match(new RegExp(`\\((${E}(?:\\s*[\\/,]\\s*${E})+)\\s*[;,]`)))) allowed = caps(m[1]);
+    else if ((m = d.match(new RegExp(`:\\s*(${E}(?:\\s*,\\s*${E}){2,})\\s*$`)))) allowed = caps(m[1]);
+    else if (/\bor\b/.test(d) && !/comma-separated|separated by|e\.g\.|json/i.test(d) && !/(amount|fee|id|url|quantity|ref)$/i.test(h)) { const c = caps(d).filter(x => !/^(YYYY|MM|DD|ID|IDS|UUID|JSON|LEED|USA?|QB|ISO|E|GST|PST|EIN|PO|SKU|UI|DO|NOT|HTTPS?|S3|PDF|URL|API|CSV)$/.test(x)); if (c.length >= 2 && c.length <= 8) allowed = c; }
+    if (allowed && type !== 'boolean' && type !== 'json' && !/comma-separated|separated by/i.test(d)) {
+      allowed = [...new Set(allowed.map(x => x.trim().replace(/^or\s+/, '')).filter(x => x && !/^(YYYY|MM|DD|ID|UUID|JSON|LEED|USA?|QB|ISO|E)$/.test(x)))];
+      if (allowed.length >= 2) { out.allowed = allowed.join('|'); if (allowed.some(a => isNaN(+a))) out.type = 'text'; }
+    }
+    // references to other templates ("Import Billing Groups first", "Import Job Sites first")
+    if (templateNames) {
+      const refs = templateNames.filter(t => new RegExp(`[Ii]mport(?: the)? ${t.replace(/[&]/g, '.')}\\b|[Cc]reate missing ${t.replace(/[&]/g, '.')}\\b|from ${t.replace(/[&]/g, '.')}\\b`).test(d));
+      if (refs.length) out.ref = refs[0];
+    }
+    if (!out.ref && /^product(name|names)?$/i.test(h) && /product/i.test(d)) out.ref = 'Products';
+    if (/^\s*\[required if|\[conditionally required\]/i.test(d)) out.note = 'Conditionally required — see description';
+    return out;
+  }
+  function templateFromLibrary(t, names) {
+    const rules = inferRules(t.headers);
+    rules.forEach((r, i) => Object.assign(r, ruleFromDescription(r, t.descriptions[i], names)));
+    // first column is not automatically unique in vendor templates; only names/ids that say duplicates fail
+    rules.forEach((r, i) => { r.unique = /duplicate (keys|names|numbers|emails)[^.]*fail|repeated (names|emails) in the file (fail|are marked)|unique number for each|keep it unique/i.test(t.descriptions[i] || ''); });
+    return rules;
+  }
+  function importOrder(lib) {
+    const names = lib.templates.map(t => t.name), deps = {};
+    lib.templates.forEach(t => {
+      const text = t.descriptions.join(' ');
+      deps[t.name] = names.filter(n => n !== t.name && new RegExp(`[Ii]mport(?: the)? ${n.replace(/[&]/g, '.')}\\b|[Cc]reate missing ${n.replace(/[&]/g, '.')}\\b|from ${n.replace(/[&]/g, '.')}\\b`).test(text));
+    });
+    // "Import X before Y" written on X itself
+    lib.templates.forEach(t => { const text = t.descriptions.join(' '); names.forEach(n => { if (n !== t.name && new RegExp(`import before [^.]*\\b${n.replace(/[&]/g, '.')}`, 'i').test(text) && !deps[n].includes(t.name)) deps[n].push(t.name); }); });
+    const order = [], seen = new Set(), visiting = new Set();
+    const visit = n => { if (seen.has(n) || visiting.has(n)) return; visiting.add(n); deps[n].forEach(visit); visiting.delete(n); seen.add(n); order.push(n); };
+    names.forEach(visit);
+    return { order, deps };
+  }
+
+  // ---------- Pack mode: many templates, one run, links checked ----------
+  const KEY_COLS = /^(name|shortCode|emailAddress|userFacingId|legacySystemId|siteName|customActionName|accountId)$/;
+  function parseKnown(text) {
+    const k = {};
+    String(text || '').split('\n').forEach(line => { const i = line.indexOf(':'); if (i < 0) return; const t = line.slice(0, i).trim(); if (!t) return;
+      (k[t] = k[t] || new Set()); line.slice(i + 1).split(/[;,]/).map(x => x.trim().toLowerCase()).filter(Boolean).forEach(x => k[t].add(x)); });
+    return k;
+  }
+  function runPack(pack, sources, lib) {
+    const order = lib ? importOrder(lib).order : [];
+    const rank = pt => { const i = order.indexOf(pt.libTemplate); return i < 0 ? 999 : i; };
+    const items = pack.templates.slice().sort((a, b) => rank(a) - rank(b));
+    const sig = s => signature(s.headers);
+    const results = items.map(pt => {
+      const srcs = sources.map(s => { const st = (pt.sourceState || {})[sig(s)]; return st && st.use !== false ? { ...s, mapping: st.mapping, constants: st.constants || [] } : null; }).filter(Boolean);
+      const result = run(pt.headers, pt.rules, srcs);
+      return { pt, result, notes: [], sourcesUsed: srcs.filter(s => s.mapping.some(m => m.target >= 0 || m.split)).map(s => s.name) };
+    });
+    // names each template will create
+    const keys = {};
+    results.forEach(({ pt, result }) => {
+      const set = keys[pt.libTemplate || pt.tplName] = new Set();
+      pt.rules.filter(r => KEY_COLS.test(r.name)).forEach(r => result.importRows.forEach(row => { const v = String(row.cells[r.pos] || '').trim().toLowerCase(); if (v) set.add(v); }));
+      if (pt.libTemplate === 'Users') { const f = pt.rules.find(r => r.name === 'firstName'), l = pt.rules.find(r => r.name === 'lastName'); if (f && l) result.importRows.forEach(row => set.add(`${row.cells[f.pos]} ${row.cells[l.pos]}`.trim().toLowerCase())); }
+    });
+    const known = parseKnown(pack.known);
+    // link checks
+    results.forEach(item => {
+      const { pt, result } = item, unverified = new Set();
+      pt.rules.filter(r => r.ref && r.ref !== pt.libTemplate).forEach(r => {
+        const inPack = keys[r.ref], kn = known[r.ref];
+        const used = result.importRows.some(row => String(row.cells[r.pos] || '').trim());
+        if (!used) return;
+        if (!inPack && !kn) { unverified.add(r.ref); return; }
+        const multi = /comma|semicolon|separated/i.test(r.description || '');
+        result.importRows.forEach(row => {
+          const v = String(row.cells[r.pos] || '').trim(); if (!v) return;
+          (multi ? v.split(/[;,]/) : [v]).map(x => x.trim()).filter(Boolean).forEach(x => {
+            const lx = x.toLowerCase();
+            if (!(inPack && inPack.has(lx)) && !(kn && kn.has(lx)))
+              row.issues.push({ pos: r.pos, sev: 'block', msg: `"${x}" doesn't exist in ${r.ref}${inPack ? ' (this pack)' : ''}${kn ? ' or your known names' : ''} — the upload would fail`, raw: x });
+          });
+        });
+      });
+      item.notes = [...unverified].map(t => `Can't check names against ${t}: it isn't in this pack. Add it, or list the names that already exist in the target system under "Known names".`);
+      item.result = finalize(result.rows.map(row => { row.status = undefined; return row; }));
+    });
+    const totals = results.reduce((a, { result: r }) => { a.rows += r.summary.rowsIn; a.ready += r.summary.ready; a.flagged += r.summary.flagged; a.blocked += r.summary.blocked; return a; }, { rows: 0, ready: 0, flagged: 0, blocked: 0 });
+    return { results, totals, order: results.map(r => r.pt.libTemplate || r.pt.tplName) };
+  }
+  // store-only ZIP (no compression) so packs download as one file, offline
+  const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  const crc32 = b => { let c = 0xffffffff; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+  function makeZip(files) {
+    const enc = new TextEncoder(), parts = [], central = []; let offset = 0;
+    const u16 = n => [n & 255, (n >>> 8) & 255], u32 = n => [n & 255, (n >>> 8) & 255, (n >>> 16) & 255, (n >>> 24) & 255];
+    files.forEach(f => {
+      const name = enc.encode(f.name), data = typeof f.data === 'string' ? enc.encode(f.data) : f.data, crc = crc32(data);
+      const local = [0x50, 0x4b, 3, 4, ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(data.length), ...u32(data.length), ...u16(name.length), ...u16(0)];
+      parts.push(new Uint8Array(local), name, data);
+      central.push(new Uint8Array([0x50, 0x4b, 1, 2, ...u16(20), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(data.length), ...u32(data.length), ...u16(name.length), ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(offset)]), name);
+      offset += local.length + name.length + data.length;
+    });
+    const cSize = central.reduce((n, p) => n + p.length, 0);
+    const end = new Uint8Array([0x50, 0x4b, 5, 6, ...u16(0), ...u16(0), ...u16(files.length), ...u16(files.length), ...u32(cSize), ...u32(offset), ...u16(0)]);
+    const all = [...parts, ...central, end], out = new Uint8Array(all.reduce((n, p) => n + p.length, 0)); let o = 0;
+    all.forEach(p => { out.set(p, o); o += p.length; });
+    return out;
+  }
+  const safeName = s => String(s).replace(/[^\w\-& ]+/g, '').trim().replace(/\s+/g, '-');
+
+  // ---------- Plain-language summary ----------
+  const CATS = [
+    [/test data/i, 'Test data', 'Test rows that should not be imported'],
+    [/placeholder/i, 'Placeholders instead of values', 'Cells say things like "call Amanda" or "?" instead of a real value'],
+    [/required|needs a value/i, 'Missing required values', 'Rows missing something the import needs'],
+    [/differs from standard|no standard|can't check/i, 'Prices that don\'t match the standard', 'Possible custom or handshake rates, or rows in the wrong file'],
+    [/possible duplicate|looks like the same entry|already used by/i, 'Possible duplicates', 'Records that look like the same customer or item'],
+    [/filled with/i, 'Blanks filled with assumptions', 'Blank cells filled with a default or standard value'],
+    [/needs follow-up/i, 'Notes that need follow-up', 'Free-text notes asking a question or flagging a problem'],
+    [/unit .*doesn't match|removed unit/i, 'Unexpected units', 'Values in a different unit than the column expects'],
+    [/future|too old/i, 'Suspicious dates', 'Dates in the future or unusually old'],
+    [/not a number|not a recognizable|not yes\/no|not an allowed|doesn't match the required|isn't|invalid|whole number|stray comma|empty after/i, 'Wrong format', 'Values that can\'t be read in this column\'s format'],
+    [/exact duplicate|same record/i, 'Duplicates removed', 'Copies of another row, removed from the import'],
+    [/merged/i, 'Similar values merged', 'Variants merged using your approved cluster rules'],
+    [/standardized|allowed value/i, 'Codes standardized', 'Codes like Q or NET 15 changed to one standard form'],
+    [/excel date|^date /i, 'Dates standardized', 'Dates converted to YYYY-MM-DD (including Excel date numbers)'],
+    [/phone/i, 'Phone numbers formatted', 'Phone numbers put in one format'],
+    [/number format|expected unit|frequency/i, 'Numbers cleaned', '$ signs, units and words like "2x/wk" turned into plain numbers'],
+    [/yes\/no/i, 'Yes/no values standardized', 'Y, N, yes, no turned into true/false'],
+    [/capitalization|lower-cased/i, 'Capitalization fixed', 'Names and emails given consistent capitalization'],
+    [/trimmed/i, 'Spacing cleaned', 'Extra spaces and hidden characters removed'],
+  ];
+  const catOf = msg => CATS.find(([re]) => re.test(msg)) || [null, 'Other', ''];
+  function summarize(rules, result, sources) {
+    const s = result.summary, files = {};
+    result.rows.forEach(r => { const f = files[r.src] = files[r.src] || { file: r.src, rows: 0, ready: 0, flagged: 0, blocked: 0, duplicates: 0 };
+      f.rows++; if (r.status === 'clean' || r.status === 'flagged') f.ready++; if (r.status === 'flagged') f.flagged++; if (r.status === 'blocked') f.blocked++; if (r.status === 'duplicate') f.duplicates++; });
+    const buckets = { block: new Map(), flag: new Map(), fixed: new Map() };
+    groupIssues(rules, result).forEach(g => {
+      const [, title, explain] = catOf(g.example);
+      const sev = g.sev === 'fixed' ? 'fixed' : g.sev;
+      const b = buckets[sev]; if (!b.has(title)) b.set(title, { title, explain, count: 0, columns: new Set(), examples: [] });
+      const e = b.get(title); e.count += g.count; if (g.column !== '(whole row)') e.columns.add(g.column.replace(/^#\d+ /, ''));
+      if (e.examples.length < 3) e.examples.push(g.example);
+    });
+    const list = m => [...m.values()].sort((a, b) => b.count - a.count).map(e => ({ ...e, columns: [...e.columns] }));
+    const pct = s.rowsIn ? Math.round(s.ready / s.rowsIn * 1000) / 10 : 0;
+    const headline = `${s.rowsIn.toLocaleString()} rows from ${Object.keys(files).length} file${Object.keys(files).length === 1 ? '' : 's'} → ${s.ready.toLocaleString()} ready to import (${pct}%). ` +
+      `${s.blocked.toLocaleString()} held back until answered, ${s.flagged.toLocaleString()} imported with something to confirm, ${s.duplicates.toLocaleString()} duplicate${s.duplicates === 1 ? '' : 's'} removed, ${s.fixes.toLocaleString()} automatic fixes.`;
+    return { headline, pct, files: Object.values(files), mustAnswer: list(buckets.block), confirm: list(buckets.flag), autoFixed: list(buckets.fixed) };
+  }
+  function exportSummary(sum, title) {
+    let md = `# ${title}\n\n${sum.headline}\n\n| File | Rows | Ready | Confirm | Held back | Duplicates |\n|---|---|---|---|---|---|\n`;
+    sum.files.forEach(f => { md += `| ${f.file} | ${f.rows} | ${f.ready} | ${f.flagged} | ${f.blocked} | ${f.duplicates} |\n`; });
+    const sec = (head, items, ex) => { if (!items.length) return; md += `\n## ${head}\n\n`; items.forEach(i => { md += `- **${i.title}** — ${i.count.toLocaleString()} ${i.count === 1 ? 'case' : 'cases'}${i.columns.length ? ` (${i.columns.join(', ')})` : ''}. ${i.explain}.${ex ? ` E.g. ${i.examples[0]}` : ''}\n`; }); };
+    sec('Needs an answer before import', sum.mustAnswer, true);
+    sec('Imported — please confirm', sum.confirm, true);
+    sec('Cleaned automatically', sum.autoFixed, false);
+    return md;
+  }
+  const whereText = (rows, more) => { const by = {}; rows.forEach(w => (by[w.src] = by[w.src] || []).push(w.row)); return Object.entries(by).map(([f, r]) => `${f} rows ${r.join(', ')}`).join('; ') + (more ? ', …' : ''); };
+  const signature = headers => headers.map(norm).join('|');
+  function exportQuestions(rules, result, title) {
+    const g = groupIssues(rules, result).filter(x => x.sev !== 'fixed');
+    if (!g.length) return `# ${title}\n\nNo open questions — every row imported clean.\n`;
+    let md = `# ${title}\n\n${result.summary.rowsIn} rows checked · ${result.summary.ready} ready to import · ${result.summary.flagged} need confirmation · ${result.summary.blocked} held back\n\n`;
+    const sec = (sev, head) => { const items = g.filter(x => x.sev === sev); if (!items.length) return;
+      md += `## ${head}\n\n`; items.forEach((x, i) => { md += `${i + 1}. **${x.column}** — ${x.example}\n   ${x.count} row${x.count > 1 ? 's' : ''} — ${whereText(x.rows, x.count > x.rows.length)}\n`; }); md += '\n'; };
+    sec('block', 'Held back until answered');
+    sec('flag', 'Imported, but please confirm');
+    return md;
+  }
+  return { runPack, makeZip, parseKnown, safeName, splitAddress, guessSplitTargets, SPLIT_PARTS, finalize, ruleFromDescription, templateFromLibrary, importOrder, summarize, exportSummary, CLUSTERABLE, cluster, columnValues, addMerges, levenshtein, whereText, signature, exportQuestions, groupIssues, parseCSV, toCSV, norm, inferRules, duplicateHeaders, autoMap, cleanValue, run, label, TYPES, exportImport, exportExceptions, exportStaging };
+})();
+if (typeof module !== 'undefined') module.exports = MT;
+
+</script>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const usedSources = () => S.sources.filter(s => s.use !== false);
+const S = { tplName:'', headers:[], rules:[], sources:[], saved:{}, savedConstants:{}, result:null };
+let downloads = null;
+(async () => { try { downloads = window.claude ? await window.claude.use('downloads') : null; } catch { downloads = null; } updateDlNote(); })();
+function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('on'); setTimeout(()=>t.classList.remove('on'),2200); }
+function updateDlNote(){ const n=$('#dlNote'); if(n) n.textContent = (downloads || !window.claude) ? '' : 'Downloads aren\'t available in this view — buttons copy the file contents to your clipboard instead (paste into a text editor and save as .csv).'; }
+
+function wireDrop(input, cb){
+  const lab = input.closest('.drop');
+  input.addEventListener('change', () => input.files.length && cb([...input.files]));
+  ['dragover','dragenter'].forEach(e => lab.addEventListener(e, ev => { ev.preventDefault(); lab.classList.add('over'); }));
+  ['dragleave','drop'].forEach(e => lab.addEventListener(e, ev => { ev.preventDefault(); lab.classList.remove('over'); }));
+  lab.addEventListener('drop', ev => ev.dataTransfer.files.length && cb([...ev.dataTransfer.files]));
+}
+const readText = f => f.text();
+
+
+// ---- Template library (built in)
+const BUILTIN_LIB = {"vendor": "Demo", "source": "synthetic", "built": "sample data", "templates": [{"name": "Accounts", "headers": ["accountId", "name", "city", "state", "phoneNumber", "createdDate"], "descriptions": ["[Required] Account number from the legacy system. Duplicate numbers in the file fail.", "[Required] Account display name", "City name", "Two-letter state abbreviation", "Main phone number", "Date the account was created (YYYY-MM-DD)"], "samples": []}, {"name": "Contacts", "headers": ["contactId", "accountId", "firstName", "lastName", "emailAddress", "phoneNumber", "title"], "descriptions": ["[Required] Contact number from the legacy system. Duplicate numbers in the file fail.", "[Required] Existing account number. Import Accounts first; an unknown number fails.", "First name", "Last name", "[Required] Valid email. Repeated emails in the file fail.", "Phone number", "Job title"], "samples": []}]};
+let LIB = BUILTIN_LIB;
+try { const saved = localStorage.getItem('mt-library-portfolio-demo'); if (saved) { const p = JSON.parse(saved); if (p && p.templates) LIB = p; } } catch {}
+function renderLibrary(){
+  const { order, deps } = MT.importOrder(LIB);
+  S.libOrder = order; S.libDeps = deps;
+  if (!LIB.templates.length) { $('#libTpl').innerHTML = '<option value="">— no library loaded (see Template library below) —</option>'; $('#libInfo').textContent = 'No library loaded'; $('#libBox').open = true; return; }
+  $('#libTpl').innerHTML = `<option value="">— choose a ${esc(LIB.vendor || 'library')} template (${LIB.templates.length}) —</option>` +
+    order.map((n, i) => `<option value="${esc(n)}">${String(i + 1).padStart(2, '0')} · ${esc(n)}</option>`).join('');
+  $('#libInfo').textContent = `${LIB.vendor || 'Vendor'} library · ${LIB.templates.length} templates · ${LIB.built}`; $('#libVendor').value = LIB.vendor || '';
+}
+$('#libTpl').addEventListener('change', () => {
+  const n = $('#libTpl').value; if (!n) return;
+  const t = LIB.templates.find(x => x.name === n), names = LIB.templates.map(x => x.name);
+  S.tplName = LIB.vendor ? `${LIB.vendor} - ${n}` : n; S.libTemplate = n; S.headers = t.headers.slice(); S.rules = MT.templateFromLibrary(t, names);
+  applySavedRules(); renderTplInfo(); renderRules(); show('#rulesCard'); show('#srcCard'); remapAll();
+});
+$('#libDownload').addEventListener('click', async () => {
+  const data = JSON.stringify(LIB), filename = `${(LIB.vendor || 'vendor').toLowerCase().replace(/[^a-z0-9]+/g, '-')}-template-library-${LIB.built || 'empty'}.json`;
+  if (downloads) { try { await downloads.save({ filename, data }); } catch {} }
+  else if (!window.claude) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' })); a.download = filename; a.click(); }
+});
+$('#libReset').addEventListener('click', () => { try { localStorage.removeItem('mt-library-portfolio-demo'); } catch {} LIB = BUILTIN_LIB; renderLibrary(); toast('Library cleared'); });
+function loadScript(src){ return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+wireDrop($('#libFile'), async ([f]) => {
+  try {
+    let lib;
+    if (/\.json$/i.test(f.name)) lib = JSON.parse(await f.text());
+    else {
+      if (!window.XLSX) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');
+      const wb = XLSX.read(await f.arrayBuffer(), { type: 'array' });
+      lib = { vendor: $('#libVendor').value.trim() || f.name.replace(/\.xlsx$/i, '').replace(/[-_ ]*(import)?[-_ ]*templates?.*$/i, '') || 'Vendor', source: f.name, built: new Date().toISOString().slice(0, 10), templates: wb.SheetNames.map(name => {
+        const rows = XLSX.utils.sheet_to_json(wb.Sheets[name], { header: 1, defval: '' });
+        const headers = (rows[0] || []).map(x => String(x).trim()); while (headers.length && !headers[headers.length - 1]) headers.pop();
+        const descriptions = headers.map((_, i) => String((rows[1] || [])[i] ?? '').trim());
+        return { name, headers, descriptions, samples: [] };
+      }).filter(t => t.headers.length) };
+    }
+    if (!lib.templates || !lib.templates.length) return toast('No templates found in that file');
+    const before = new Map(LIB.templates.map(t => [t.name, t.headers.join('|')]));
+    const added = lib.templates.filter(t => !before.has(t.name)).length, changed = lib.templates.filter(t => before.has(t.name) && before.get(t.name) !== t.headers.join('|')).length;
+    LIB = lib; try { localStorage.setItem('mt-library-portfolio-demo', JSON.stringify(lib)); } catch {}
+    renderLibrary(); toast(LIB.templates.length && before.size ? `Library updated: ${lib.templates.length} templates · ${added} new · ${changed} changed` : `Library loaded: ${lib.templates.length} templates`);
+  } catch (err) { toast(/\.xlsx$/i.test(f.name) ? 'Reading .xlsx needs an internet connection the first time — or load a library .json' : "Couldn't read that file"); }
+});
+$('#libVendor').addEventListener('change', () => { if (!LIB.templates.length) return; LIB = { ...LIB, vendor: $('#libVendor').value.trim() }; try { localStorage.setItem('mt-library-portfolio-demo', JSON.stringify(LIB)); } catch {} renderLibrary(); });
+renderLibrary();
+
+// ---- Step 1
+wireDrop($('#tplFile'), async ([f]) => {
+  const rows = MT.parseCSV(await readText(f));
+  if (!rows.length) return toast('That file has no header row');
+  S.tplName = f.name.replace(/\.csv$/i,''); S.libTemplate = null; $('#libTpl').value = ''; S.headers = rows[0]; S.rules = MT.inferRules(S.headers);
+  applySavedRules(); renderTplInfo(); renderRules(); show('#rulesCard'); show('#srcCard'); remapAll();
+});
+wireDrop($('#setupFile'), async ([f]) => {
+  try {
+    const setup = JSON.parse(await readText(f));
+    S.saved = setup.mapping || {}; S.savedRules = setup.rules || null; S.savedConstants = setup.constants || {};
+    if (setup.templateHeaders && !S.headers.length) { S.headers = setup.templateHeaders; S.tplName = setup.templateName || 'template'; S.rules = MT.inferRules(S.headers); show('#rulesCard'); show('#srcCard'); }
+    applySavedRules(); renderTplInfo(); renderRules(); remapAll(); toast('Setup loaded');
+  } catch { toast('Couldn\'t read that setup file'); }
+});
+function applySavedRules(){
+  if (!S.savedRules) return;
+  S.savedRules.forEach(sr => { const r = S.rules[sr.pos]; if (r && r.name === sr.name) { const { pos, name, occurrence, ...rest } = sr; Object.assign(r, rest); } });
+}
+function show(sel){ $(sel).classList.remove('hidden'); }
+function renderTplInfo(){
+  const d = MT.duplicateHeaders(S.headers);
+  const req = S.rules.filter(r => r.required).map(r => r.name), refs = [...new Set(S.rules.map(r => r.ref).filter(Boolean))];
+  const deps = S.libTemplate && S.libDeps ? S.libDeps[S.libTemplate] || [] : [];
+  const pos = S.libTemplate && S.libOrder ? S.libOrder.indexOf(S.libTemplate) + 1 : 0;
+  $('#tplInfo').innerHTML = `<p style="margin:12px 0 0"><span class="pill">${esc(S.tplName)}</span> ${S.headers.length} columns${pos ? ` · upload #${pos} of ${S.libOrder.length}` : ''}</p>` +
+    (req.length ? `<p class="hint" style="margin:6px 0 0"><b>Required:</b> ${req.map(esc).join(', ')}</p>` : '') +
+    (deps.length || refs.length ? `<p class="hint" style="margin:4px 0 0"><b>Import these first:</b> ${[...new Set([...deps, ...refs])].map(esc).join(', ')}. Names you put in this file must already exist there.</p>` : '') +
+    (d.length ? `<div class="warn"><b>${d.length} column names appear more than once:</b> ${d.map(x => esc(x.name) + ' (#' + x.positions.map(p=>p+1).join(', #') + ')').join('; ')}. The toolkit fills by position, so nothing is overwritten — but confirm with the vendor which copy the importer reads.</div>` : '');
+}
+
+// ---- Step 2
+function renderRules(){
+  const f = $('#ruleFilter').value.toLowerCase(), only = $('#ruleMappedOnly').checked, adv = $('#ruleAdvanced').checked;
+  $('#advHelp').classList.toggle('hidden', !adv);
+  const mapped = new Set(usedSources().flatMap(s => s.mapping.flatMap(m => m.split ? MT.SPLIT_PARTS.map(k => m.split[k]) : [m.target]).concat((s.constants||[]).map(c => c.pos))).filter(t => t >= 0));
+  const rows = S.rules.filter(r => (!f || r.name.toLowerCase().includes(f)) && (!only || mapped.has(r.pos)));
+  const txt = (r, k, ph, w) => `<input type="text" data-k="${k}" value="${esc(r[k]||'')}" placeholder="${ph}" style="width:${w||120}px">`;
+  const chk = (r, k) => `<input type="checkbox" data-k="${k}"${r[k]?' checked':''}>`;
+  $('#rulesTbl').innerHTML = `<tr><th>#</th><th>Column</th><th>Type</th><th>Req.</th><th>Unique</th><th>Allowed values</th>` +
+    (adv ? `<th>Aliases</th><th>Unit</th><th>Default</th><th>Case</th><th>Match key</th><th>Required if</th><th>Flag blank if</th><th>Standard: key columns</th><th>Standard: table</th><th>Fill</th>` : `<th>Pattern (regex)</th>`) + `</tr>` +
+    rows.map(r => `<tr data-pos="${r.pos}"><td class="mono">${r.pos+1}</td><td class="mono" style="white-space:nowrap" title="${esc(r.description||'')}">${esc(r.name)}${r.description?' <span style="color:var(--dim);cursor:help">ⓘ</span>':''}${r.ref?` <span class="pill" title="Must match a name in ${esc(r.ref)}">→ ${esc(r.ref)}</span>`:''}${r.occurrence>1?` <span class="pill flag">copy ${r.occurrence}</span>`:''}${mapped.has(r.pos)?' <span class="pill">matched</span>':''}</td>
+      <td><select data-k="type">${MT.TYPES.map(t=>`<option${t===r.type?' selected':''}>${t}</option>`).join('')}</select></td>
+      <td>${chk(r,'required')}</td><td>${chk(r,'unique')}</td><td>${txt(r,'allowed','a|b|c')}</td>` +
+      (adv ? `<td>${txt(r,'map','q = quarterly',150)}${(r.aliasPairs||[]).length ? `<br><span class="hint" style="font-size:12px">+${r.aliasPairs.length} cluster merges <button data-clear="${r.pos}" style="padding:0 6px;font-size:11px">clear</button></span>` : ''}</td><td>${txt(r,'unit','yd|yard',80)}</td><td>${txt(r,'default','',80)}</td>
+        <td><select data-k="textCase">${[['','—'],['title','Title'],['upper','UPPER'],['lower','lower']].map(([v,l])=>`<option value="${v}"${(r.textCase||'')===v?' selected':''}>${l}</option>`).join('')}</select></td>
+        <td>${chk(r,'matchKey')}</td><td>${txt(r,'requiredIf','col=value',130)}</td><td>${txt(r,'flagBlankIf','col=value',130)}</td>
+        <td>${txt(r,'expectedKeys','colA, colB',160)}</td><td>${txt(r,'expected','4,1=145; 4,2=261',220)}</td><td>${chk(r,'fillBlank')}</td>`
+      : `<td>${txt(r,'pattern','')}</td>`) + `</tr>`).join('');
+}
+$('#rulesTbl').addEventListener('click', e => { const p = e.target.dataset.clear; if (p != null) { S.rules[+p].aliasPairs = []; renderRules(); renderClusterCols(); toast('Cluster merges cleared'); } });
+$('#rulesTbl').addEventListener('input', e => {
+  const tr = e.target.closest('tr'), k = e.target.dataset.k; if (!tr || !k) return;
+  const r = S.rules[+tr.dataset.pos]; r[k] = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+});
+$('#ruleFilter').addEventListener('input', renderRules); $('#ruleMappedOnly').addEventListener('change', renderRules); $('#ruleAdvanced').addEventListener('change', renderRules);
+
+// ---- Step 3
+wireDrop($('#srcFiles'), async files => {
+  for (const f of files) {
+    const rows = MT.parseCSV(await readText(f));
+    if (!rows.length) { toast(f.name + ' is empty'); continue; }
+    S.sources = S.sources.filter(s => s.name !== f.name);
+    S.sources.push({ name: f.name, headers: rows[0], rows: rows.slice(1), mapping: [] });
+  }
+  remapAll();
+});
+function remapAll(){
+  if (!S.headers.length) return;
+  S.sources.forEach(s => {
+    s.mapping = MT.autoMap(s.headers, S.rules, S.saved);
+    s.use = s.mapping.filter(m => m.target >= 0 || m.split).length >= 2;
+    if (!s.constants || !s.constants.length) s.constants = (S.savedConstants[MT.signature(s.headers)] || []).map(c => ({ pos: c.pos, value: c.value })).filter(c => S.rules[c.pos]);
+  });
+  // a file that is already a filled-in copy of this template wins on its own
+  // exact header names only: snake_case customer files must not look like a filled template
+  const tplExact = new Set(S.headers.map(h => h.trim()));
+  const isFilledTemplate = s => s.headers.length >= 2 && s.headers.filter(h => tplExact.has(h.trim())).length / s.headers.length >= 0.8;
+  if (S.sources.some(isFilledTemplate)) S.sources.forEach(s => { s.use = isFilledTemplate(s); });
+  renderSources(); renderMapping(); renderRules();
+  if (S.sources.length) { show('#mapCard'); show('#clusterCard'); show('#runCard'); renderClusterCols(); }
+}
+function renderSources(){
+  $('#srcList').innerHTML = S.sources.length ? `<table class="tbl" style="margin-top:12px"><tr><th>File</th><th>Rows</th><th>Columns</th><th></th></tr>` +
+    S.sources.map((s,i)=>`<tr><td class="mono">${esc(s.name)}</td><td>${s.rows.length.toLocaleString()}</td><td>${s.headers.length}</td><td><button data-rm="${i}">Remove</button></td></tr>`).join('') + '</table>' : '';
+}
+$('#srcList').addEventListener('click', e => { const i = e.target.dataset.rm; if (i != null) { S.sources.splice(+i,1); remapAll(); } });
+
+// ---- Step 4
+function renderMapping(){
+  const opts = sel => `<option value="-1"${sel<0?' selected':''}>— skip this column —</option>` + S.rules.map(r => `<option value="${r.pos}"${r.pos===sel?' selected':''}>${esc(MT.label(r))}</option>`).join('');
+  const partOpts = sel => `<option value="-1"${sel<0?' selected':''}>—</option>` + S.rules.map(r => `<option value="${r.pos}"${r.pos===sel?' selected':''}>${esc(r.name)}</option>`).join('');
+  const partName = { street: 'Street', street2: 'Street 2', city: 'City', state: 'State', zip: 'ZIP' };
+  $('#mapArea').innerHTML = S.sources.map((s, si) => {
+    const tCount = {}; s.mapping.forEach(m => { if (m.split) MT.SPLIT_PARTS.forEach(k => m.split[k] >= 0 && (tCount[m.split[k]] = (tCount[m.split[k]]||0)+1)); else if (m.target >= 0) tCount[m.target] = (tCount[m.target]||0)+1; });
+    const used = s.use !== false;
+    return `<div class="row" style="margin:14px 0 6px;justify-content:space-between"><h3 style="font-size:14px;margin:0" class="mono">${esc(s.name)}</h3>
+      <label class="hint" style="margin:0"><input type="checkbox" data-use="${si}"${used ? ' checked' : ''}> Use this file for this template</label></div>` +
+    (used ? `<div class="scroll"><table class="tbl"><tr><th>Source column</th><th>Sample values</th><th>Goes into template column</th><th>Match</th></tr>` +
+    s.headers.map((h, ci) => {
+      const m = s.mapping[ci], sample = s.rows.slice(0, 4).map(r => r[ci]).filter(v => v).join(' · ');
+      if (m.split) {
+        return `<tr><td class="mono">${esc(h)}</td><td class="sample" title="${esc(sample)}">${esc(sample)}</td><td><select data-src="${si}" data-col="${ci}"><option value="split" selected>⇢ Split address into parts</option>${opts(-1)}</select>
+          <div style="display:grid;grid-template-columns:auto 1fr;gap:4px 8px;margin-top:6px;font-size:12.5px">${MT.SPLIT_PARTS.map(k => `<span class="hint" style="margin:0">${partName[k]}</span><select data-split="${si}:${ci}:${k}">${partOpts(m.split[k])}</select>`).join('')}</div></td>
+          <td><span class="pill fixed">split</span>${MT.SPLIT_PARTS.some(k => m.split[k] >= 0 && tCount[m.split[k]] > 1) ? ' <span class="pill block">2 columns → same spot</span>' : ''}</td></tr>`;
+      }
+      const conf = m.target < 0 ? '<span class="pill block">unmatched</span>' : m.saved ? '<span class="pill fixed">saved</span>' : m.confidence >= .95 ? '<span class="pill fixed">exact</span>' : m.manual ? '<span class="pill fixed">you set</span>' : `<span class="pill flag">check ${Math.round(m.confidence*100)}%</span>`;
+      const clash = m.target >= 0 && tCount[m.target] > 1 ? ' <span class="pill block">2 columns → same spot</span>' : '';
+      return `<tr><td class="mono">${esc(h)}</td><td class="sample" title="${esc(sample)}">${esc(sample)}</td><td><select data-src="${si}" data-col="${ci}">${opts(m.target)}<option value="split">⇢ Split address into parts</option></select></td><td>${conf}${clash}</td></tr>`;
+    }).join('') + '</table></div>' +
+    `<div style="margin:8px 0 4px" class="hint">Same value for every row in this file (e.g. accountType = residential):</div>` +
+    (s.constants||[]).map((c, k) => `<div class="row" style="margin-bottom:6px"><select data-csrc="${si}" data-ck="${k}" data-cf="pos">${opts(c.pos).replace('— skip this column —','— choose column —')}</select> = <input type="text" data-csrc="${si}" data-ck="${k}" data-cf="value" value="${esc(c.value)}" style="width:180px"><button data-crm="${si}:${k}">Remove</button></div>`).join('') +
+    `<button data-cadd="${si}">+ Add fixed value</button>` : `<p class="hint" style="margin:0 0 4px">Not used for this template.</p>`);
+  }).join('');
+}
+$('#mapArea').addEventListener('click', e => {
+  const a = e.target.dataset.cadd, r = e.target.dataset.crm;
+  if (a != null) { const s = S.sources[+a]; (s.constants = s.constants || []).push({ pos: -1, value: '' }); renderMapping(); }
+  if (r != null) { const [si, k] = r.split(':').map(Number); S.sources[si].constants.splice(k, 1); renderMapping(); renderRules(); }
+});
+$('#mapArea').addEventListener('input', e => {
+  const t = e.target; if (t.dataset.csrc == null) return;
+  const c = S.sources[+t.dataset.csrc].constants[+t.dataset.ck];
+  if (t.dataset.cf === 'pos') { c.pos = +t.value; renderRules(); } else c.value = t.value;
+});
+$('#mapArea').addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.use != null) { S.sources[+t.dataset.use].use = t.checked; renderMapping(); renderRules(); renderClusterCols(); return; }
+  if (t.dataset.split) { const [si, ci, k] = t.dataset.split.split(':'); S.sources[+si].mapping[+ci].split[k] = +t.value; renderMapping(); renderRules(); return; }
+  if (t.dataset.src == null) return;
+  const s = S.sources[+t.dataset.src], ci = +t.dataset.col;
+  s.mapping[ci] = t.value === 'split' ? { target: -1, split: MT.guessSplitTargets(S.rules, s.headers[ci]) || { street: -1, street2: -1, city: -1, state: -1, zip: -1 }, manual: true } : { target: +t.value, confidence: 1, manual: true };
+  renderMapping(); renderRules();
+});
+
+
+// ---- Step 5: clustering
+const CL = { col: -1, clusters: [] };
+function mappedRules(){ const t = new Set(usedSources().flatMap(s => s.mapping.map(m => m.target)).filter(x => x >= 0)); return S.rules.filter(r => t.has(r.pos) && MT.CLUSTERABLE.includes(r.type)); }
+function renderClusterCols(){
+  const cur = $('#clCol').value;
+  $('#clCol').innerHTML = mappedRules().map(r => `<option value="${r.pos}">${esc(MT.label(r))}${(r.aliasPairs||[]).length ? ` · ${r.aliasPairs.length} merges saved` : ''}</option>`).join('');
+  if (cur && [...$('#clCol').options].some(o => o.value === cur)) $('#clCol').value = cur;
+}
+$('#clAll').addEventListener('click', () => {
+  const t0 = performance.now(), rows = [];
+  mappedRules().forEach(r => { const counts = MT.columnValues(usedSources(), r.pos);
+    ['fingerprint', 'business', 'ngram', 'abbreviation'].forEach(m => { const c = MT.cluster(counts, m); if (c.length) rows.push({ r, m, n: c.length, rows: c.reduce((a, x) => a + x.rows, 0), ex: c[0].values.slice(0, 3).map(v => v.value).join(' / ') }); }); });
+  const name = { fingerprint: 'Same words', business: 'Business names', ngram: 'Same characters', abbreviation: 'Short codes' };
+  $('#clNote').textContent = `Scanned ${mappedRules().length} columns in ${Math.round(performance.now() - t0)} ms (similar-spelling skipped — run it per column).`;
+  $('#clOut').innerHTML = rows.length ? `<div class="scroll" style="margin-top:8px"><table class="tbl"><tr><th>Column</th><th>Method</th><th>Clusters</th><th>Example</th><th></th></tr>` +
+    rows.map(x => `<tr><td class="mono">${esc(x.r.name)}</td><td>${name[x.m]}</td><td>${x.n}</td><td class="sample">${esc(x.ex)}</td><td><button data-open="${x.r.pos}|${x.m}">Review</button></td></tr>`).join('') + '</table></div>'
+    : '<p class="hint" style="margin-top:8px">No similar values found in any column.</p>';
+});
+$('#clOut').addEventListener('click', e => { const o = e.target.dataset.open; if (!o) return; const [p, m] = o.split('|'); $('#clCol').value = p; $('#clMethod').value = m; $('#clRun').click(); });
+$('#clMethod').addEventListener('change', () => $('#clRadiusWrap').classList.toggle('hidden', $('#clMethod').value !== 'nearest'));
+$('#clRun').addEventListener('click', () => {
+  const pos = +$('#clCol').value, method = $('#clMethod').value;
+  const counts = MT.columnValues(usedSources(), pos);
+  const t0 = performance.now();
+  CL.col = pos; CL.method = method; CL.clusters = MT.cluster(counts, method, { radius: Math.max(1, Math.min(4, +$('#clRadius').value || 2)) });
+  $('#clNote').textContent = `${counts.size.toLocaleString()} distinct values in ${S.rules[pos].name} · ${CL.clusters.length} cluster${CL.clusters.length === 1 ? '' : 's'} · ${Math.round(performance.now() - t0)} ms` + + ' · only case/spacing differences start checked; review the rest (e.g. LLC vs no LLC can be two legal entities)';
+  renderClusters();
+});
+function renderClusters(){
+  if (!CL.clusters.length) { $('#clOut').innerHTML = '<p class="hint" style="margin-top:8px">No similar values found with this method. Try another method.</p>'; return; }
+  $('#clOut').innerHTML = `<div class="scroll" style="margin-top:8px"><table class="tbl"><tr><th>Merge</th><th>Values found (rows)</th><th>Merge into</th><th>Rows</th></tr>` +
+    CL.clusters.map((c, i) => `<tr><td><input type="checkbox" data-cl="${i}"${c.safe ? ' checked' : ''}></td>
+      <td>${c.values.map(v => `<span class="pill${v.value === c.suggested ? '' : ' flag'}" style="cursor:pointer;margin:0 4px 4px 0;font-weight:500" data-pick="${i}" data-val="${esc(v.value)}" title="Use this value">${esc(v.value.replace(/ /g, '·'))} <span style="opacity:.6">${v.rows}</span></span>`).join('')}</td>
+      <td><input type="text" data-into="${i}" value="${esc(c.suggested)}" style="width:200px"></td><td>${c.rows.toLocaleString()}</td></tr>`).join('') +
+    `</table></div><div class="row" style="margin-top:10px"><button class="primary" id="clApply">Apply checked merges</button><button id="clNone">Uncheck all</button><span class="hint" style="margin:0">Dots (·) show spaces so double spaces are visible. Click a value to use it as the merge target.</span></div>`;
+}
+$('#clOut').addEventListener('click', e => {
+  const p = e.target.closest('[data-pick]');
+  if (p) { const i = +p.dataset.pick; CL.clusters[i].suggested = p.dataset.val; renderClusters(); return; }
+  if (e.target.id === 'clNone') { $$('#clOut [data-cl]').forEach(c => c.checked = false); return; }
+  if (e.target.id === 'clApply') {
+    const merges = [];
+    $$('#clOut [data-cl]').forEach(c => { if (!c.checked) return; const i = +c.dataset.cl, to = $(`#clOut [data-into="${i}"]`).value.trim(); if (to) merges.push({ from: CL.clusters[i].values.map(v => v.value), to }); });
+    if (!merges.length) return toast('Nothing checked');
+    const n = MT.addMerges(S.rules[CL.col], merges);
+    toast(`Saved ${n} merge${n === 1 ? '' : 's'} to ${S.rules[CL.col].name} — re-run validation`);
+    $('#clNote').textContent = `Saved ${n} merge${n === 1 ? '' : 's'}. They're part of this setup now: Save setup to keep them for next time.`;
+    CL.clusters = []; $('#clOut').innerHTML = ''; renderClusterCols(); renderRules();
+  }
+});
+$('#clOut').addEventListener('input', e => { const i = e.target.dataset.into; if (i != null) CL.clusters[+i].suggested = e.target.value; });
+
+// ---- Step 6
+$('#runBtn').addEventListener('click', () => {
+  const t0 = performance.now();
+  const clashes = usedSources().some(s => { const seen = new Set(); return s.mapping.flatMap(m => m.split ? MT.SPLIT_PARTS.map(k => m.split[k]) : [m.target]).concat((s.constants||[]).map(c => c.pos)).some(t => t >= 0 && (seen.has(t) || !seen.add(t))); });
+  if (clashes) return toast('Two source columns point at the same template column — fix that first');
+  S.result = MT.run(S.headers, S.rules, usedSources());
+  S.groups = MT.groupIssues(S.rules, S.result);
+  $('#runNote').textContent = `Checked ${S.result.summary.rowsIn.toLocaleString()} rows × ${S.headers.length} columns in ${Math.round(performance.now()-t0)} ms`;
+  renderResults(); show('#results');
+});
+function renderResults(){
+  const s = S.result.summary;
+  $('#stats').innerHTML = [['Rows in', s.rowsIn], ['Ready to import', s.ready], ['Clean', s.clean], ['Flagged (imports, needs answer)', s.flagged], ['Blocked (held back)', s.blocked], ['Duplicates removed', s.duplicates], ['Auto-fixes', s.fixes]]
+    .map(([l,v]) => `<div class="stat"><b>${v.toLocaleString()}</b><span>${l}</span></div>`).join('');
+  renderSummary();
+  renderGroups();
+  const clean = S.result.rows.filter(r => r.status === 'clean'), pick = [];
+  for (let i = 0; i < Math.min(5, clean.length); i++) pick.push(clean.splice(Math.floor(Math.random()*clean.length),1)[0]);
+  const used = S.rules.filter(r => usedSources().some(src => src.mapping.some(m => m.target === r.pos || (m.split && MT.SPLIT_PARTS.some(k => m.split[k] === r.pos)))));
+  $('#spotTbl').innerHTML = `<tr><th>Source</th>${used.map(r=>`<th>${esc(r.name)}</th>`).join('')}</tr>` + pick.map(r => `<tr><td class="mono">${esc(r.src)}:${r.srcRow}</td>${used.map(u=>`<td>${esc(r.cells[u.pos])}</td>`).join('')}</tr>`).join('');
+}
+
+// ---- Step 7: import pack
+const PACK = { templates: [], known: '' };
+const clone = o => JSON.parse(JSON.stringify(o));
+function snapshotCurrent(){
+  const sourceState = {};
+  S.sources.forEach(s => { sourceState[MT.signature(s.headers)] = { name: s.name, use: s.use !== false, mapping: clone(s.mapping), constants: clone(s.constants || []) }; });
+  return { libTemplate: S.libTemplate || S.tplName, tplName: S.tplName, headers: S.headers.slice(), rules: clone(S.rules), sourceState };
+}
+function packOrderIndex(pt){ const i = (S.libOrder || []).indexOf(pt.libTemplate); return i < 0 ? 999 : i; }
+function renderPack(){
+  PACK.templates.sort((a, b) => packOrderIndex(a) - packOrderIndex(b));
+  $('#packKnown').value = PACK.known || '';
+  if (!PACK.templates.length) { $('#packList').innerHTML = '<p class="hint" style="margin:0">No templates in the pack yet.</p>'; return; }
+  $('#packList').innerHTML = `<div class="scroll"><table class="tbl"><tr><th>Upload</th><th>Template</th><th>Files used</th><th>Last run</th><th></th></tr>` +
+    PACK.templates.map((pt, i) => { const files = Object.values(pt.sourceState).filter(x => x.use && x.mapping.some(m => m.target >= 0 || m.split)).map(x => x.name);
+      const o = packOrderIndex(pt);
+      return `<tr><td class="mono">${o < 999 ? String(o + 1).padStart(2, '0') : '—'}</td><td>${esc(pt.libTemplate)}</td><td class="mono" style="font-size:12px">${files.map(esc).join('<br>') || '<span class="hint">none — fill the template in a sheet and drop it in as a file</span>'}</td>
+      <td>${pt.last ? `<span class="pill ${pt.last.blocked ? 'block' : pt.last.flagged ? 'flag' : 'fixed'}">${pt.last.ready}/${pt.last.rows} ready</span>` : '<span class="hint">—</span>'}</td>
+      <td style="white-space:nowrap"><button data-pedit="${i}">Edit</button> <button data-prm="${i}">Remove</button></td></tr>`; }).join('') + '</table></div>';
+}
+$('#packAdd').addEventListener('click', () => {
+  if (!S.headers.length) return toast('Choose a template first');
+  if (!usedSources().length) return toast('Add at least one source file for this template');
+  const snap = snapshotCurrent(), i = PACK.templates.findIndex(t => t.libTemplate === snap.libTemplate);
+  if (i >= 0) PACK.templates[i] = snap; else PACK.templates.push(snap);
+  renderPack(); toast(`${i >= 0 ? 'Updated' : 'Added'} ${snap.libTemplate} in the pack`);
+});
+$('#packList').addEventListener('click', e => {
+  const ed = e.target.dataset.pedit, rm = e.target.dataset.prm;
+  if (rm != null) { PACK.templates.splice(+rm, 1); renderPack(); $('#packOut').innerHTML = ''; return; }
+  if (ed == null) return;
+  const pt = PACK.templates[+ed];
+  S.headers = pt.headers.slice(); S.rules = clone(pt.rules); S.tplName = pt.tplName; S.libTemplate = pt.libTemplate;
+  if ([...$('#libTpl').options].some(o => o.value === pt.libTemplate)) $('#libTpl').value = pt.libTemplate; else $('#libTpl').value = '';
+  S.sources.forEach(s => { const st = pt.sourceState[MT.signature(s.headers)]; if (st) { s.mapping = clone(st.mapping); s.constants = clone(st.constants); s.use = st.use; } else { s.mapping = MT.autoMap(s.headers, S.rules); s.use = false; s.constants = []; } });
+  renderTplInfo(); renderRules(); renderSources(); renderMapping(); renderClusterCols(); show('#rulesCard'); show('#srcCard'); show('#mapCard'); show('#clusterCard'); show('#runCard');
+  $('#results').classList.add('hidden'); document.querySelector('#card1, .card').scrollIntoView({ behavior: 'smooth' }); toast(`Editing ${pt.libTemplate}: click "Add current template to pack" to save changes`);
+});
+$('#packKnown').addEventListener('input', e => { PACK.known = e.target.value; });
+$('#packRun').addEventListener('click', () => {
+  if (!PACK.templates.length) return toast('Add templates to the pack first');
+  const t0 = performance.now();
+  S.pack = MT.runPack(PACK, S.sources, LIB);
+  S.pack.results.forEach(r => { const pt = PACK.templates.find(x => x.libTemplate === (r.pt.libTemplate)); if (pt) pt.last = { rows: r.result.summary.rowsIn, ready: r.result.summary.ready, flagged: r.result.summary.flagged, blocked: r.result.summary.blocked }; });
+  const T = S.pack.totals;
+  $('#packNote').textContent = `${S.pack.results.length} templates · ${T.rows.toLocaleString()} rows checked in ${Math.round(performance.now() - t0)} ms`;
+  renderPack();
+  const linkBlocks = r => r.result.rows.reduce((n, row) => n + row.issues.filter(i => i.sev === 'block' && /doesn't exist in/.test(i.msg)).length, 0);
+  $('#packOut').innerHTML = `<p class="sumhead" style="margin-top:14px">${T.rows.toLocaleString()} rows across ${S.pack.results.length} templates → ${T.ready.toLocaleString()} ready to upload. ${T.blocked.toLocaleString()} held back, ${T.flagged.toLocaleString()} to confirm.</p>
+    <div class="scroll"><table class="tbl"><tr><th>File</th><th>Rows</th><th>Ready</th><th>Confirm</th><th>Held back</th><th>Broken links</th><th>Notes</th><th></th></tr>` +
+    S.pack.results.map((r, i) => { const s = r.result.summary, lb = linkBlocks(r);
+      return `<tr><td class="mono">${String(i + 1).padStart(2, '0')}-${esc(MT.safeName(r.pt.libTemplate))}.csv</td><td>${s.rowsIn.toLocaleString()}</td><td>${s.ready.toLocaleString()}</td><td>${s.flagged.toLocaleString()}</td><td>${s.blocked.toLocaleString()}</td>
+      <td>${lb ? `<span class="pill block">${lb}</span>` : '<span class="pill fixed">0</span>'}</td><td class="hint" style="font-size:12px">${r.notes.map(esc).join('<br>')}</td><td><button data-pdl="${i}">CSV</button></td></tr>`; }).join('') +
+    `</table></div><div class="row" style="margin-top:10px"><button class="primary" data-pdl="zip">Download all (.zip)</button><button data-pdl="sum">Pack summary (.md)</button><button data-pdl="copysum">Copy pack summary</button></div>
+    <p class="hint" style="margin-top:8px">The zip has one import-ready CSV per template, numbered in upload order, plus each template's exception report and a summary. Upload them in number order.</p>`;
+});
+function packSummaryMd(){
+  return `# Import pack summary\n\n` + S.pack.results.map((r, i) => MT.exportSummary(MT.summarize(r.pt.rules, r.result), `${String(i + 1).padStart(2, '0')} · ${r.pt.libTemplate}`).replace(/^# /, '## ') + (r.notes.length ? `\n> ${r.notes.join('\n> ')}\n` : '')).join('\n');
+}
+async function saveFile(filename, data){
+  if (downloads) { try { await downloads.save({ filename, data }); toast('Saved ' + filename); } catch (err) { if (err && err.code !== 'declined') toast("Couldn't save: " + (err.message || err.code)); } }
+  else if (!window.claude) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data])); a.download = filename; document.body.appendChild(a); a.click(); a.remove(); toast('Downloaded ' + filename); }
+  else if (typeof data === 'string') { try { await navigator.clipboard.writeText(data); toast('Copied ' + filename); } catch { toast('Clipboard blocked in this view'); } }
+}
+$('#packOut').addEventListener('click', async e => {
+  const k = e.target.dataset.pdl; if (k == null || !S.pack) return;
+  const files = S.pack.results.map((r, i) => ({ name: `${String(i + 1).padStart(2, '0')}-${MT.safeName(r.pt.libTemplate)}.csv`, data: MT.exportImport(r.pt.headers, r.result) }));
+  if (k === 'copysum') { try { await navigator.clipboard.writeText(packSummaryMd()); toast('Pack summary copied'); } catch { toast('Clipboard blocked in this view'); } return; }
+  if (k === 'sum') return saveFile('import-pack-summary.md', packSummaryMd());
+  if (k === 'zip') {
+    const extra = S.pack.results.map((r, i) => ({ name: `exceptions/${String(i + 1).padStart(2, '0')}-${MT.safeName(r.pt.libTemplate)}-exceptions.csv`, data: MT.exportExceptions(r.pt.headers, r.pt.rules, r.result) }));
+    return saveFile(`import-pack-${new Date().toISOString().slice(0, 10)}.zip`, MT.makeZip([...files, ...extra, { name: 'SUMMARY.md', data: packSummaryMd() }]));
+  }
+  const f = files[+k]; saveFile(f.name, f.data);
+});
+$('#packSave').addEventListener('click', () => {
+  if (!PACK.templates.length) return toast('Nothing in the pack yet');
+  const data = JSON.stringify({ kind: 'import-pack', library: { vendor: LIB.vendor, built: LIB.built }, known: PACK.known, templates: PACK.templates.map(({ last, ...pt }) => pt) }, null, 2);
+  saveFile('import-pack-setup.json', data);
+});
+wireDrop($('#packLoad'), async ([f]) => {
+  try { const p = JSON.parse(await f.text()); if (p.kind !== 'import-pack' || !Array.isArray(p.templates)) return toast('Not a pack file');
+    PACK.templates = p.templates; PACK.known = p.known || ''; renderPack(); toast(`Loaded pack: ${p.templates.length} templates. Drop in the source files, then Run pack.`);
+  } catch { toast("Couldn't read that pack file"); }
+});
+renderPack();
+
+function renderSummary(){
+  const sum = S.summary = MT.summarize(S.rules, S.result, S.sources);
+  const fileRows = sum.files.map(f => {
+    const w = k => f.rows ? (f[k] / f.rows * 100) : 0, clean = f.ready - f.flagged;
+    return `<tr><td class="mono">${esc(f.file)}</td><td>${f.rows.toLocaleString()}</td>
+      <td style="min-width:200px"><div class="bar"><i style="width:${clean/f.rows*100}%;background:var(--fix)"></i><i style="width:${w('flagged')}%;background:var(--flag)"></i><i style="width:${w('blocked')}%;background:var(--block)"></i><i style="width:${w('duplicates')}%;background:var(--dim)"></i></div>
+      <span class="hint" style="font-size:12px">${f.ready === f.rows ? 100 : Math.min(99.9, Math.round(f.ready/f.rows*1000)/10)}% ready</span></td>
+      <td>${f.flagged.toLocaleString()}</td><td>${f.blocked.toLocaleString()}</td><td>${f.duplicates.toLocaleString()}</td></tr>`; }).join('');
+  const col = (head, cls, items, showEx) => `<div class="sumcol"><h4><span class="pill ${cls}">${head}</span></h4>` +
+    (items.length ? items.map(i => `<div class="sumitem"><b>${i.count.toLocaleString()}</b> · ${esc(i.title)}${i.columns.length ? ` <span class="hint" style="font-size:12px">(${esc(i.columns.join(', '))})</span>` : ''}
+      <div class="ex">${esc(i.explain)}${showEx ? `. e.g. ${esc(i.examples[0])}` : ''}</div></div>`).join('') : '<div class="hint">Nothing here.</div>') + `</div>`;
+  $('#summary').innerHTML = `<h3 style="font-size:15px;margin:4px 0 6px">Summary</h3><p class="sumhead">${esc(sum.headline)}</p>
+    <table class="tbl"><tr><th>File</th><th>Rows</th><th>Import status <span style="font-weight:400;text-transform:none">(<span style="color:var(--fix)">clean</span> · <span style="color:var(--flag)">confirm</span> · <span style="color:var(--block)">held</span> · dup)</span></th><th>Confirm</th><th>Held back</th><th>Duplicates</th></tr>${fileRows}</table>
+    <div class="sumgrid">${col('Needs an answer before import', 'block', sum.mustAnswer, true)}${col('Imported — please confirm', 'flag', sum.confirm, true)}${col('Cleaned automatically', 'fixed', sum.autoFixed, false)}</div>
+    <div class="row" style="margin-bottom:18px"><button data-dl="copysum">Copy summary</button><button data-dl="summary">Download summary (.md)</button></div>`;
+}
+function renderGroups(){
+  const on = new Set($$('.sevF').filter(c => c.checked).map(c => c.value));
+  const g = S.groups.filter(x => on.has(x.sev));
+  const name = { block:'Blocked', flag:'Flagged', fixed:'Auto-fixed' };
+  $('#groupTbl').innerHTML = g.length ? `<tr><th>Severity</th><th>Rows</th><th>Column</th><th>Issue (example)</th><th>Where (first few)</th></tr>` +
+    g.map(x => `<tr><td><span class="pill ${x.sev}">${name[x.sev]}</span></td><td><b>${x.count.toLocaleString()}</b></td><td class="mono">${esc(x.column)}</td><td>${esc(x.example)}</td><td class="mono" style="font-size:11.5px;color:var(--dim);max-width:260px">${esc(MT.whereText(x.rows, x.count > x.rows.length))}</td></tr>`).join('')
+    : `<tr><td style="padding:14px">Nothing in these categories.</td></tr>`;
+}
+$$('.sevF').forEach(c => c.addEventListener('change', renderGroups));
+
+document.addEventListener('click', async e => {
+  if (!e.target.closest('#dlRow, #summary')) return;
+  const k = e.target.dataset.dl; if (!k || !S.result) return;
+  const base = S.tplName || 'template';
+  let filename, data;
+  if (k === 'import') { filename = `${base}-import-ready.csv`; data = MT.exportImport(S.headers, S.result); }
+  if (k === 'exceptions') { filename = `${base}-exceptions.csv`; data = MT.exportExceptions(S.headers, S.rules, S.result); }
+  if (k === 'staging') { filename = `${base}-staging.csv`; data = MT.exportStaging(S.headers, S.result); }
+  if (k === 'summary' || k === 'copysum') { filename = `${base}-summary.md`; data = MT.exportSummary(S.summary, `${base} — data findings`); }
+  if (k === 'copysum') { try { await navigator.clipboard.writeText(data); toast('Summary copied'); } catch { toast('Clipboard blocked in this view'); } return; }
+  if (k === 'questions' || k === 'copyq') { filename = `${base}-questions.md`; data = MT.exportQuestions(S.rules, S.result, `${base} — open questions`); }
+  if (k === 'copyq') { try { await navigator.clipboard.writeText(data); toast('Question list copied'); } catch { toast('Clipboard blocked in this view'); } return; }
+  if (k === 'setup') {
+    const mapping = { ...S.saved }; usedSources().forEach(s => s.mapping.forEach((m, i) => { if (m.split) mapping[MT.norm(s.headers[i])] = { split: m.split }; else if (m.target >= 0) mapping[MT.norm(s.headers[i])] = m.target; }));
+    const constants = { ...S.savedConstants }; S.sources.forEach(s => { const cs = (s.constants||[]).filter(c => c.pos >= 0); if (cs.length) constants[MT.signature(s.headers)] = cs.map(c => ({ pos: c.pos, column: S.headers[c.pos], value: c.value })); });
+    filename = `${base}-setup.json`; data = JSON.stringify({ templateName: base, templateHeaders: S.headers, rules: S.rules, mapping, constants }, null, 2);
+  }
+  if (downloads) {
+    try { await downloads.save({ filename, data }); toast('Saved ' + filename); }
+    catch (err) { if (err && err.code !== 'declined') toast('Couldn\'t save: ' + (err.message || err.code)); }
+  } else if (!window.claude) {
+    // running as a standalone file / website: normal browser download
+    const url = URL.createObjectURL(new Blob([data], { type: filename.endsWith('.json') ? 'application/json' : 'text/csv' }));
+    const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000); toast('Downloaded ' + filename);
+  } else {
+    try { await navigator.clipboard.writeText(data); toast('Copied ' + filename + ' to clipboard'); } catch { toast('Clipboard blocked in this view'); }
+  }
+});
+</script>
+</body>
+</html>
